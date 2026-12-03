@@ -1,0 +1,7 @@
+package,version
+tidyverse,2.0.0
+janitor,2.2.1
+tidycensus,2.0.0
+sf,1.1.3
+tigris,2.3.0
+lubridate,1.9.5

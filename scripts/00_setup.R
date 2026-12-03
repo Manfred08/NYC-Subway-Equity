@@ -52,7 +52,7 @@ getwd()
 list.files(all.files = TRUE)
 
 # Verify that the project folders exist
-list.files(all.files = TRUE)
+all(dir.exists(folders))
 
 # Verify that the setup script has been saved
 file.exists("scripts/00_setup.R")
@@ -66,7 +66,7 @@ dir.exists(".git")
 # data cleaning, visualization, and spatial analysis.
 # Only needs to be executed once.
 
-# install.packages(c("tidyverse", "janitor", "tidycensus", "sf"))
+# install.packages(c("tidyverse", "janitor", "tidycensus", "sf", "tigris"))
 
 # 6. Load required R packages --------------------------------
 
@@ -82,3 +82,5 @@ library(tidycensus)
 # Spatial data processing and analysis
 library(sf)
 
+# Official Census TIGER/Line geographic and land-area data
+library(tigris)

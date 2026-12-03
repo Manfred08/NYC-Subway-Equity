@@ -1,0 +1,497 @@
+gtfs_stop_id,station_id,complex_id,station_name,borough,daytime_routes,division,structure,latitude,longitude,ada,transit_mode
+R01,1,1,Astoria-Ditmars Blvd,Queens,N W,BMT,Elevated,40.775036,-73.912034,0,subway
+R03,2,2,Astoria Blvd,Queens,N W,BMT,Elevated,40.770258,-73.917843,1,subway
+R04,3,3,30 Av,Queens,N W,BMT,Elevated,40.766779,-73.921479,0,subway
+R05,4,4,Broadway,Queens,N W,BMT,Elevated,40.76182,-73.925508,0,subway
+R06,5,5,36 Av,Queens,N W,BMT,Elevated,40.756804,-73.929575,0,subway
+R08,6,6,39 Av-Dutch Kills,Queens,N W,BMT,Elevated,40.752882,-73.932755,0,subway
+R11,7,613,Lexington Av/59 St,Manhattan,N R W,BMT,Subway,40.76266,-73.967258,0,subway
+R13,8,8,5 Av/59 St,Manhattan,N R W,BMT,Subway,40.764811,-73.973347,0,subway
+R14,9,9,57 St-7 Av,Manhattan,N Q R W,BMT,Subway,40.764664,-73.980658,1,subway
+R15,10,10,49 St,Manhattan,N R W,BMT,Subway,40.759901,-73.984139,2,subway
+R16,11,611,Times Sq-42 St,Manhattan,N Q R W,BMT,Subway,40.754672,-73.986754,1,subway
+R17,12,607,34 St-Herald Sq,Manhattan,N Q R W,BMT,Subway,40.749567,-73.98795,1,subway
+R18,13,13,28 St,Manhattan,R W,BMT,Subway,40.745494,-73.988691,0,subway
+R19,14,14,23 St,Manhattan,R W,BMT,Subway,40.741303,-73.989344,0,subway
+R20,15,602,14 St-Union Sq,Manhattan,N Q R W,BMT,Subway,40.735736,-73.990568,1,subway
+R21,16,16,8 St-NYU,Manhattan,R W,BMT,Subway,40.730328,-73.992629,0,subway
+R22,17,17,Prince St,Manhattan,R W,BMT,Subway,40.724329,-73.997702,0,subway
+R23,18,623,Canal St,Manhattan,R W,BMT,Subway,40.719527,-74.001775,0,subway
+Q01,19,623,Canal St,Manhattan,N Q,BMT,Subway,40.718383,-74.00046,0,subway
+R24,20,20,City Hall,Manhattan,R W,BMT,Subway,40.713282,-74.006978,0,subway
+R25,21,624,Cortlandt St,Manhattan,R W,BMT,Subway,40.710668,-74.011029,1,subway
+R26,22,22,Rector St,Manhattan,R W,BMT,Subway,40.70722,-74.013342,0,subway
+R27,23,635,Whitehall St-South Ferry,Manhattan,R W,BMT,Subway,40.703087,-74.012994,0,subway
+R28,24,620,Court St,Brooklyn,R,BMT,Subway,40.6941,-73.991777,0,subway
+R29,25,636,Jay St-MetroTech,Brooklyn,R,BMT,Subway,40.69218,-73.985942,1,subway
+R30,26,26,DeKalb Av,Brooklyn,B Q R,BMT,Subway,40.690635,-73.981824,1,subway
+R31,27,617,Atlantic Av-Barclays Ctr,Brooklyn,D N R,BMT,Subway,40.683666,-73.97881,1,subway
+R32,28,28,Union St,Brooklyn,R,BMT,Subway,40.677316,-73.98311,0,subway
+R33,29,608,4 Av-9 St,Brooklyn,R,BMT,Subway,40.670847,-73.988302,0,subway
+R34,30,30,Prospect Av,Brooklyn,R,BMT,Subway,40.665414,-73.992872,0,subway
+R35,31,31,25 St,Brooklyn,R,BMT,Subway,40.660397,-73.998091,0,subway
+R36,32,32,36 St,Brooklyn,D N R,BMT,Subway,40.655144,-74.003549,0,subway
+R39,33,33,45 St,Brooklyn,R,BMT,Subway,40.648939,-74.010006,0,subway
+R40,34,34,53 St,Brooklyn,R,BMT,Subway,40.645069,-74.014034,0,subway
+R41,35,35,59 St,Brooklyn,N R,BMT,Subway,40.641362,-74.017881,1,subway
+R42,36,36,Bay Ridge Av,Brooklyn,R,BMT,Subway,40.634967,-74.023377,0,subway
+R43,37,37,77 St,Brooklyn,R,BMT,Subway,40.629742,-74.02551,0,subway
+R44,38,38,86 St,Brooklyn,R,BMT,Subway,40.622687,-74.028398,1,subway
+R45,39,39,Bay Ridge-95 St,Brooklyn,R,BMT,Subway,40.616622,-74.030876,1,subway
+D24,40,617,Atlantic Av-Barclays Ctr,Brooklyn,B Q,BMT,Subway,40.68446,-73.97689,1,subway
+D25,41,41,7 Av,Brooklyn,B Q,BMT,Subway,40.67705,-73.972367,0,subway
+D26,42,42,Prospect Park,Brooklyn,B Q S,BMT,Open Cut,40.661614,-73.962246,1,subway
+D27,43,43,Parkside Av,Brooklyn,Q,BMT,Open Cut,40.655292,-73.961495,0,subway
+D28,44,44,Church Av,Brooklyn,B Q,BMT,Open Cut,40.650527,-73.962982,1,subway
+D29,45,45,Beverley Rd,Brooklyn,Q,BMT,Open Cut,40.644031,-73.964492,0,subway
+D30,46,46,Cortelyou Rd,Brooklyn,Q,BMT,Open Cut,40.640927,-73.963891,0,subway
+D31,47,47,Newkirk Plaza,Brooklyn,B Q,BMT,Open Cut,40.635082,-73.962793,0,subway
+D32,48,48,Avenue H,Brooklyn,Q,BMT,Open Cut,40.62927,-73.961639,1,subway
+D33,49,49,Avenue J,Brooklyn,Q,BMT,Open Cut,40.625039,-73.960803,0,subway
+D34,50,50,Avenue M,Brooklyn,Q,BMT,Open Cut,40.617618,-73.959399,0,subway
+D35,51,51,Kings Hwy,Brooklyn,B Q,BMT,Open Cut,40.60867,-73.957734,1,subway
+D37,52,52,Avenue U,Brooklyn,Q,BMT,Open Cut,40.5993,-73.955929,0,subway
+D38,53,53,Neck Rd,Brooklyn,Q,BMT,Open Cut,40.595246,-73.955161,0,subway
+D39,54,54,Sheepshead Bay,Brooklyn,B Q,BMT,Open Cut,40.586896,-73.954155,1,subway
+D40,55,55,Brighton Beach,Brooklyn,B Q,BMT,Elevated,40.577621,-73.961376,0,subway
+D41,56,56,Ocean Pkwy,Brooklyn,Q,BMT,Elevated,40.576312,-73.968501,0,subway
+D42,57,57,W 8 St-NY Aquarium,Brooklyn,F Q,BMT,Elevated,40.576127,-73.975939,0,subway
+D43,58,58,Coney Island-Stillwell Av,Brooklyn,D F N Q,BMT,Viaduct,40.577422,-73.981233,1,subway
+B12,59,59,9 Av,Brooklyn,D,BMT,Open Cut,40.646292,-73.994324,0,subway
+B13,60,60,Fort Hamilton Pkwy,Brooklyn,D,BMT,Elevated,40.640914,-73.994304,0,subway
+B14,61,61,50 St,Brooklyn,D,BMT,Elevated,40.63626,-73.994791,0,subway
+B15,62,62,55 St,Brooklyn,D,BMT,Elevated,40.631435,-73.995476,0,subway
+B16,63,615,62 St,Brooklyn,D,BMT,Elevated,40.626472,-73.996895,1,subway
+B17,64,64,71 St,Brooklyn,D,BMT,Elevated,40.619589,-73.998864,0,subway
+B18,65,65,79 St,Brooklyn,D,BMT,Elevated,40.613501,-74.00061,0,subway
+B19,66,66,18 Av,Brooklyn,D,BMT,Elevated,40.607954,-74.001736,0,subway
+B20,67,67,20 Av,Brooklyn,D,BMT,Elevated,40.604556,-73.998168,0,subway
+B21,68,68,Bay Pkwy,Brooklyn,D,BMT,Elevated,40.601875,-73.993728,1,subway
+B22,69,69,25 Av,Brooklyn,D,BMT,Elevated,40.597704,-73.986829,0,subway
+B23,70,70,Bay 50 St,Brooklyn,D,BMT,Elevated,40.588841,-73.983765,0,subway
+N02,71,71,8 Av,Brooklyn,N,BMT,Open Cut,40.635064,-74.011719,1,subway
+N03,72,72,Fort Hamilton Pkwy,Brooklyn,N,BMT,Open Cut,40.631386,-74.005351,0,subway
+N04,73,615,New Utrecht Av,Brooklyn,N,BMT,Open Cut,40.624842,-73.996353,1,subway
+N05,74,74,18 Av,Brooklyn,N,BMT,Open Cut,40.620671,-73.990414,0,subway
+N06,75,75,20 Av,Brooklyn,N,BMT,Open Cut,40.61741,-73.985026,0,subway
+N07,76,76,Bay Pkwy,Brooklyn,N,BMT,Open Cut,40.611815,-73.981848,0,subway
+N08,77,77,Kings Hwy,Brooklyn,N,BMT,Open Cut,40.603923,-73.980353,0,subway
+N09,78,78,Avenue U,Brooklyn,N,BMT,Open Cut,40.597473,-73.979137,0,subway
+N10,79,79,86 St,Brooklyn,N,BMT,Open Cut,40.592721,-73.97823,0,subway
+J12,80,80,121 St,Queens,J Z,BMT,Elevated,40.700492,-73.828294,0,subway
+J13,81,81,111 St,Queens,J,BMT,Elevated,40.697418,-73.836345,0,subway
+J14,82,82,104 St,Queens,J Z,BMT,Elevated,40.695178,-73.84433,0,subway
+J15,83,83,Woodhaven Blvd,Queens,J Z,BMT,Elevated,40.693879,-73.851576,1,subway
+J16,84,84,85 St-Forest Pkwy,Queens,J,BMT,Elevated,40.692435,-73.86001,0,subway
+J17,85,85,75 St-Elderts Ln,Queens,J Z,BMT,Elevated,40.691324,-73.867139,0,subway
+J19,86,86,Cypress Hills,Brooklyn,J,BMT,Elevated,40.689941,-73.87255,0,subway
+J20,87,87,Crescent St,Brooklyn,J Z,BMT,Elevated,40.683194,-73.873785,0,subway
+J21,88,88,Norwood Av,Brooklyn,J Z,BMT,Elevated,40.68141,-73.880039,0,subway
+J22,89,89,Cleveland St,Brooklyn,J,BMT,Elevated,40.679947,-73.884639,0,subway
+J23,90,90,Van Siclen Av,Brooklyn,J Z,BMT,Elevated,40.678024,-73.891688,0,subway
+J24,91,91,Alabama Av,Brooklyn,J Z,BMT,Elevated,40.676992,-73.898654,0,subway
+J27,92,621,Broadway Junction,Brooklyn,J Z,BMT,Elevated,40.679498,-73.904512,0,subway
+J28,93,93,Chauncey St,Brooklyn,J Z,BMT,Elevated,40.682893,-73.910456,0,subway
+J29,94,94,Halsey St,Brooklyn,J,BMT,Elevated,40.68637,-73.916559,0,subway
+J30,95,95,Gates Av,Brooklyn,J Z,BMT,Elevated,40.68963,-73.92227,0,subway
+J31,96,96,Kosciuszko St,Brooklyn,J,BMT,Elevated,40.693342,-73.928814,0,subway
+M11,97,97,Myrtle Av,Brooklyn,M J Z,BMT,Elevated,40.697207,-73.935657,0,subway
+M12,98,98,Flushing Av,Brooklyn,M J,BMT,Elevated,40.70026,-73.941126,1,subway
+M13,99,99,Lorimer St,Brooklyn,M J,BMT,Elevated,40.703869,-73.947408,0,subway
+M14,100,100,Hewes St,Brooklyn,M J,BMT,Elevated,40.70687,-73.953431,0,subway
+M16,101,101,Marcy Av,Brooklyn,M J Z,BMT,Elevated,40.708359,-73.957757,1,subway
+M18,102,625,Delancey St-Essex St,Manhattan,M J Z,BMT,Subway,40.718315,-73.987437,0,subway
+M19,103,103,Bowery,Manhattan,J Z,BMT,Subway,40.72028,-73.993915,0,subway
+M20,104,623,Canal St,Manhattan,J Z,BMT,Subway,40.718092,-73.999892,0,subway
+M21,105,622,Chambers St,Manhattan,J Z,BMT,Subway,40.713243,-74.003401,1,subway
+M22,106,628,Fulton St,Manhattan,J Z,BMT,Subway,40.710374,-74.007582,1,subway
+M23,107,107,Broad St,Manhattan,J Z,BMT,Subway,40.706476,-74.011056,0,subway
+M01,108,108,Middle Village-Metropolitan Av,Queens,M,BMT,Elevated,40.711396,-73.889601,1,subway
+M04,109,109,Fresh Pond Rd,Queens,M,BMT,Elevated,40.706186,-73.895877,0,subway
+M05,110,110,Forest Av,Queens,M,BMT,Elevated,40.704423,-73.903077,0,subway
+M06,111,111,Seneca Av,Queens,M,BMT,Elevated,40.702762,-73.90774,0,subway
+M08,112,630,Myrtle-Wyckoff Avs,Brooklyn,M,BMT,Elevated,40.69943,-73.912385,1,subway
+M09,113,113,Knickerbocker Av,Brooklyn,M,BMT,Elevated,40.698664,-73.919711,0,subway
+M10,114,114,Central Av,Brooklyn,M,BMT,Elevated,40.697857,-73.927397,0,subway
+L01,115,618,8 Av,Manhattan,L,BMT,Subway,40.739777,-74.002578,1,subway
+L02,116,601,6 Av,Manhattan,L,BMT,Subway,40.737335,-73.996786,1,subway
+L03,117,602,14 St-Union Sq,Manhattan,L,BMT,Subway,40.734789,-73.99073,1,subway
+L05,118,118,3 Av,Manhattan,L,BMT,Subway,40.732849,-73.986122,0,subway
+L06,119,119,1 Av,Manhattan,L,BMT,Subway,40.730953,-73.981628,1,subway
+L08,120,120,Bedford Av,Brooklyn,L,BMT,Subway,40.717304,-73.956872,1,subway
+L10,121,629,Lorimer St,Brooklyn,L,BMT,Subway,40.714063,-73.950275,1,subway
+L11,122,122,Graham Av,Brooklyn,L,BMT,Subway,40.714565,-73.944053,0,subway
+L12,123,123,Grand St,Brooklyn,L,BMT,Subway,40.711926,-73.94067,1,subway
+L13,124,124,Montrose Av,Brooklyn,L,BMT,Subway,40.707739,-73.93985,0,subway
+L14,125,125,Morgan Av,Brooklyn,L,BMT,Subway,40.706152,-73.933147,0,subway
+L15,126,126,Jefferson St,Brooklyn,L,BMT,Subway,40.706607,-73.922913,0,subway
+L16,127,127,DeKalb Av,Brooklyn,L,BMT,Subway,40.703811,-73.918425,0,subway
+L17,128,630,Myrtle-Wyckoff Avs,Brooklyn,L,BMT,Subway,40.699814,-73.911586,1,subway
+L19,129,129,Halsey St,Queens,L,BMT,Subway,40.695602,-73.904084,0,subway
+L20,130,130,Wilson Av,Brooklyn,L,BMT,Subway,40.688764,-73.904046,2,subway
+L21,131,131,Bushwick Av-Aberdeen St,Brooklyn,L,BMT,Subway,40.682829,-73.905249,0,subway
+L22,132,621,Broadway Junction,Brooklyn,L,BMT,Elevated,40.678856,-73.90324,0,subway
+L24,133,133,Atlantic Av,Brooklyn,L,BMT,Elevated,40.675345,-73.903097,0,subway
+L25,134,134,Sutter Av,Brooklyn,L,BMT,Elevated,40.669367,-73.901975,0,subway
+L26,135,135,Livonia Av,Brooklyn,L,BMT,Elevated,40.664038,-73.900571,1,subway
+L27,136,136,New Lots Av,Brooklyn,L,BMT,Elevated,40.658733,-73.899232,0,subway
+L28,137,137,East 105 St,Brooklyn,L,BMT,At Grade,40.650573,-73.899485,0,subway
+L29,138,138,Canarsie-Rockaway Pkwy,Brooklyn,L,BMT,At Grade,40.646654,-73.90185,1,subway
+S01,139,627,Franklin Av,Brooklyn,S,BMT,Elevated,40.680596,-73.955827,1,subway
+S03,141,141,Park Pl,Brooklyn,S,BMT,Open Cut,40.674772,-73.957624,1,subway
+S04,142,626,Botanic Garden,Brooklyn,S,BMT,Open Cut,40.670343,-73.959245,0,subway
+A02,143,143,Inwood-207 St,Manhattan,A,IND,Subway,40.868072,-73.919899,1,subway
+A03,144,144,Dyckman St,Manhattan,A,IND,Subway,40.865491,-73.927271,0,subway
+A05,145,145,190 St,Manhattan,A,IND,Subway,40.859022,-73.93418,0,subway
+A06,146,146,181 St,Manhattan,A,IND,Subway,40.851695,-73.937969,1,subway
+A07,147,147,175 St,Manhattan,A,IND,Subway,40.847391,-73.939704,1,subway
+A09,148,605,168 St,Manhattan,A C,IND,Subway,40.840719,-73.939561,1,subway
+A10,149,149,163 St-Amsterdam Av,Manhattan,C,IND,Subway,40.836013,-73.939892,0,subway
+A11,150,150,155 St,Manhattan,C,IND,Subway,40.830518,-73.941514,0,subway
+A12,151,151,145 St,Manhattan,A C,IND,Subway,40.824783,-73.944216,0,subway
+D13,151,151,145 St,Manhattan,B D,IND,Subway,40.824783,-73.944216,0,subway
+A14,152,152,135 St,Manhattan,C B,IND,Subway,40.817894,-73.947649,0,subway
+A15,153,153,125 St,Manhattan,A C B D,IND,Subway,40.811109,-73.952343,1,subway
+A16,154,154,116 St,Manhattan,C B,IND,Subway,40.805085,-73.954882,0,subway
+A17,155,155,Cathedral Pkwy (110 St),Manhattan,C B,IND,Subway,40.800603,-73.958161,0,subway
+A18,156,156,103 St,Manhattan,C B,IND,Subway,40.796092,-73.961454,0,subway
+A19,157,157,96 St,Manhattan,C B,IND,Subway,40.791642,-73.964696,0,subway
+A20,158,158,86 St,Manhattan,C B,IND,Subway,40.785868,-73.968916,0,subway
+A21,159,159,81 St-Museum of Natural History,Manhattan,C B,IND,Subway,40.781433,-73.972143,0,subway
+A22,160,160,72 St,Manhattan,C B,IND,Subway,40.775594,-73.97641,0,subway
+A24,161,614,59 St-Columbus Circle,Manhattan,A C B D,IND,Subway,40.768296,-73.981736,1,subway
+A25,162,162,50 St,Manhattan,C E,IND,Subway,40.762456,-73.985984,2,subway
+A27,163,611,42 St-Port Authority Bus Terminal,Manhattan,A C E,IND,Subway,40.757308,-73.989735,1,subway
+A28,164,164,34 St-Penn Station,Manhattan,A C E,IND,Subway,40.752287,-73.993391,1,subway
+A30,165,165,23 St,Manhattan,C E,IND,Subway,40.745906,-73.998041,0,subway
+A31,166,618,14 St,Manhattan,A C E,IND,Subway,40.740893,-74.00169,1,subway
+A32,167,167,W 4 St-Wash Sq,Manhattan,A C E,IND,Subway,40.732338,-74.000495,1,subway
+D20,167,167,W 4 St-Wash Sq,Manhattan,B D F M,IND,Subway,40.732338,-74.000495,1,subway
+A33,168,168,Spring St,Manhattan,C E,IND,Subway,40.726227,-74.003739,2,subway
+A34,169,169,Canal St,Manhattan,A C E,IND,Subway,40.720824,-74.005229,0,subway
+A36,170,624,Chambers St,Manhattan,A C,IND,Subway,40.714111,-74.008585,0,subway
+E01,171,624,World Trade Center,Manhattan,E,IND,Subway,40.712582,-74.009781,1,subway
+A38,172,628,Fulton St,Manhattan,A C,IND,Subway,40.710197,-74.007691,1,subway
+A40,173,173,High St,Brooklyn,A C,IND,Subway,40.699337,-73.990531,0,subway
+A41,174,636,Jay St-MetroTech,Brooklyn,A C F,IND,Subway,40.692338,-73.987342,1,subway
+A42,175,175,Hoyt-Schermerhorn Sts,Brooklyn,A C G,IND,Subway,40.688484,-73.985001,0,subway
+A43,176,176,Lafayette Av,Brooklyn,C,IND,Subway,40.686113,-73.973946,0,subway
+A44,177,177,Clinton-Washington Avs,Brooklyn,C,IND,Subway,40.683263,-73.965838,0,subway
+A45,178,627,Franklin Av,Brooklyn,C,IND,Subway,40.68138,-73.956848,1,subway
+A46,179,179,Nostrand Av,Brooklyn,A C,IND,Subway,40.680438,-73.950426,0,subway
+A47,180,180,Kingston-Throop Avs,Brooklyn,C,IND,Subway,40.679921,-73.940858,0,subway
+A48,181,181,Utica Av,Brooklyn,A C,IND,Subway,40.679364,-73.930729,1,subway
+A49,182,182,Ralph Av,Brooklyn,C,IND,Subway,40.678822,-73.920786,0,subway
+A50,183,183,Rockaway Av,Brooklyn,C,IND,Subway,40.67834,-73.911946,0,subway
+A51,184,621,Broadway Junction,Brooklyn,A C,IND,Subway,40.678334,-73.905316,0,subway
+A52,185,185,Liberty Av,Brooklyn,C,IND,Subway,40.674542,-73.896548,0,subway
+A53,186,186,Van Siclen Av,Brooklyn,C,IND,Subway,40.67271,-73.890358,0,subway
+A54,187,187,Shepherd Av,Brooklyn,C,IND,Subway,40.67413,-73.88075,0,subway
+A55,188,188,Euclid Av,Brooklyn,A C,IND,Subway,40.675377,-73.872106,1,subway
+A57,189,189,Grant Av,Brooklyn,A,IND,Subway,40.677044,-73.86505,0,subway
+A59,190,190,80 St,Queens,A,IND,Elevated,40.679371,-73.858992,0,subway
+A60,191,191,88 St,Queens,A,IND,Elevated,40.679843,-73.85147,0,subway
+A61,192,192,Rockaway Blvd,Queens,A,IND,Elevated,40.680429,-73.843853,1,subway
+A63,193,193,104 St,Queens,A,IND,Elevated,40.681711,-73.837683,0,subway
+A64,194,194,111 St,Queens,A,IND,Elevated,40.684331,-73.832163,0,subway
+A65,195,195,Ozone Park-Lefferts Blvd,Queens,A,IND,Elevated,40.685951,-73.825798,1,subway
+H01,196,196,Aqueduct Racetrack,Queens,A,IND,At Grade,40.672097,-73.835919,1,subway
+H02,197,197,Aqueduct-N Conduit Av,Queens,A,IND,At Grade,40.668234,-73.834058,0,subway
+H03,198,198,Howard Beach-JFK Airport,Queens,A,IND,At Grade,40.660476,-73.830301,1,subway
+H04,199,199,Broad Channel,Queens,A S,IND,At Grade,40.608382,-73.815925,0,subway
+H12,200,200,Beach 90 St,Queens,A S,IND,Viaduct,40.588034,-73.813641,0,subway
+H13,201,201,Beach 98 St,Queens,A S,IND,Viaduct,40.585307,-73.820558,0,subway
+H14,202,202,Beach 105 St,Queens,A S,IND,Viaduct,40.583209,-73.827559,0,subway
+H15,203,203,Rockaway Park-Beach 116 St,Queens,A S,IND,At Grade,40.580903,-73.835592,1,subway
+H06,204,204,Beach 67 St,Queens,A,IND,Viaduct,40.590927,-73.796924,1,subway
+H07,205,205,Beach 60 St,Queens,A,IND,Viaduct,40.592374,-73.788522,0,subway
+H08,206,206,Beach 44 St,Queens,A,IND,Viaduct,40.592943,-73.776013,0,subway
+H09,207,207,Beach 36 St,Queens,A,IND,Viaduct,40.595398,-73.768175,0,subway
+H10,208,208,Beach 25 St,Queens,A,IND,Viaduct,40.600066,-73.761353,0,subway
+H11,209,209,Far Rockaway-Mott Av,Queens,A,IND,Viaduct,40.603995,-73.755405,1,subway
+D01,210,210,Norwood-205 St,Bronx,D,IND,Subway,40.874811,-73.878855,0,subway
+D03,211,211,Bedford Park Blvd,Bronx,B D,IND,Subway,40.873244,-73.887138,1,subway
+D04,212,212,Kingsbridge Rd,Bronx,B D,IND,Subway,40.866978,-73.893509,1,subway
+D05,213,213,Fordham Rd,Bronx,B D,IND,Subway,40.861296,-73.897749,0,subway
+D06,214,214,182-183 Sts,Bronx,B D,IND,Subway,40.856093,-73.900741,0,subway
+D07,215,215,Tremont Av,Bronx,B D,IND,Subway,40.85041,-73.905227,1,subway
+D08,216,216,174-175 Sts,Bronx,B D,IND,Subway,40.8459,-73.910136,0,subway
+D09,217,217,170 St,Bronx,B D,IND,Subway,40.839306,-73.9134,0,subway
+D10,218,218,167 St,Bronx,B D,IND,Subway,40.833771,-73.91844,0,subway
+D11,219,604,161 St-Yankee Stadium,Bronx,B D,IND,Subway,40.827905,-73.925651,1,subway
+D12,220,220,155 St,Manhattan,B D,IND,Subway,40.830135,-73.938209,0,subway
+B04,221,221,21 St-Queensbridge,Queens,M,IND,Subway,40.754203,-73.942836,1,subway
+B06,222,222,Roosevelt Island,Manhattan,M,IND,Subway,40.759145,-73.95326,1,subway
+B08,223,223,Lexington Av/63 St,Manhattan,M Q,IND,Subway,40.764629,-73.966113000000007,1,subway
+B10,224,224,57 St,Manhattan,M,IND,Subway,40.763972,-73.97745,1,subway
+D15,225,225,47-50 Sts-Rockefeller Ctr,Manhattan,B D F M,IND,Subway,40.758663,-73.981329,1,subway
+D16,226,609,42 St-Bryant Pk,Manhattan,B D F M,IND,Subway,40.754222,-73.984569,0,subway
+D17,227,607,34 St-Herald Sq,Manhattan,B D F M,IND,Subway,40.749719,-73.987823,1,subway
+D18,228,228,23 St,Manhattan,F M,IND,Subway,40.742878,-73.992821,0,subway
+D19,229,601,14 St,Manhattan,F M,IND,Subway,40.738228,-73.996209,1,subway
+D21,230,619,Broadway-Lafayette St,Manhattan,B D F M,IND,Subway,40.725297,-73.996204,1,subway
+D22,231,231,Grand St,Manhattan,B D,IND,Subway,40.718267,-73.993753,0,subway
+F14,232,232,2 Av,Manhattan,F,IND,Subway,40.723402,-73.989938,0,subway
+F15,233,625,Delancey St-Essex St,Manhattan,F,IND,Subway,40.718611,-73.988114,0,subway
+F16,234,234,East Broadway,Manhattan,F,IND,Subway,40.713715,-73.990173,0,subway
+F18,235,235,York St,Brooklyn,F,IND,Subway,40.701397,-73.986751,0,subway
+F20,236,236,Bergen St,Brooklyn,F G,IND,Subway,40.686145,-73.990862,0,subway
+F21,237,237,Carroll St,Brooklyn,F G,IND,Subway,40.680303,-73.995048,0,subway
+F22,238,238,Smith-9 Sts,Brooklyn,F G,IND,Viaduct,40.67358,-73.995959,0,subway
+F23,239,608,4 Av-9 St,Brooklyn,F G,IND,Viaduct,40.670272,-73.989779,0,subway
+F24,240,240,7 Av,Brooklyn,F G,IND,Subway,40.666271,-73.980305,1,subway
+F25,241,241,15 St-Prospect Park,Brooklyn,F G,IND,Subway,40.660365,-73.979493,0,subway
+F26,242,242,Fort Hamilton Pkwy,Brooklyn,F G,IND,Subway,40.650782,-73.975776,0,subway
+F27,243,243,Church Av,Brooklyn,F G,IND,Subway,40.644041,-73.979678,1,subway
+F29,244,244,Ditmas Av,Brooklyn,F,IND,Elevated,40.636119,-73.978172,0,subway
+F30,245,245,18 Av,Brooklyn,F,IND,Elevated,40.629755,-73.976971,0,subway
+F31,246,246,Avenue I,Brooklyn,F,IND,Elevated,40.625322,-73.976127,0,subway
+F32,247,247,Bay Pkwy,Brooklyn,F,IND,Elevated,40.620769,-73.975264,0,subway
+F33,248,248,Avenue N,Brooklyn,F,IND,Elevated,40.61514,-73.974197,0,subway
+F34,249,249,Avenue P,Brooklyn,F,IND,Elevated,40.608944,-73.973022,0,subway
+F35,250,250,Kings Hwy,Brooklyn,F,IND,Elevated,40.603217,-73.972361,1,subway
+F36,251,251,Avenue U,Brooklyn,F,IND,Elevated,40.596063,-73.973357,0,subway
+F38,252,252,Avenue X,Brooklyn,F,IND,Elevated,40.58962,-73.97425,0,subway
+F39,253,253,Neptune Av,Brooklyn,F,IND,Elevated,40.581011,-73.974574,0,subway
+F01,254,254,Jamaica-179 St,Queens,F,IND,Subway,40.712646,-73.783817,1,subway
+F02,255,255,169 St,Queens,F,IND,Subway,40.71047,-73.793604,0,subway
+F03,256,256,Parsons Blvd,Queens,F,IND,Subway,40.707564,-73.803326,0,subway
+F04,257,257,Sutphin Blvd,Queens,F,IND,Subway,40.70546,-73.810708,0,subway
+F05,258,258,Briarwood,Queens,E F,IND,Subway,40.709179,-73.820574,0,subway
+F06,259,259,Kew Gardens-Union Tpke,Queens,E F,IND,Subway,40.714441,-73.831008,1,subway
+F07,260,260,75 Av,Queens,E F,IND,Subway,40.718331,-73.837324,0,subway
+G08,261,261,Forest Hills-71 Av,Queens,E F M R,IND,Subway,40.721691,-73.844521,1,subway
+G09,262,262,67 Av,Queens,M R,IND,Subway,40.726523,-73.852719,0,subway
+G10,263,263,63 Dr-Rego Park,Queens,M R,IND,Subway,40.729846,-73.861604,0,subway
+G11,264,264,Woodhaven Blvd,Queens,M R,IND,Subway,40.733106,-73.869229,0,subway
+G12,265,265,Grand Av-Newtown,Queens,M R,IND,Subway,40.737015,-73.877223,0,subway
+G13,266,266,Elmhurst Av,Queens,M R,IND,Subway,40.742454,-73.882017,0,subway
+G14,267,616,Jackson Hts-Roosevelt Av,Queens,E F M R,IND,Subway,40.746644,-73.891338,1,subway
+G15,268,268,65 St,Queens,M R,IND,Subway,40.749669,-73.898453,0,subway
+G16,269,269,Northern Blvd,Queens,M R,IND,Subway,40.752885,-73.906006,1,subway
+G18,270,270,46 St,Queens,M R,IND,Subway,40.756312,-73.913333,0,subway
+G19,271,271,Steinway St,Queens,M R,IND,Subway,40.756879,-73.92074,0,subway
+G20,272,272,36 St,Queens,M R,IND,Subway,40.752039,-73.928781,0,subway
+G21,273,273,Queens Plaza,Queens,E F R,IND,Subway,40.748973,-73.937243,1,subway
+F09,274,606,Court Sq-23 St,Queens,E F,IND,Subway,40.747846,-73.946,2,subway
+F11,275,612,Lexington Av/53 St,Manhattan,E F,IND,Subway,40.757552,-73.969055,1,subway
+F12,276,276,5 Av/53 St,Manhattan,E F,IND,Subway,40.760167,-73.975224,0,subway
+D14,277,277,7 Av,Manhattan,E B D,IND,Subway,40.762862,-73.981637,0,subway
+G05,278,278,Jamaica Center-Parsons/Archer,Queens,E J Z,IND,Subway,40.702147,-73.801109,1,subway
+G06,279,279,Sutphin Blvd-Archer Av-JFK Airport,Queens,E J Z,IND,Subway,40.700486,-73.807969,1,subway
+G07,280,280,Jamaica-Van Wyck,Queens,E,IND,Subway,40.702566,-73.816859,1,subway
+G22,281,606,Court Sq,Queens,G,IND,Subway,40.746554,-73.943832,1,subway
+G24,282,282,21 St,Queens,G,IND,Subway,40.744065,-73.949724,0,subway
+G26,283,283,Greenpoint Av,Brooklyn,G,IND,Subway,40.731352,-73.954449,1,subway
+G28,284,284,Nassau Av,Brooklyn,G,IND,Subway,40.724635,-73.951277,0,subway
+G29,285,629,Metropolitan Av,Brooklyn,G,IND,Subway,40.712792,-73.951418,1,subway
+G30,286,286,Broadway,Brooklyn,G,IND,Subway,40.706092,-73.950308,0,subway
+G31,287,287,Flushing Av,Brooklyn,G,IND,Subway,40.700377,-73.950234,0,subway
+G32,288,288,Myrtle-Willoughby Avs,Brooklyn,G,IND,Subway,40.694568,-73.949046,0,subway
+G33,289,289,Bedford-Nostrand Avs,Brooklyn,G,IND,Subway,40.689627,-73.953522,0,subway
+G34,290,290,Classon Av,Brooklyn,G,IND,Subway,40.688873,-73.96007,0,subway
+G35,291,291,Clinton-Washington Avs,Brooklyn,G,IND,Subway,40.688089,-73.966839,0,subway
+G36,292,292,Fulton St,Brooklyn,G,IND,Subway,40.687119,-73.975375,0,subway
+101,293,293,Van Cortlandt Park-242 St,Bronx,1,IRT,Elevated,40.889248,-73.898583,0,subway
+103,294,294,238 St,Bronx,1,IRT,Elevated,40.884667,-73.90087,0,subway
+104,295,295,231 St,Bronx,1,IRT,Elevated,40.878856,-73.904834,1,subway
+106,296,296,Marble Hill-225 St,Manhattan,1,IRT,Elevated,40.874561,-73.909831,0,subway
+107,297,297,215 St,Manhattan,1,IRT,Elevated,40.869444,-73.915279,0,subway
+108,298,298,207 St,Manhattan,1,IRT,Elevated,40.864621,-73.918822,0,subway
+109,299,299,Dyckman St,Manhattan,1,IRT,Elevated,40.860531,-73.925536,1,subway
+110,300,300,191 St,Manhattan,1,IRT,Subway,40.855225,-73.929412,0,subway
+111,301,301,181 St,Manhattan,1,IRT,Subway,40.849505,-73.933596,0,subway
+112,302,605,168 St-Washington Hts,Manhattan,1,IRT,Subway,40.840556,-73.940133,0,subway
+113,303,303,157 St,Manhattan,1,IRT,Subway,40.834041,-73.94489,0,subway
+114,304,304,145 St,Manhattan,1,IRT,Subway,40.826551,-73.95036,0,subway
+115,305,305,137 St-City College,Manhattan,1,IRT,Subway,40.822008,-73.953676,1,subway
+116,306,306,125 St,Manhattan,1,IRT,Elevated,40.815581,-73.958372,0,subway
+117,307,307,116 St-Columbia University,Manhattan,1,IRT,Subway,40.807722,-73.96411,0,subway
+118,308,308,Cathedral Pkwy (110 St),Manhattan,1,IRT,Subway,40.803967,-73.966847,0,subway
+119,309,309,103 St,Manhattan,1,IRT,Subway,40.799446,-73.968379,0,subway
+120,310,310,96 St,Manhattan,1 2 3,IRT,Subway,40.793919,-73.972323,1,subway
+121,311,311,86 St,Manhattan,1,IRT,Subway,40.788644,-73.976218,0,subway
+122,312,312,79 St,Manhattan,1,IRT,Subway,40.783934,-73.979917,0,subway
+123,313,313,72 St,Manhattan,1 2 3,IRT,Subway,40.778453,-73.98197,1,subway
+124,314,314,66 St-Lincoln Center,Manhattan,1,IRT,Subway,40.77344,-73.982209,1,subway
+125,315,614,59 St-Columbus Circle,Manhattan,1,IRT,Subway,40.768247,-73.981929,1,subway
+126,316,316,50 St,Manhattan,1,IRT,Subway,40.761728,-73.983849,0,subway
+127,317,611,Times Sq-42 St,Manhattan,1 2 3,IRT,Subway,40.75529,-73.987495,1,subway
+128,318,318,34 St-Penn Station,Manhattan,1 2 3,IRT,Subway,40.750373,-73.991057,1,subway
+129,319,319,28 St,Manhattan,1,IRT,Subway,40.747215,-73.993365,0,subway
+130,320,320,23 St,Manhattan,1,IRT,Subway,40.744081,-73.995657,0,subway
+131,321,321,18 St,Manhattan,1,IRT,Subway,40.74104,-73.997871,0,subway
+132,322,601,14 St,Manhattan,1 2 3,IRT,Subway,40.737826,-74.000201,1,subway
+133,323,323,Christopher St-Stonewall,Manhattan,1,IRT,Subway,40.733422,-74.002906,0,subway
+134,324,324,Houston St,Manhattan,1,IRT,Subway,40.728251,-74.005367,0,subway
+135,325,325,Canal St,Manhattan,1,IRT,Subway,40.722854,-74.006277,0,subway
+136,326,326,Franklin St,Manhattan,1,IRT,Subway,40.719318,-74.006886,0,subway
+137,327,327,Chambers St,Manhattan,1 2 3,IRT,Subway,40.715478,-74.009266,1,subway
+138,328,328,WTC Cortlandt,Manhattan,1,IRT,Subway,40.711835,-74.012188,1,subway
+139,329,329,Rector St,Manhattan,1,IRT,Subway,40.707513,-74.013783,0,subway
+142,330,635,South Ferry,Manhattan,1,IRT,Subway,40.702068,-74.013664,1,subway
+228,331,624,Park Place,Manhattan,2 3,IRT,Subway,40.713051,-74.008811,0,subway
+229,332,628,Fulton St,Manhattan,2 3,IRT,Subway,40.709416,-74.006571,1,subway
+230,333,333,Wall St,Manhattan,2 3,IRT,Subway,40.706821,-74.0091,0,subway
+231,334,334,Clark St,Brooklyn,2 3,IRT,Subway,40.697466,-73.993086,0,subway
+232,335,620,Borough Hall,Brooklyn,2 3,IRT,Subway,40.693219,-73.989998,1,subway
+233,336,336,Hoyt St,Brooklyn,2 3,IRT,Subway,40.690545,-73.985065,2,subway
+234,337,337,Nevins St,Brooklyn,2 3 4 5,IRT,Subway,40.688246,-73.980492,0,subway
+235,338,617,Atlantic Av-Barclays Ctr,Brooklyn,2 3 4 5,IRT,Subway,40.684359,-73.977666,1,subway
+236,339,339,Bergen St,Brooklyn,2 3,IRT,Subway,40.680829,-73.975098,0,subway
+237,340,340,Grand Army Plaza,Brooklyn,2 3,IRT,Subway,40.675235,-73.971046,0,subway
+238,341,341,Eastern Pkwy-Brooklyn Museum,Brooklyn,2 3,IRT,Subway,40.671987,-73.964375,1,subway
+239,342,626,Franklin Av-Medgar Evers College,Brooklyn,2 3 4 5,IRT,Subway,40.670682,-73.958131,0,subway
+248,343,343,Nostrand Av,Brooklyn,3,IRT,Subway,40.669847,-73.950466,0,subway
+249,344,344,Kingston Av,Brooklyn,3,IRT,Subway,40.669399,-73.942161,0,subway
+250,345,345,Crown Hts-Utica Av,Brooklyn,3 4,IRT,Subway,40.668897,-73.932942,1,subway
+251,346,346,Sutter Av-Rutland Rd,Brooklyn,3,IRT,Elevated,40.664717,-73.92261,0,subway
+252,347,347,Saratoga Av,Brooklyn,3,IRT,Elevated,40.661453,-73.916327,0,subway
+253,348,348,Rockaway Av,Brooklyn,3,IRT,Elevated,40.662549,-73.908946,0,subway
+254,349,349,Junius St,Brooklyn,3,IRT,Elevated,40.663515,-73.902447,0,subway
+255,350,350,Pennsylvania Av,Brooklyn,3,IRT,Elevated,40.664635,-73.894895,0,subway
+256,351,351,Van Siclen Av,Brooklyn,3,IRT,Elevated,40.665449,-73.889395,0,subway
+257,352,352,New Lots Av,Brooklyn,3,IRT,Elevated,40.666235,-73.884079,0,subway
+241,353,353,President St-Medgar Evers College,Brooklyn,2 5,IRT,Subway,40.667883,-73.950683,0,subway
+242,354,354,Sterling St,Brooklyn,2 5,IRT,Subway,40.662742,-73.95085,0,subway
+243,355,355,Winthrop St,Brooklyn,2 5,IRT,Subway,40.656652,-73.9502,0,subway
+244,356,356,Church Av,Brooklyn,2 5,IRT,Subway,40.650843,-73.949575,1,subway
+245,357,357,Beverly Rd,Brooklyn,2 5,IRT,Subway,40.645098,-73.948959,0,subway
+246,358,358,Newkirk Av-Little Haiti,Brooklyn,2 5,IRT,Subway,40.639967,-73.948411,0,subway
+247,359,359,Flatbush Av-Brooklyn College,Brooklyn,2 5,IRT,Subway,40.632836,-73.947642,1,subway
+601,360,360,Pelham Bay Park,Bronx,6,IRT,Elevated,40.852462,-73.828121,1,subway
+602,361,361,Buhre Av,Bronx,6,IRT,Elevated,40.84681,-73.832569,0,subway
+603,362,362,Middletown Rd,Bronx,6,IRT,Elevated,40.843863,-73.836322,0,subway
+604,363,363,Westchester Sq-E Tremont Av,Bronx,6,IRT,Elevated,40.839892,-73.842952,1,subway
+606,364,364,Zerega Av,Bronx,6,IRT,Elevated,40.836488,-73.847036,0,subway
+607,365,365,Castle Hill Av,Bronx,6,IRT,Elevated,40.834255,-73.851222,0,subway
+608,366,366,Parkchester,Bronx,6,IRT,Elevated,40.833226,-73.860816,1,subway
+609,367,367,St Lawrence Av,Bronx,6,IRT,Elevated,40.831509,-73.867618,0,subway
+610,368,368,Morrison Av-Soundview,Bronx,6,IRT,Elevated,40.829521,-73.874516,0,subway
+611,369,369,Elder Av,Bronx,6,IRT,Elevated,40.828584,-73.879159,0,subway
+612,370,370,Whitlock Av,Bronx,6,IRT,Elevated,40.826525,-73.886283,0,subway
+613,371,371,Hunts Point Av,Bronx,6,IRT,Subway,40.820948,-73.890549,1,subway
+614,372,372,Longwood Av,Bronx,6,IRT,Subway,40.816104,-73.896435,0,subway
+615,373,373,E 149 St,Bronx,6,IRT,Subway,40.812118,-73.904098,1,subway
+616,374,374,E 143 St-St Mary's St,Bronx,6,IRT,Subway,40.808719,-73.907657,0,subway
+617,375,375,Cypress Av,Bronx,6,IRT,Subway,40.805368,-73.914042,0,subway
+618,376,376,Brook Av,Bronx,6,IRT,Subway,40.807566,-73.91924,0,subway
+619,377,377,3 Av-138 St,Bronx,6,IRT,Subway,40.810476,-73.926138,0,subway
+401,378,378,Woodlawn,Bronx,4,IRT,Elevated,40.886037,-73.878751,0,subway
+402,379,379,Mosholu Pkwy,Bronx,4,IRT,Elevated,40.87975,-73.884655,1,subway
+405,380,380,Bedford Park Blvd-Lehman College,Bronx,4,IRT,Elevated,40.873412,-73.890064,0,subway
+406,381,381,Kingsbridge Rd,Bronx,4,IRT,Elevated,40.86776,-73.897174,0,subway
+407,382,382,Fordham Rd,Bronx,4,IRT,Elevated,40.862803,-73.901034,1,subway
+408,383,383,183 St,Bronx,4,IRT,Elevated,40.858407,-73.903879,0,subway
+409,384,384,Burnside Av,Bronx,4,IRT,Elevated,40.853453,-73.907684,0,subway
+410,385,385,176 St,Bronx,4,IRT,Elevated,40.84848,-73.911794,0,subway
+411,386,386,Mt Eden Av,Bronx,4,IRT,Elevated,40.844434,-73.914685,0,subway
+412,387,387,170 St,Bronx,4,IRT,Elevated,40.840075,-73.917791,1,subway
+413,388,388,167 St,Bronx,4,IRT,Elevated,40.835537,-73.9214,0,subway
+414,389,604,161 St-Yankee Stadium,Bronx,4,IRT,Elevated,40.827994,-73.925831,1,subway
+415,390,603,149 St-Hostos,Bronx,4,IRT,Subway,40.818375,-73.927351,1,subway
+416,391,391,138 St-Grand Concourse,Bronx,4 5,IRT,Subway,40.813224,-73.929849,0,subway
+621,392,392,125 St,Manhattan,4 5 6,IRT,Subway,40.804138,-73.937594,1,subway
+622,393,393,116 St,Manhattan,6,IRT,Subway,40.798629,-73.941617,0,subway
+623,394,394,110 St,Manhattan,6,IRT,Subway,40.79502,-73.94425,0,subway
+624,395,395,103 St,Manhattan,6,IRT,Subway,40.7906,-73.947478,0,subway
+625,396,396,96 St,Manhattan,6,IRT,Subway,40.785672,-73.95107,0,subway
+626,397,397,86 St,Manhattan,4 5 6,IRT,Subway,40.779492,-73.955589,2,subway
+627,398,398,77 St,Manhattan,6,IRT,Subway,40.77362,-73.959874,0,subway
+628,399,399,68 St-Hunter College,Manhattan,6,IRT,Subway,40.768141,-73.96387,1,subway
+629,400,613,59 St,Manhattan,4 5 6,IRT,Subway,40.762526,-73.967967,0,subway
+630,401,612,51 St,Manhattan,6,IRT,Subway,40.757107,-73.97192,1,subway
+631,402,610,Grand Central-42 St,Manhattan,4 5 6,IRT,Subway,40.751776,-73.976848,1,subway
+632,403,403,33 St,Manhattan,6,IRT,Subway,40.746081,-73.982076,0,subway
+633,404,404,28 St,Manhattan,6,IRT,Subway,40.74307,-73.984264,2,subway
+634,405,405,23 St-Baruch College,Manhattan,6,IRT,Subway,40.739864,-73.986599,1,subway
+635,406,602,14 St-Union Sq,Manhattan,4 5 6,IRT,Subway,40.734673,-73.989951,0,subway
+636,407,407,Astor Pl,Manhattan,6,IRT,Subway,40.730054,-73.99107,0,subway
+637,408,619,Bleecker St,Manhattan,6,IRT,Subway,40.725915,-73.994659,1,subway
+638,409,409,Spring St,Manhattan,6,IRT,Subway,40.722301,-73.997141,0,subway
+639,410,623,Canal St,Manhattan,6,IRT,Subway,40.718803,-74.000193,1,subway
+640,411,622,Brooklyn Bridge-City Hall,Manhattan,4 5 6,IRT,Subway,40.713065,-74.004131,1,subway
+418,412,628,Fulton St,Manhattan,4 5,IRT,Subway,40.710368,-74.009509,1,subway
+419,413,413,Wall St,Manhattan,4 5,IRT,Subway,40.707557,-74.011862,0,subway
+420,414,414,Bowling Green,Manhattan,4 5,IRT,Subway,40.704817,-74.014065,1,subway
+423,415,620,Borough Hall,Brooklyn,4 5,IRT,Subway,40.692404,-73.990151,1,subway
+201,416,416,Wakefield-241 St,Bronx,2,IRT,Elevated,40.903125,-73.85062,0,subway
+204,417,417,Nereid Av,Bronx,2 5,IRT,Elevated,40.898379,-73.854376,0,subway
+205,418,418,233 St,Bronx,2 5,IRT,Elevated,40.893193,-73.857473,1,subway
+206,419,419,225 St,Bronx,2 5,IRT,Elevated,40.888022,-73.860341,0,subway
+207,420,420,219 St,Bronx,2 5,IRT,Elevated,40.883895,-73.862633,0,subway
+208,421,421,Gun Hill Rd,Bronx,2 5,IRT,Elevated,40.87785,-73.866256,1,subway
+209,422,422,Burke Av,Bronx,2 5,IRT,Elevated,40.871356,-73.867164,0,subway
+210,423,423,Allerton Av,Bronx,2 5,IRT,Elevated,40.865462,-73.867352,0,subway
+211,424,424,Pelham Pkwy,Bronx,2 5,IRT,Elevated,40.857192,-73.867615,1,subway
+212,425,425,Bronx Park East,Bronx,2 5,IRT,Elevated,40.848828,-73.868457,0,subway
+213,426,426,E 180 St,Bronx,2 5,IRT,Elevated,40.841894,-73.873488,1,subway
+214,427,427,West Farms Sq-E Tremont Av,Bronx,2 5,IRT,Elevated,40.840295,-73.880049,0,subway
+215,428,428,174 St,Bronx,2 5,IRT,Elevated,40.837288,-73.887734,0,subway
+216,429,429,Freeman St,Bronx,2 5,IRT,Elevated,40.829993,-73.891865,0,subway
+217,430,430,Simpson St,Bronx,2 5,IRT,Elevated,40.824073,-73.893064,1,subway
+218,431,431,Intervale Av,Bronx,2 5,IRT,Elevated,40.822181,-73.896736,0,subway
+219,432,432,Prospect Av,Bronx,2 5,IRT,Elevated,40.819585,-73.90177,0,subway
+220,433,433,Jackson Av,Bronx,2 5,IRT,Elevated,40.81649,-73.907807,0,subway
+221,434,434,3 Av-149 St,Bronx,2 5,IRT,Subway,40.816109,-73.917757,1,subway
+222,435,603,149 St-Hostos,Bronx,2 5,IRT,Subway,40.81841,-73.926718,1,subway
+301,436,436,Harlem-148 St,Manhattan,3,IRT,Subway,40.82388,-73.93647,1,subway
+302,437,437,145 St,Manhattan,3,IRT,Subway,40.820421,-73.936245,0,subway
+224,438,438,135 St,Manhattan,2 3,IRT,Subway,40.814229,-73.94077,1,subway
+225,439,439,125 St,Manhattan,2 3,IRT,Subway,40.807754,-73.945495,0,subway
+226,440,440,116 St,Manhattan,2 3,IRT,Subway,40.802098,-73.949625,0,subway
+227,441,441,110 St-Malcolm X Plaza,Manhattan,2 3,IRT,Subway,40.799075,-73.951822,0,subway
+501,442,442,Eastchester-Dyre Av,Bronx,5,IRT,At Grade,40.8883,-73.830834,0,subway
+502,443,443,Baychester Av,Bronx,5,IRT,Open Cut,40.878663,-73.838591,0,subway
+503,444,444,Gun Hill Rd,Bronx,5,IRT,Open Cut,40.869526,-73.846384,1,subway
+504,445,445,Pelham Pkwy,Bronx,5,IRT,Open Cut,40.858985,-73.855359000000007,0,subway
+505,446,446,Morris Park,Bronx,5,IRT,Open Cut,40.854364,-73.860495,0,subway
+701,447,447,Flushing-Main St,Queens,7,IRT,Subway,40.7596,-73.83003,1,subway
+702,448,448,Mets-Willets Point,Queens,7,IRT,Elevated,40.754622,-73.845625,0,subway
+705,449,449,111 St,Queens,7,IRT,Elevated,40.75173,-73.855334,0,subway
+706,450,450,103 St-Corona Plaza,Queens,7,IRT,Elevated,40.749865,-73.8627,0,subway
+707,451,451,Junction Blvd,Queens,7,IRT,Elevated,40.749145,-73.869527,1,subway
+708,452,452,90 St-Elmhurst Av,Queens,7,IRT,Elevated,40.748408,-73.876613,0,subway
+709,453,453,82 St-Jackson Hts,Queens,7,IRT,Elevated,40.747659,-73.883697,0,subway
+710,454,616,74 St-Broadway,Queens,7,IRT,Elevated,40.746848,-73.891394,1,subway
+711,455,455,69 St,Queens,7,IRT,Elevated,40.746325,-73.896403,0,subway
+712,456,456,61 St-Woodside,Queens,7,IRT,Elevated,40.74563,-73.902984,1,subway
+713,457,457,52 St,Queens,7,IRT,Elevated,40.744149,-73.912549,0,subway
+714,458,458,46 St-Bliss St,Queens,7,IRT,Elevated,40.743132,-73.918435,0,subway
+715,459,459,40 St-Lowery St,Queens,7,IRT,Elevated,40.743781,-73.924016,0,subway
+716,460,460,33 St-Rawson St,Queens,7,IRT,Elevated,40.744587,-73.930997,0,subway
+R09,461,461,Queensboro Plaza,Queens,N W,BMT,Elevated,40.750582,-73.940202,1,subway
+718,461,461,Queensboro Plaza,Queens,7,IRT,Elevated,40.750582,-73.940202,1,subway
+719,462,606,Court Sq,Queens,7,IRT,Elevated,40.747023,-73.945264,1,subway
+720,463,463,Hunters Point Av,Queens,7,IRT,Subway,40.742216,-73.948916,0,subway
+721,464,464,Vernon Blvd-Jackson Av,Queens,7,IRT,Subway,40.742626,-73.953581,0,subway
+723,465,610,Grand Central-42 St,Manhattan,7,IRT,Subway,40.751431,-73.976041,1,subway
+724,466,609,5 Av,Manhattan,7,IRT,Subway,40.753821,-73.981963,0,subway
+725,467,611,Times Sq-42 St,Manhattan,7,IRT,Subway,40.755477,-73.987691,1,subway
+902,468,611,Times Sq-42 St,Manhattan,S,IRT,Subway,40.755983,-73.986229,1,subway
+901,469,610,Grand Central-42 St,Manhattan,S,IRT,Subway,40.752769,-73.979189,1,subway
+726,471,471,34 St-Hudson Yards,Manhattan,7,IRT,Subway,40.755882,-74.00191,1,subway
+Q05,475,475,96 St,Manhattan,Q,IND,Subway,40.784318,-73.947152,1,subway
+Q04,476,476,86 St,Manhattan,Q,IND,Subway,40.777891,-73.951787,1,subway
+Q03,477,477,72 St,Manhattan,Q,IND,Subway,40.768799,-73.958424,1,subway
+S31,501,501,St George,Staten Island,SIR,SIR,Open Cut,40.643748,-74.073643,1,staten_island_railway
+S30,502,502,Tompkinsville,Staten Island,SIR,SIR,At Grade,40.636949,-74.074835,0,staten_island_railway
+S29,503,503,Stapleton,Staten Island,SIR,SIR,Elevated,40.627915,-74.075162,0,staten_island_railway
+S28,504,504,Clifton,Staten Island,SIR,SIR,Elevated,40.621319,-74.071402,0,staten_island_railway
+S27,505,505,Grasmere,Staten Island,SIR,SIR,Open Cut,40.603117,-74.084087,0,staten_island_railway
+S26,506,506,Old Town,Staten Island,SIR,SIR,Embankment,40.596612,-74.087368,0,staten_island_railway
+S25,507,507,Dongan Hills,Staten Island,SIR,SIR,Embankment,40.588849,-74.09609,1,staten_island_railway
+S24,508,508,Jefferson Av,Staten Island,SIR,SIR,Embankment,40.583591,-74.103338,0,staten_island_railway
+S23,509,509,Grant City,Staten Island,SIR,SIR,Open Cut,40.578965,-74.109704,0,staten_island_railway
+S22,510,510,New Dorp,Staten Island,SIR,SIR,Open Cut,40.573480000000004,-74.11721,1,staten_island_railway
+S21,511,511,Oakwood Heights,Staten Island,SIR,SIR,Open Cut,40.56511,-74.12632,0,staten_island_railway
+S20,512,512,Bay Terrace,Staten Island,SIR,SIR,Embankment,40.5564,-74.136907,0,staten_island_railway
+S19,513,513,Great Kills,Staten Island,SIR,SIR,Open Cut,40.551231,-74.151399,1,staten_island_railway
+S18,514,514,Eltingville,Staten Island,SIR,SIR,Embankment,40.544601,-74.16457,0,staten_island_railway
+S17,515,515,Annadale,Staten Island,SIR,SIR,Open Cut,40.54046,-74.178217,0,staten_island_railway
+S16,516,516,Huguenot,Staten Island,SIR,SIR,Open Cut,40.533674,-74.191794,0,staten_island_railway
+S15,517,517,Prince's Bay,Staten Island,SIR,SIR,Open Cut,40.525507,-74.200064,0,staten_island_railway
+S14,518,518,Pleasant Plains,Staten Island,SIR,SIR,Embankment,40.52241,-74.217847,0,staten_island_railway
+S13,519,519,Richmond Valley,Staten Island,SIR,SIR,Open Cut,40.519631,-74.229141,0,staten_island_railway
+S09,522,522,Tottenville,Staten Island,SIR,SIR,At Grade,40.512764,-74.251961,1,staten_island_railway
+S11,523,523,Arthur Kill,Staten Island,SIR,SIR,At Grade,40.516578,-74.242096,1,staten_island_railway
