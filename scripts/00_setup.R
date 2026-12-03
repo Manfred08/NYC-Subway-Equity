@@ -50,3 +50,35 @@ getwd()
 # Display all files and folders in the project.
 
 list.files(all.files = TRUE)
+
+# Verify that the project folders exist
+list.files(all.files = TRUE)
+
+# Verify that the setup script has been saved
+file.exists("scripts/00_setup.R")
+
+# Verify that the project is inside a Git repository
+dir.exists(".git")
+
+# 5. Configure required R packages ---------------------------
+
+# Install packages required for data collection,
+# data cleaning, visualization, and spatial analysis.
+# Only needs to be executed once.
+
+# install.packages(c("tidyverse", "janitor", "tidycensus", "sf"))
+
+# 6. Load required R packages --------------------------------
+
+# Data manipulation and visualization
+library(tidyverse)
+
+# Data cleaning and duplicate detection
+library(janitor)
+
+# Census and American Community Survey data collection
+library(tidycensus)
+
+# Spatial data processing and analysis
+library(sf)
+
