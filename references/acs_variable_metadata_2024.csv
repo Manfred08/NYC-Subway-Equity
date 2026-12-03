@@ -1,0 +1,195 @@
+name,label,concept,geography,universe
+B01003_001,Estimate!!Total,Total Population,block group,Total population
+B03002_001,Estimate!!Total:,Hispanic or Latino Origin by Race,block group,Total population
+B03002_002,Estimate!!Total:!!Not Hispanic or Latino:,Hispanic or Latino Origin by Race,block group,Total population
+B03002_003,Estimate!!Total:!!Not Hispanic or Latino:!!White alone,Hispanic or Latino Origin by Race,block group,Total population
+B03002_004,Estimate!!Total:!!Not Hispanic or Latino:!!Black or African American alone,Hispanic or Latino Origin by Race,block group,Total population
+B03002_005,Estimate!!Total:!!Not Hispanic or Latino:!!American Indian and Alaska Native alone,Hispanic or Latino Origin by Race,block group,Total population
+B03002_006,Estimate!!Total:!!Not Hispanic or Latino:!!Asian alone,Hispanic or Latino Origin by Race,block group,Total population
+B03002_007,Estimate!!Total:!!Not Hispanic or Latino:!!Native Hawaiian and Other Pacific Islander alone,Hispanic or Latino Origin by Race,block group,Total population
+B03002_008,Estimate!!Total:!!Not Hispanic or Latino:!!Some other race alone,Hispanic or Latino Origin by Race,block group,Total population
+B03002_009,Estimate!!Total:!!Not Hispanic or Latino:!!Two or more races:,Hispanic or Latino Origin by Race,block group,Total population
+B03002_010,Estimate!!Total:!!Not Hispanic or Latino:!!Two or more races:!!Two races including Some other race,Hispanic or Latino Origin by Race,block group,Total population
+B03002_011,"Estimate!!Total:!!Not Hispanic or Latino:!!Two or more races:!!Two races excluding Some other race, and three or more races",Hispanic or Latino Origin by Race,block group,Total population
+B03002_012,Estimate!!Total:!!Hispanic or Latino:,Hispanic or Latino Origin by Race,block group,Total population
+B03002_013,Estimate!!Total:!!Hispanic or Latino:!!White alone,Hispanic or Latino Origin by Race,block group,Total population
+B03002_014,Estimate!!Total:!!Hispanic or Latino:!!Black or African American alone,Hispanic or Latino Origin by Race,block group,Total population
+B03002_015,Estimate!!Total:!!Hispanic or Latino:!!American Indian and Alaska Native alone,Hispanic or Latino Origin by Race,block group,Total population
+B03002_016,Estimate!!Total:!!Hispanic or Latino:!!Asian alone,Hispanic or Latino Origin by Race,block group,Total population
+B03002_017,Estimate!!Total:!!Hispanic or Latino:!!Native Hawaiian and Other Pacific Islander alone,Hispanic or Latino Origin by Race,block group,Total population
+B03002_018,Estimate!!Total:!!Hispanic or Latino:!!Some other race alone,Hispanic or Latino Origin by Race,block group,Total population
+B03002_019,Estimate!!Total:!!Hispanic or Latino:!!Two or more races:,Hispanic or Latino Origin by Race,block group,Total population
+B03002_020,Estimate!!Total:!!Hispanic or Latino:!!Two or more races:!!Two races including Some other race,Hispanic or Latino Origin by Race,block group,Total population
+B03002_021,"Estimate!!Total:!!Hispanic or Latino:!!Two or more races:!!Two races excluding Some other race, and three or more races",Hispanic or Latino Origin by Race,block group,Total population
+B08134_001,Estimate!!Total:,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_002,Estimate!!Total:!!Less than 10 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_003,Estimate!!Total:!!10 to 14 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_004,Estimate!!Total:!!15 to 19 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_005,Estimate!!Total:!!20 to 24 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_006,Estimate!!Total:!!25 to 29 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_007,Estimate!!Total:!!30 to 34 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_008,Estimate!!Total:!!35 to 44 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_009,Estimate!!Total:!!45 to 59 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_010,Estimate!!Total:!!60 or more minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_011,"Estimate!!Total:!!Car, truck, or van:",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_012,"Estimate!!Total:!!Car, truck, or van:!!Less than 10 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_013,"Estimate!!Total:!!Car, truck, or van:!!10 to 14 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_014,"Estimate!!Total:!!Car, truck, or van:!!15 to 19 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_015,"Estimate!!Total:!!Car, truck, or van:!!20 to 24 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_016,"Estimate!!Total:!!Car, truck, or van:!!25 to 29 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_017,"Estimate!!Total:!!Car, truck, or van:!!30 to 34 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_018,"Estimate!!Total:!!Car, truck, or van:!!35 to 44 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_019,"Estimate!!Total:!!Car, truck, or van:!!45 to 59 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_020,"Estimate!!Total:!!Car, truck, or van:!!60 or more minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_021,"Estimate!!Total:!!Car, truck, or van:!!Drove alone:",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_022,"Estimate!!Total:!!Car, truck, or van:!!Drove alone:!!Less than 10 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_023,"Estimate!!Total:!!Car, truck, or van:!!Drove alone:!!10 to 14 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_024,"Estimate!!Total:!!Car, truck, or van:!!Drove alone:!!15 to 19 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_025,"Estimate!!Total:!!Car, truck, or van:!!Drove alone:!!20 to 24 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_026,"Estimate!!Total:!!Car, truck, or van:!!Drove alone:!!25 to 29 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_027,"Estimate!!Total:!!Car, truck, or van:!!Drove alone:!!30 to 34 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_028,"Estimate!!Total:!!Car, truck, or van:!!Drove alone:!!35 to 44 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_029,"Estimate!!Total:!!Car, truck, or van:!!Drove alone:!!45 to 59 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_030,"Estimate!!Total:!!Car, truck, or van:!!Drove alone:!!60 or more minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_031,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_032,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!Less than 10 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_033,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!10 to 14 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_034,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!15 to 19 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_035,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!20 to 24 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_036,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!25 to 29 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_037,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!30 to 34 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_038,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!35 to 44 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_039,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!45 to 59 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_040,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!60 or more minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_041,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 2-person carpool:",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_042,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 2-person carpool:!!Less than 10 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_043,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 2-person carpool:!!10 to 14 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_044,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 2-person carpool:!!15 to 19 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_045,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 2-person carpool:!!20 to 24 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_046,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 2-person carpool:!!25 to 29 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_047,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 2-person carpool:!!30 to 34 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_048,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 2-person carpool:!!35 to 44 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_049,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 2-person carpool:!!45 to 59 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_050,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 2-person carpool:!!60 or more minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_051,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 3-or-more-person carpool:",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_052,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 3-or-more-person carpool:!!Less than 10 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_053,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 3-or-more-person carpool:!!10 to 14 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_054,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 3-or-more-person carpool:!!15 to 19 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_055,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 3-or-more-person carpool:!!20 to 24 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_056,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 3-or-more-person carpool:!!25 to 29 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_057,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 3-or-more-person carpool:!!30 to 34 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_058,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 3-or-more-person carpool:!!35 to 44 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_059,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 3-or-more-person carpool:!!45 to 59 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_060,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 3-or-more-person carpool:!!60 or more minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_061,Estimate!!Total:!!Public transportation:,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_062,Estimate!!Total:!!Public transportation:!!Less than 10 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_063,Estimate!!Total:!!Public transportation:!!10 to 14 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_064,Estimate!!Total:!!Public transportation:!!15 to 19 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_065,Estimate!!Total:!!Public transportation:!!20 to 24 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_066,Estimate!!Total:!!Public transportation:!!25 to 29 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_067,Estimate!!Total:!!Public transportation:!!30 to 34 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_068,Estimate!!Total:!!Public transportation:!!35 to 44 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_069,Estimate!!Total:!!Public transportation:!!45 to 59 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_070,Estimate!!Total:!!Public transportation:!!60 or more minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_071,Estimate!!Total:!!Public transportation:!!Bus:,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_072,Estimate!!Total:!!Public transportation:!!Bus:!!Less than 10 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_073,Estimate!!Total:!!Public transportation:!!Bus:!!10 to 14 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_074,Estimate!!Total:!!Public transportation:!!Bus:!!15 to 19 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_075,Estimate!!Total:!!Public transportation:!!Bus:!!20 to 24 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_076,Estimate!!Total:!!Public transportation:!!Bus:!!25 to 29 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_077,Estimate!!Total:!!Public transportation:!!Bus:!!30 to 34 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_078,Estimate!!Total:!!Public transportation:!!Bus:!!35 to 44 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_079,Estimate!!Total:!!Public transportation:!!Bus:!!45 to 59 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_080,Estimate!!Total:!!Public transportation:!!Bus:!!60 or more minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_081,"Estimate!!Total:!!Public transportation:!!Subway or elevated rail, Light rail, streetcar, or trolley (carro público in Puerto Rico):",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_082,"Estimate!!Total:!!Public transportation:!!Subway or elevated rail, Light rail, streetcar, or trolley (carro público in Puerto Rico):!!Less than 10 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_083,"Estimate!!Total:!!Public transportation:!!Subway or elevated rail, Light rail, streetcar, or trolley (carro público in Puerto Rico):!!10 to 14 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_084,"Estimate!!Total:!!Public transportation:!!Subway or elevated rail, Light rail, streetcar, or trolley (carro público in Puerto Rico):!!15 to 19 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_085,"Estimate!!Total:!!Public transportation:!!Subway or elevated rail, Light rail, streetcar, or trolley (carro público in Puerto Rico):!!20 to 24 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_086,"Estimate!!Total:!!Public transportation:!!Subway or elevated rail, Light rail, streetcar, or trolley (carro público in Puerto Rico):!!25 to 29 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_087,"Estimate!!Total:!!Public transportation:!!Subway or elevated rail, Light rail, streetcar, or trolley (carro público in Puerto Rico):!!30 to 34 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_088,"Estimate!!Total:!!Public transportation:!!Subway or elevated rail, Light rail, streetcar, or trolley (carro público in Puerto Rico):!!35 to 44 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_089,"Estimate!!Total:!!Public transportation:!!Subway or elevated rail, Light rail, streetcar, or trolley (carro público in Puerto Rico):!!45 to 59 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_090,"Estimate!!Total:!!Public transportation:!!Subway or elevated rail, Light rail, streetcar, or trolley (carro público in Puerto Rico):!!60 or more minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_091,Estimate!!Total:!!Public transportation:!!Long-distance train or commuter rail or Ferryboat:,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_092,Estimate!!Total:!!Public transportation:!!Long-distance train or commuter rail or Ferryboat:!!Less than 10 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_093,Estimate!!Total:!!Public transportation:!!Long-distance train or commuter rail or Ferryboat:!!10 to 14 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_094,Estimate!!Total:!!Public transportation:!!Long-distance train or commuter rail or Ferryboat:!!15 to 19 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_095,Estimate!!Total:!!Public transportation:!!Long-distance train or commuter rail or Ferryboat:!!20 to 24 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_096,Estimate!!Total:!!Public transportation:!!Long-distance train or commuter rail or Ferryboat:!!25 to 29 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_097,Estimate!!Total:!!Public transportation:!!Long-distance train or commuter rail or Ferryboat:!!30 to 34 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_098,Estimate!!Total:!!Public transportation:!!Long-distance train or commuter rail or Ferryboat:!!35 to 44 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_099,Estimate!!Total:!!Public transportation:!!Long-distance train or commuter rail or Ferryboat:!!45 to 59 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_100,Estimate!!Total:!!Public transportation:!!Long-distance train or commuter rail or Ferryboat:!!60 or more minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_101,Estimate!!Total:!!Walked:,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_102,Estimate!!Total:!!Walked:!!Less than 10 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_103,Estimate!!Total:!!Walked:!!10 to 14 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_104,Estimate!!Total:!!Walked:!!15 to 19 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_105,Estimate!!Total:!!Walked:!!20 to 24 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_106,Estimate!!Total:!!Walked:!!25 to 29 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_107,Estimate!!Total:!!Walked:!!30 to 34 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_108,Estimate!!Total:!!Walked:!!35 to 44 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_109,Estimate!!Total:!!Walked:!!45 to 59 minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_110,Estimate!!Total:!!Walked:!!60 or more minutes,Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_111,"Estimate!!Total:!!Taxi or ride-hailing services, motorcycle, bicycle, or other means:",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_112,"Estimate!!Total:!!Taxi or ride-hailing services, motorcycle, bicycle, or other means:!!Less than 10 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_113,"Estimate!!Total:!!Taxi or ride-hailing services, motorcycle, bicycle, or other means:!!10 to 14 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_114,"Estimate!!Total:!!Taxi or ride-hailing services, motorcycle, bicycle, or other means:!!15 to 19 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_115,"Estimate!!Total:!!Taxi or ride-hailing services, motorcycle, bicycle, or other means:!!20 to 24 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_116,"Estimate!!Total:!!Taxi or ride-hailing services, motorcycle, bicycle, or other means:!!25 to 29 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_117,"Estimate!!Total:!!Taxi or ride-hailing services, motorcycle, bicycle, or other means:!!30 to 34 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_118,"Estimate!!Total:!!Taxi or ride-hailing services, motorcycle, bicycle, or other means:!!35 to 44 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_119,"Estimate!!Total:!!Taxi or ride-hailing services, motorcycle, bicycle, or other means:!!45 to 59 minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08134_120,"Estimate!!Total:!!Taxi or ride-hailing services, motorcycle, bicycle, or other means:!!60 or more minutes",Means of Transportation to Work by Travel Time to Work,block group,Workers 16 years and over who did not work from home
+B08201_001,Estimate!!Total:,Household Size by Vehicles Available,tract,Households
+B08201_002,Estimate!!Total:!!No vehicle available,Household Size by Vehicles Available,tract,Households
+B08201_003,Estimate!!Total:!!1 vehicle available,Household Size by Vehicles Available,tract,Households
+B08201_004,Estimate!!Total:!!2 vehicles available,Household Size by Vehicles Available,tract,Households
+B08201_005,Estimate!!Total:!!3 vehicles available,Household Size by Vehicles Available,tract,Households
+B08201_006,Estimate!!Total:!!4 or more vehicles available,Household Size by Vehicles Available,tract,Households
+B08201_007,Estimate!!Total:!!1-person household:,Household Size by Vehicles Available,tract,Households
+B08201_008,Estimate!!Total:!!1-person household:!!No vehicle available,Household Size by Vehicles Available,tract,Households
+B08201_009,Estimate!!Total:!!1-person household:!!1 vehicle available,Household Size by Vehicles Available,tract,Households
+B08201_010,Estimate!!Total:!!1-person household:!!2 vehicles available,Household Size by Vehicles Available,tract,Households
+B08201_011,Estimate!!Total:!!1-person household:!!3 vehicles available,Household Size by Vehicles Available,tract,Households
+B08201_012,Estimate!!Total:!!1-person household:!!4 or more vehicles available,Household Size by Vehicles Available,tract,Households
+B08201_013,Estimate!!Total:!!2-person household:,Household Size by Vehicles Available,tract,Households
+B08201_014,Estimate!!Total:!!2-person household:!!No vehicle available,Household Size by Vehicles Available,tract,Households
+B08201_015,Estimate!!Total:!!2-person household:!!1 vehicle available,Household Size by Vehicles Available,tract,Households
+B08201_016,Estimate!!Total:!!2-person household:!!2 vehicles available,Household Size by Vehicles Available,tract,Households
+B08201_017,Estimate!!Total:!!2-person household:!!3 vehicles available,Household Size by Vehicles Available,tract,Households
+B08201_018,Estimate!!Total:!!2-person household:!!4 or more vehicles available,Household Size by Vehicles Available,tract,Households
+B08201_019,Estimate!!Total:!!3-person household:,Household Size by Vehicles Available,tract,Households
+B08201_020,Estimate!!Total:!!3-person household:!!No vehicle available,Household Size by Vehicles Available,tract,Households
+B08201_021,Estimate!!Total:!!3-person household:!!1 vehicle available,Household Size by Vehicles Available,tract,Households
+B08201_022,Estimate!!Total:!!3-person household:!!2 vehicles available,Household Size by Vehicles Available,tract,Households
+B08201_023,Estimate!!Total:!!3-person household:!!3 vehicles available,Household Size by Vehicles Available,tract,Households
+B08201_024,Estimate!!Total:!!3-person household:!!4 or more vehicles available,Household Size by Vehicles Available,tract,Households
+B08201_025,Estimate!!Total:!!4-or-more-person household:,Household Size by Vehicles Available,tract,Households
+B08201_026,Estimate!!Total:!!4-or-more-person household:!!No vehicle available,Household Size by Vehicles Available,tract,Households
+B08201_027,Estimate!!Total:!!4-or-more-person household:!!1 vehicle available,Household Size by Vehicles Available,tract,Households
+B08201_028,Estimate!!Total:!!4-or-more-person household:!!2 vehicles available,Household Size by Vehicles Available,tract,Households
+B08201_029,Estimate!!Total:!!4-or-more-person household:!!3 vehicles available,Household Size by Vehicles Available,tract,Households
+B08201_030,Estimate!!Total:!!4-or-more-person household:!!4 or more vehicles available,Household Size by Vehicles Available,tract,Households
+B08301_001,Estimate!!Total:,Means of Transportation to Work,block group,Workers 16 years and over
+B08301_002,"Estimate!!Total:!!Car, truck, or van:",Means of Transportation to Work,block group,Workers 16 years and over
+B08301_003,"Estimate!!Total:!!Car, truck, or van:!!Drove alone",Means of Transportation to Work,block group,Workers 16 years and over
+B08301_004,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:",Means of Transportation to Work,block group,Workers 16 years and over
+B08301_005,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 2-person carpool",Means of Transportation to Work,block group,Workers 16 years and over
+B08301_006,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 3-person carpool",Means of Transportation to Work,block group,Workers 16 years and over
+B08301_007,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 4-person carpool",Means of Transportation to Work,block group,Workers 16 years and over
+B08301_008,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 5- or 6-person carpool",Means of Transportation to Work,block group,Workers 16 years and over
+B08301_009,"Estimate!!Total:!!Car, truck, or van:!!Carpooled:!!In 7-or-more-person carpool",Means of Transportation to Work,block group,Workers 16 years and over
+B08301_010,Estimate!!Total:!!Public transportation:,Means of Transportation to Work,block group,Workers 16 years and over
+B08301_011,Estimate!!Total:!!Public transportation:!!Bus,Means of Transportation to Work,block group,Workers 16 years and over
+B08301_012,Estimate!!Total:!!Public transportation:!!Subway or elevated rail,Means of Transportation to Work,block group,Workers 16 years and over
+B08301_013,Estimate!!Total:!!Public transportation:!!Long-distance train or commuter rail,Means of Transportation to Work,block group,Workers 16 years and over
+B08301_014,"Estimate!!Total:!!Public transportation:!!Light rail, streetcar or trolley (carro público in Puerto Rico)",Means of Transportation to Work,block group,Workers 16 years and over
+B08301_015,Estimate!!Total:!!Public transportation:!!Ferryboat,Means of Transportation to Work,block group,Workers 16 years and over
+B08301_016,Estimate!!Total:!!Taxi or ride-hailing services,Means of Transportation to Work,block group,Workers 16 years and over
+B08301_017,Estimate!!Total:!!Motorcycle,Means of Transportation to Work,block group,Workers 16 years and over
+B08301_018,Estimate!!Total:!!Bicycle,Means of Transportation to Work,block group,Workers 16 years and over
+B08301_019,Estimate!!Total:!!Walked,Means of Transportation to Work,block group,Workers 16 years and over
+B08301_020,Estimate!!Total:!!Other means,Means of Transportation to Work,block group,Workers 16 years and over
+B08301_021,Estimate!!Total:!!Worked from home,Means of Transportation to Work,block group,Workers 16 years and over
+B19013_001,Estimate!!Median household income in the past 12 months (in 2024 inflation-adjusted dollars),Median Household Income in the Past 12 Months (in 2024 Inflation-Adjusted Dollars),block group,Households
