@@ -1,0 +1,7 @@
+dataset,records,variables,duplicated_records
+MTA subway stations,496,19,0
+MTA subway entrances,2120,15,0
+NYC census tract boundaries,2325,14,0
+ACS socioeconomic data,2327,54,0
+October 2024 ridership,13254,6,0
+"October 15, 2024 scheduled departures",228092,14,0

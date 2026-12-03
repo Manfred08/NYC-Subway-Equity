@@ -1,0 +1,5 @@
+validation,total_records,matched_records,unmatched_records,matching_pct
+Station complexes matched to entrances,445,445,0,100
+Census boundaries matched to ACS,2325,2325,0,100
+ACS observations matched to boundaries,2327,2325,2,99.9141
+Scheduled departures matched to stations,228092,228014,78,99.9658
