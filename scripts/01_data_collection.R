@@ -325,3 +325,245 @@ write_csv(acs_selected_variables,
 file.exists("data_raw/nyc_acs_2024.csv")
 
 file.exists("references/acs_variable_metadata_2024.csv")
+
+# 18. MTA Subway Hourly Ridership ----------------------------
+
+# Source: Metropolitan Transportation Authority (MTA)
+# MTA Subway Hourly Ridership: 2020-2024
+# https://data.ny.gov/Transportation/MTA-Subway-Hourly-Ridership-2020-2024/wujg-7c2s
+
+# Retrieve a preliminary sample of 100 records through
+# the New York State Open Data API.
+
+# Import all columns as character data during preliminary
+# inspection to preserve identifiers and original values.
+
+ridership_sample <- read_csv(
+  "https://data.ny.gov/resource/wujg-7c2s.csv?$limit=100",
+  col_types = cols(.default = col_character()))
+
+# Examine the preliminary dataset.
+
+dim(ridership_sample)
+names(ridership_sample)
+glimpse(ridership_sample)
+View(ridership_sample)
+
+# 19. Preliminary ridership data validation ----------------
+
+# Examine transportation modes.
+
+ridership_sample %>%
+  count(transit_mode)
+
+# Examine payment methods.
+
+ridership_sample %>%
+  count(payment_method)
+
+# Examine fare categories.
+
+ridership_sample %>%
+  count(fare_class_category, sort = TRUE)
+
+# Count unique station complex identifiers.
+
+n_distinct(ridership_sample$station_complex_id)
+
+# Check for missing values in each column.
+
+colSums(is.na(ridership_sample))
+
+# Identify station complex identifiers that do not
+# match the MTA subway station inventory.
+
+ridership_sample %>%
+  distinct(station_complex_id) %>%
+  anti_join(
+    stations,
+    by = c("station_complex_id" = "complex_id"))
+
+# 20. Retrieve daily ridership for a test date ---------------
+
+# Source: Metropolitan Transportation Authority (MTA)
+# https://data.ny.gov/Transportation/MTA-Subway-Hourly-Ridership-2020-2024/wujg-7c2s
+
+# Aggregate hourly ridership records by station complex
+# for October 15, 2024, directly through the API.
+
+ridership_query <- paste(
+  "SELECT station_complex_id,",
+  "station_complex, borough, transit_mode,",
+  "SUM(ridership) AS total_ridership",
+  "WHERE transit_timestamp >= '2024-10-15T00:00:00'",
+  "AND transit_timestamp < '2024-10-16T00:00:00'",
+  "GROUP BY station_complex_id,",
+  "station_complex, borough, transit_mode")
+
+# Construct the API request URL.
+
+ridership_url <- paste0(
+  "https://data.ny.gov/resource/wujg-7c2s.csv?$query=",
+  URLencode(ridership_query, reserved = TRUE))
+
+# Import the aggregated daily ridership data.
+
+ridership_daily_test <- read_csv(
+  ridership_url,
+  col_types = cols(
+    .default = col_character(),
+    total_ridership = col_double()))
+
+# Examine the imported dataset.
+
+dim(ridership_daily_test)
+names(ridership_daily_test)
+glimpse(ridership_daily_test)
+View(ridership_daily_test)
+
+# 21. Inspect aggregated daily ridership --------------------
+
+# Examine the number of records by transportation mode.
+
+ridership_daily_test %>%
+  count(transit_mode)
+
+# Count unique station complex identifiers.
+
+n_distinct(ridership_daily_test$station_complex_id)
+
+# Check for missing values.
+
+colSums(is.na(ridership_daily_test))
+
+# Identify repeated station complex identifiers
+# within each transportation mode.
+
+ridership_daily_test %>%
+  count(station_complex_id, transit_mode) %>%
+  filter(n > 1)
+
+# Identify the ten busiest subway station complexes.
+
+ridership_daily_test %>%
+  filter(transit_mode == "subway") %>%
+  arrange(desc(total_ridership)) %>%
+  head(10)
+
+# Identify station complexes that do not match
+# the MTA subway station inventory.
+
+ridership_daily_test %>%
+  anti_join(
+    stations,
+    by = c("station_complex_id" = "complex_id"))
+
+# 22. Retrieve October 2024 ridership data ------------------
+
+# Source: Metropolitan Transportation Authority (MTA)
+# https://data.ny.gov/Transportation/MTA-Subway-Hourly-Ridership-2020-2024/wujg-7c2s
+
+# Retrieve daily ridership totals for each station complex
+# between October 1 and October 31, 2024.
+
+# Aggregate hourly records directly through the API
+# to reduce the size of the downloaded dataset.
+
+ridership_month_query <- paste(
+  "SELECT date_trunc_ymd(transit_timestamp) AS service_date,",
+  "station_complex_id, station_complex,",
+  "borough, transit_mode,",
+  "SUM(ridership) AS total_ridership",
+  "WHERE transit_timestamp >= '2024-10-01T00:00:00'",
+  "AND transit_timestamp < '2024-11-01T00:00:00'",
+  "GROUP BY date_trunc_ymd(transit_timestamp),",
+  "station_complex_id, station_complex,",
+  "borough, transit_mode",
+  "ORDER BY service_date, station_complex_id",
+  "LIMIT 50000")
+
+# Construct the API request URL.
+
+ridership_month_url <- paste0("https://data.ny.gov/resource/wujg-7c2s.csv?$query=",
+  URLencode(ridership_month_query, reserved = TRUE))
+
+# Import the aggregated monthly dataset.
+
+ridership_october <- read_csv(
+  ridership_month_url,
+  col_types = cols(
+    .default = col_character(),
+    total_ridership = col_double()))
+
+# Examine the downloaded dataset.
+
+dim(ridership_october)
+names(ridership_october)
+glimpse(ridership_october)
+View(ridership_october)
+
+# 23. Validate October 2024 ridership data ------------------
+
+# Count the number of unique observation dates.
+
+n_distinct(ridership_october$service_date)
+
+# Examine the earliest and latest observation dates.
+
+min(ridership_october$service_date)
+max(ridership_october$service_date)
+
+# Count unique station complex identifiers.
+
+n_distinct(ridership_october$station_complex_id)
+
+# Examine the number of records by transportation mode.
+
+ridership_october %>%
+  count(transit_mode)
+
+# Check for missing values.
+
+colSums(is.na(ridership_october))
+
+# Check for duplicate daily station complex records.
+
+ridership_october %>%
+  count(service_date, station_complex_id, transit_mode) %>%
+  filter(n > 1)
+
+# Check for negative ridership values.
+
+ridership_october %>%
+  filter(total_ridership < 0)
+
+# Identify unmatched station complex identifiers.
+
+ridership_october %>%
+  distinct(station_complex_id, station_complex, transit_mode) %>%
+  anti_join(stations,
+    by = c("station_complex_id" = "complex_id"))
+
+# Examine the number of observations for each date.
+
+ridership_october %>%
+  count(service_date)
+
+# Calculate total daily subway ridership.
+
+ridership_october %>%
+  filter(transit_mode == "subway") %>%
+  group_by(service_date) %>%
+  summarize(daily_ridership = sum(total_ridership))
+
+# 24. Save October 2024 ridership data ----------------------
+
+# Preserve the original aggregated API extract before
+# performing additional data cleaning and analysis.
+
+write_csv(ridership_october,
+  "data_raw/mta_ridership_october_2024.csv")
+
+# Verify that the file was successfully saved.
+
+file.exists("data_raw/mta_ridership_october_2024.csv")
