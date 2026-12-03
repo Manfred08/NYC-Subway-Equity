@@ -567,3 +567,562 @@ write_csv(ridership_october,
 # Verify that the file was successfully saved.
 
 file.exists("data_raw/mta_ridership_october_2024.csv")
+
+# 25. MTA Subway Service Schedules --------------------------
+
+# Source: Metropolitan Transportation Authority (MTA)
+# MTA Subway Schedules: 2025
+# https://data.ny.gov/Transportation/MTA-Subway-Schedules-2025/q9nv-uegs
+
+# Retrieve a preliminary sample of 100 schedule records
+# through the New York State Open Data API.
+
+# Preserve all variables as character data during
+# preliminary inspection.
+
+schedules_sample <- read_csv("https://data.ny.gov/resource/q9nv-uegs.csv?$limit=100",
+  col_types = cols(.default = col_character()))
+
+# Examine the preliminary dataset.
+
+dim(schedules_sample)
+names(schedules_sample)
+glimpse(schedules_sample)
+View(schedules_sample)
+
+# 26. Preliminary schedule data validation -----------------
+
+# Examine revenue service classifications.
+
+schedules_sample %>%
+  count(revenue_service)
+
+# Examine service codes.
+
+schedules_sample %>%
+  count(service_code)
+
+# Examine subway lines and directions.
+
+schedules_sample %>%
+  count(line, direction)
+
+# Examine schedule file classifications.
+
+schedules_sample %>%
+  count(supplement_schedule_number,
+    schedule_file_number)
+
+# Count unique GTFS stop identifiers.
+
+n_distinct(schedules_sample$gtfs_stop_id)
+
+# Check for missing values.
+
+colSums(is.na(schedules_sample))
+
+# Identify GTFS stop identifiers that do not
+# match the MTA subway station inventory.
+
+schedules_sample %>%
+  distinct(gtfs_stop_id, line, direction) %>%
+  anti_join(stations,
+    by = "gtfs_stop_id")
+
+# Examine records without departure times.
+
+schedules_sample %>%
+  filter(is.na(departure_time)) %>%
+  select(train_id,
+    line,
+    gtfs_stop_id,
+    arrival_time,
+    departure_time,
+    revenue_service)
+# 27. Investigate weekday schedule classifications ----------
+
+# Source: Metropolitan Transportation Authority (MTA)
+# https://data.ny.gov/Transportation/MTA-Subway-Schedules-2025/q9nv-uegs
+
+# Select Tuesday, October 14, 2025, as a preliminary
+# weekday for examining scheduled subway service.
+
+# Aggregate records by service code, supplemental
+# schedule number, schedule file number, and
+# revenue service classification.
+
+schedule_test_query <- paste(
+  "SELECT service_code,",
+  "supplement_schedule_number,",
+  "schedule_file_number,",
+  "revenue_service,",
+  "COUNT(*) AS records",
+  "WHERE service_date = '2025-10-14T00:00:00'",
+  "GROUP BY service_code,",
+  "supplement_schedule_number,",
+  "schedule_file_number,",
+  "revenue_service",
+  "ORDER BY records DESC")
+
+# Construct the API request URL.
+
+schedule_test_url <- paste0(
+  "https://data.ny.gov/resource/q9nv-uegs.csv?$query=",
+  URLencode(schedule_test_query, reserved = TRUE))
+
+# Import the aggregated schedule records.
+
+schedule_test <- read_csv(
+  schedule_test_url,
+  col_types = cols(
+    .default = col_character(),
+    records = col_double()))
+
+# Examine the resulting dataset.
+
+dim(schedule_test)
+names(schedule_test)
+glimpse(schedule_test)
+View(schedule_test)
+
+# Calculate the total number of underlying records.
+
+sum(schedule_test$records)
+
+# Examine the distribution of service codes.
+
+schedule_test %>%
+  group_by(service_code) %>%
+  summarize(total_records = sum(records))
+
+# 28. Investigate schedule classifications by subway line ----
+
+# Source: Metropolitan Transportation Authority (MTA)
+# https://data.ny.gov/Transportation/MTA-Subway-Schedules-2025/q9nv-uegs
+
+# Examine the distribution of schedule files across
+# individual subway lines on October 14, 2025.
+
+# Restrict the query to revenue service code 1
+# as a preliminary passenger-service filter.
+
+schedule_line_query <- paste(
+  "SELECT line,",
+  "supplement_schedule_number,",
+  "schedule_file_number,",
+  "COUNT(*) AS records",
+  "WHERE service_date = '2025-10-14T00:00:00'",
+  "AND revenue_service = '1'",
+  "GROUP BY line,",
+  "supplement_schedule_number,",
+  "schedule_file_number",
+  "ORDER BY line, records DESC")
+
+# Construct the API request URL.
+
+schedule_line_url <- paste0("https://data.ny.gov/resource/q9nv-uegs.csv?$query=",
+  URLencode(schedule_line_query, reserved = TRUE))
+
+# Import the aggregated schedule classifications.
+
+schedule_lines <- read_csv(
+  schedule_line_url,
+  col_types = cols(
+    .default = col_character(),
+    records = col_double()))
+
+# Examine the resulting dataset.
+
+dim(schedule_lines)
+names(schedule_lines)
+glimpse(schedule_lines)
+View(schedule_lines)
+
+# Count schedule classifications for each subway line.
+
+schedule_lines %>%
+  count(line, sort = TRUE)
+
+# Calculate total stop-level records for each line.
+
+schedule_lines %>%
+  group_by(line) %>%
+  summarize(total_records = sum(records)) %>%
+  arrange(desc(total_records))
+
+# 29. Investigate the 2024 subway schedule dataset -----------
+
+# Source: Metropolitan Transportation Authority (MTA)
+# MTA Subway Schedules: 2024
+# https://data.ny.gov/Transportation/MTA-Subway-Schedules-2024/ebrw-j62c
+
+# Following preliminary exploration of the 2025 dataset,
+# the 2024 dataset was identified as a more appropriate
+# source for temporal consistency with October 2024
+# ridership and 2020-2024 ACS estimates.
+
+# Retrieve a preliminary sample of 100 records.
+
+schedules_2024_sample <- read_csv("https://data.ny.gov/resource/ebrw-j62c.csv?$limit=100",
+  col_types = cols(.default = col_character()))
+
+# Examine the dataset structure.
+
+dim(schedules_2024_sample)
+names(schedules_2024_sample)
+glimpse(schedules_2024_sample)
+
+# Compare the variable names with the 2025 dataset.
+
+identical(names(schedules_2024_sample),
+  names(schedules_sample))
+
+View(schedules_2024_sample)
+
+# 30. Investigate October 2024 schedule classifications -----
+
+# Source: Metropolitan Transportation Authority (MTA)
+# MTA Subway Schedules: 2024
+# https://data.ny.gov/Transportation/MTA-Subway-Schedules-2024/ebrw-j62c
+
+# Select Tuesday, October 15, 2024, to maintain
+# temporal consistency with the daily ridership test.
+
+# Examine schedule classifications by subway line,
+# service code, supplemental schedule number,
+# schedule file number, and revenue service.
+
+schedule_2024_query <- paste(
+  "SELECT line,",
+  "service_code,",
+  "supplement_schedule_number,",
+  "schedule_file_number,",
+  "revenue_service,",
+  "COUNT(*) AS records",
+  "WHERE service_date = '2024-10-15T00:00:00'",
+  "GROUP BY line, service_code,",
+  "supplement_schedule_number,",
+  "schedule_file_number, revenue_service",
+  "ORDER BY line, records DESC")
+
+# Construct the API request URL.
+
+schedule_2024_url <- paste0("https://data.ny.gov/resource/ebrw-j62c.csv?$query=",
+  URLencode(schedule_2024_query, reserved = TRUE))
+
+# Import the aggregated schedule classifications.
+
+schedule_2024_test <- read_csv(
+  schedule_2024_url,
+  col_types = cols(.default = col_character(),
+    records = col_double()))
+
+# Examine the resulting dataset.
+
+dim(schedule_2024_test)
+names(schedule_2024_test)
+glimpse(schedule_2024_test)
+View(schedule_2024_test)
+
+# Calculate the total number of underlying records.
+
+sum(schedule_2024_test$records)
+
+# Examine service code classifications.
+
+schedule_2024_test %>%
+  group_by(service_code) %>%
+  summarize(total_records = sum(records))
+
+# Examine revenue service classifications.
+
+schedule_2024_test %>%
+  group_by(revenue_service) %>%
+  summarize(total_records = sum(records))
+
+# Count unique subway line identifiers.
+
+n_distinct(schedule_2024_test$line)
+
+# Examine passenger-service schedule files
+# for each subway line.
+
+schedule_2024_test %>%
+  filter(revenue_service == "1") %>%
+  count(line, sort = TRUE) %>%
+  print(n = Inf)
+
+# Calculate passenger-service stop-level
+# records for each subway line.
+
+schedule_2024_test %>%
+  filter(revenue_service == "1") %>%
+  group_by(line) %>%
+  summarize(total_records = sum(records)) %>%
+  arrange(desc(total_records)) %>%
+  print(n = Inf)
+
+# Check for missing values.
+
+colSums(is.na(schedule_2024_test))
+
+# 31. Collect October 2024 scheduled departures -------------
+
+# Source: Metropolitan Transportation Authority (MTA)
+# MTA Subway Schedules: 2024
+# https://data.ny.gov/Transportation/MTA-Subway-Schedules-2024/ebrw-j62c
+
+# Retrieve scheduled passenger-service departures
+# for Tuesday, October 15, 2024.
+
+# Retain the variables necessary for identifying
+# train trips, stations, directions, departure times,
+# and potentially overlapping schedule files.
+
+# Exclude non-revenue service records and records
+# without scheduled departure times.
+
+schedule_departures_query <- paste(
+  "SELECT service_date,",
+  "service_code,",
+  "train_id,",
+  "line,",
+  "trip_line,",
+  "direction,",
+  "stop_order,",
+  "gtfs_stop_id,",
+  "departure_time,",
+  "date_difference,",
+  "revenue_service,",
+  "path_id,",
+  "supplement_schedule_number,",
+  "schedule_file_number",
+  "WHERE service_date = '2024-10-15T00:00:00'",
+  "AND revenue_service = '1'",
+  "AND departure_time IS NOT NULL",
+  "ORDER BY line, train_id, stop_order",
+  "LIMIT 300000")
+
+# Construct the API request URL.
+
+schedule_departures_url <- paste0(
+  "https://data.ny.gov/resource/ebrw-j62c.csv?$query=",
+  URLencode(schedule_departures_query, reserved = TRUE))
+
+# Import scheduled departure records.
+
+schedule_departures <- read_csv(schedule_departures_url,
+  col_types = cols(
+    .default = col_character()))
+
+# Examine the resulting dataset.
+
+dim(schedule_departures)
+names(schedule_departures)
+glimpse(schedule_departures)
+View(schedule_departures)
+
+# Count unique subway line identifiers.
+
+n_distinct(schedule_departures$line)
+
+# Count unique GTFS stop identifiers.
+
+n_distinct(schedule_departures$gtfs_stop_id)
+
+# Check for missing values.
+
+colSums(is.na(schedule_departures))
+
+# 32. Validate scheduled departure records ------------------
+
+# Examine service code classifications.
+
+schedule_departures %>%
+  count(service_code)
+
+# Verify revenue service classifications.
+
+schedule_departures %>%
+  count(revenue_service)
+
+# Examine travel directions.
+
+schedule_departures %>%
+  count(direction)
+
+# Examine departures occurring after midnight
+# relative to the scheduled service date.
+
+schedule_departures %>%
+  count(date_difference)
+
+# Count unique train identifiers.
+
+n_distinct(schedule_departures$train_id)
+
+# Identify completely duplicated records.
+
+sum(duplicated(schedule_departures))
+
+# Identify potentially duplicated train departures
+# across schedule files.
+
+schedule_departures %>%
+  count(service_date,
+    line,
+    train_id,
+    direction,
+    gtfs_stop_id,
+    departure_time
+  ) %>%
+  filter(n > 1) %>%
+  arrange(desc(n))
+
+# Identify train-stop observations appearing
+# more than once, regardless of departure time.
+
+schedule_departures %>%
+  count(service_date,
+    line,
+    train_id,
+    direction,
+    gtfs_stop_id,
+    stop_order
+  ) %>%
+  filter(n > 1) %>%
+  arrange(desc(n))
+
+# Identify scheduled GTFS stop identifiers
+# that do not match the station inventory.
+
+schedule_departures %>%
+  distinct(gtfs_stop_id) %>%
+  anti_join(stations,
+    by = "gtfs_stop_id")
+
+# Examine unmatched scheduled departure records
+# and their associated subway lines.
+
+schedule_departures %>%
+  anti_join(stations,
+    by = "gtfs_stop_id"
+  ) %>%
+  count(gtfs_stop_id, line, sort = TRUE)
+
+# Identify stations without matching
+# scheduled departure records.
+
+stations %>%
+  anti_join(
+    schedule_departures,
+    by = "gtfs_stop_id"
+  ) %>%
+  select(gtfs_stop_id,
+    station_id,
+    complex_id,
+    stop_name,
+    borough,
+    daytime_routes)
+
+# 33. Investigate schedule data discrepancies ----------------
+
+# Investigate scheduled GTFS stop identifiers
+# that do not match the station inventory.
+
+schedule_unmatched <- schedule_departures %>%
+  anti_join(stations,
+    by = "gtfs_stop_id")
+
+# Examine the unmatched records.
+
+dim(schedule_unmatched)
+glimpse(schedule_unmatched)
+View(schedule_unmatched)
+
+# Examine unmatched identifiers by route,
+# direction, and scheduled path.
+
+schedule_unmatched %>%
+  count(gtfs_stop_id,
+    line,
+    trip_line,
+    direction,
+    path_id,
+    sort = TRUE
+  ) %>%
+  print(n = Inf)
+
+# Check whether the unmatched identifiers
+# appear in the subway entrance inventory.
+
+entrances %>%
+  filter(gtfs_stop_id %in% c("D23", "F10"))
+
+# Investigate departures assigned to the
+# previous calendar day.
+
+schedule_departures %>%
+  filter(date_difference == "-1") %>%
+  select(service_date,
+    train_id,
+    line,
+    direction,
+    gtfs_stop_id,
+    departure_time,
+    date_difference
+  ) %>%
+  print(width = Inf)
+
+# Examine the earliest and latest
+# scheduled departure timestamps.
+
+min(schedule_departures$departure_time)
+max(schedule_departures$departure_time)
+
+# Examine departures by calendar date.
+
+schedule_departures %>%
+  mutate(departure_date = str_sub(departure_time, 1, 10)
+  ) %>%
+  count(departure_date)
+
+# 34. Preserve October 2024 schedule data -------------------
+
+# Preserve the original API extract containing
+# 228,092 scheduled passenger-service departures
+# for the October 15, 2024 service day.
+
+# Retain all records, including unmatched GTFS
+# stop identifiers and date discrepancies.
+
+# No records are removed or modified at this stage.
+
+write_csv(schedule_departures,
+  "data_raw/mta_subway_departures_2024_10_15.csv")
+
+# Preserve aggregated schedule classifications
+# for documentation and reproducibility.
+
+write_csv(schedule_2024_test,
+  "references/mta_schedule_classifications_2024_10_15.csv")
+
+# Preserve unmatched departure records for
+# subsequent investigation and documentation.
+
+write_csv(schedule_unmatched,
+  "references/mta_unmatched_schedule_stops.csv")
+
+# Verify that all three files were successfully saved.
+
+file.exists("data_raw/mta_subway_departures_2024_10_15.csv")
+
+file.exists("references/mta_schedule_classifications_2024_10_15.csv")
+
+file.exists("references/mta_unmatched_schedule_stops.csv")
+
+# Examine the size of the main schedule data file
+# in megabytes before committing to GitHub.
+
+file.size("data_raw/mta_subway_departures_2024_10_15.csv"
+) / 1024^2
