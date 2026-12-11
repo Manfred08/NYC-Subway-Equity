@@ -620,38 +620,33 @@ schedule_departures %>%
 
 # Create a summary of the validated research datasets.
 
-validation_summary <- tibble(
-  dataset = c("MTA subway stations",
+validation_summary <- tibble(dataset = c("MTA subway stations",
     "MTA subway entrances",
     "NYC census tract boundaries",
     "ACS socioeconomic data",
     "October 2024 ridership",
-    "October 15, 2024 scheduled departures"
-  ),
+    "October 15, 2024 scheduled departures"),
   
   records = c(nrow(stations),
     nrow(entrances),
     nrow(tracts),
     nrow(acs_nyc),
     nrow(ridership_october),
-    nrow(schedule_departures)
-  ),
+    nrow(schedule_departures)),
   
   variables = c(ncol(stations),
     ncol(entrances),
     ncol(tracts),
     ncol(acs_nyc),
     ncol(ridership_october),
-    ncol(schedule_departures)
-  ),
+    ncol(schedule_departures)),
   
   duplicated_records = c(sum(duplicated(stations)),
     sum(duplicated(entrances)),
     sum(duplicated(tract_attributes)),
     sum(duplicated(acs_nyc)),
     sum(duplicated(ridership_october)),
-    sum(duplicated(schedule_departures)))
-)
+    sum(duplicated(schedule_departures))))
 
 # Examine the validation summary.
 
@@ -702,20 +697,20 @@ file.exists("documentation/dataset_matching_summary.csv")
 # A. Import the additional raw personal earnings dataset.
 
 acs_earnings <- read_csv("data_raw/nyc_acs_personal_earnings_2024.csv",
-  col_types = cols(GEOID = col_character(),
-    NAME = col_character(),
-    median_earningsE = col_double(),
-    median_earningsM = col_double()))
+                         col_types = cols(GEOID = col_character(),
+                                          NAME = col_character(),
+                                          median_earningsE = col_double(),
+                                          median_earningsM = col_double()))
 
-# B. Import the existing processed socioeconomic indicators.
 
-tracts_socioeconomic <- read_csv(
-  "data_processed/nyc_tract_socioeconomic_indicators.csv",
-  col_types = cols(.default = col_double(),
-    geoid = col_character(),
-    tract_name = col_character(),
-    income_quartile = col_character(),
-    income_group = col_character()))
+# B. Import census tract identifiers from raw boundaries.
+
+tracts_socioeconomic <- sf::st_read(
+  "data_raw/nyc_census_tracts_2020.geojson",
+  quiet = TRUE) %>%
+  sf::st_drop_geometry() %>%
+  select(geoid)
+
 
 # C. Verify the imported datasets.
 
@@ -725,22 +720,27 @@ dim(tracts_socioeconomic)
 
 problems(acs_earnings)
 
-problems(tracts_socioeconomic)
+tracts_socioeconomic %>%
+  summarize(
+    total_tracts = n(),
+    unique_geoids = n_distinct(geoid),
+    missing_geoids = sum(is.na(geoid)))
 
 
 # D. Identify earnings records outside the research boundaries.
 
 earnings_unmatched <- acs_earnings %>%
   anti_join(tracts_socioeconomic,
-    by = c("GEOID" = "geoid"))
+            by = c("GEOID" = "geoid"))
 
 print(earnings_unmatched, width = Inf)
+
 
 # E. Identify research tracts without a matching earnings record.
 
 tracts_unmatched_earnings <- tracts_socioeconomic %>%
   anti_join(acs_earnings,
-    by = c("geoid" = "GEOID"))
+            by = c("geoid" = "GEOID"))
 
 nrow(tracts_unmatched_earnings)
 
@@ -748,6 +748,56 @@ nrow(tracts_unmatched_earnings)
 # F. Calculate the geographic matching rate.
 
 earnings_matching_rate <- (1 - nrow(tracts_unmatched_earnings) /
-    nrow(tracts_socioeconomic)) * 100
+                             nrow(tracts_socioeconomic)) * 100
 
 print(earnings_matching_rate)
+
+# 12. Validate Heat Vulnerability Index datasets --------
+
+# Import raw datasets
+
+hvi_raw <- read_csv(
+  "data_raw/nyc_heat_vulnerability_index.csv",
+  col_types = cols(.default = col_character())
+) %>%
+  janitor::clean_names()
+
+zcta_raw <- sf::st_read(
+  "data_raw/nyc_zcta_boundaries_2020.shp",
+  quiet = TRUE)
+
+# Inspect identifiers and variables
+
+names(hvi_raw)
+
+names(zcta_raw)
+
+head(hvi_raw)
+
+head(zcta_raw %>% sf::st_drop_geometry())
+
+# Check dimensions
+
+dim(hvi_raw)
+
+dim(zcta_raw)
+
+# Check missing values
+
+colSums(is.na(hvi_raw))
+
+# Check duplicate records
+
+sum(duplicated(hvi_raw))
+
+sum(duplicated(zcta_raw$zcta5))
+
+# Check spatial geometry
+
+table(sf::st_geometry_type(zcta_raw))
+
+sum(!sf::st_is_valid(zcta_raw))
+
+sum(sf::st_is_empty(zcta_raw))
+
+sf::st_crs(zcta_raw)$epsg

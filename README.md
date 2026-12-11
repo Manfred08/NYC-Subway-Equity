@@ -236,6 +236,41 @@ These findings represent hypothetical neighborhood-level financial scenarios rat
 
 Detailed methodology is available in [Financial Affordability Methodology](documentation/financial_affordability_methodology.md).
 
+### Environmental Vulnerability Analysis
+
+Environmental vulnerability is measured using the NYC Heat Vulnerability Index (HVI), obtained from the previously completed heat vulnerability mapping project. The source dataset contains 184 HVI rankings associated with 2020 ZIP Code Tabulation Areas (ZCTAs).
+
+The HVI rankings were joined to 221 ZCTA boundary polygons using standardized geographic identifiers. All 184 HVI records were successfully matched.
+
+To integrate environmental vulnerability with census tract socioeconomic and transportation affordability indicators, the following procedures were applied:
+
+1. Transform ZCTA and census tract boundaries to EPSG:2263.
+2. Calculate spatial intersections between census tracts and ZCTAs.
+3. Assign each census tract the HVI ranking of its largest geographically overlapping ZCTA.
+4. Classify HVI rankings of 4 and 5 as high heat vulnerability.
+5. Exclude assignments with less than 50% geographic overlap or missing HVI rankings from the primary cumulative disadvantage classification.
+
+The spatial integration produced 4,376 positive-area intersections. Of the 2,325 census tracts, 2,316 received HVI rankings, representing 99.61% coverage. The median geographic overlap was 99.99%.
+
+After applying the geographic screening criterion, 2,287 census tracts remained eligible for environmental vulnerability classification, including 1,176 classified as highly heat vulnerable.
+
+The original assigned rankings and overlap percentages are retained for transparency and potential sensitivity analysis.
+
+#### Limitations
+
+- Assigned HVI rankings represent ZCTA-level vulnerability rather than independently measured census tract vulnerability.
+- Geographic overlap is area-based rather than population-weighted.
+- The 50% overlap threshold is a researcher-defined screening criterion.
+- HVI rankings do not directly measure heat exposure during subway journeys.
+- The original HVI reference year requires further verification.
+
+#### Processed Outputs
+
+- `data_processed/nyc_tract_hvi_indicators.csv`
+- `data_processed/nyc_tract_cumulative_indicators.csv`
+- `zcta_hvi` layer in `nyc_subway_equity.gpkg`
+- `census_tracts_cumulative` layer in `nyc_subway_equity.gpkg`
+
 ## Research Dataset Inventory
 
 The validated research datasets contain:

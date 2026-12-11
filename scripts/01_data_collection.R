@@ -1667,7 +1667,6 @@ payroll_tax_parameters <- tibble(tax_type = c("Social Security",
     0.0145,
     0.009))
 
-
 # I. Inspect the payroll tax dataset.
 
 dim(payroll_tax_parameters)
@@ -1676,30 +1675,25 @@ print(payroll_tax_parameters, width = Inf)
 
 glimpse(payroll_tax_parameters)
 
-
 # J. Validate the payroll tax parameters.
 
 # Check for missing values.
 
 sum(is.na(payroll_tax_parameters))
 
-
 # Check for duplicate tax categories.
 
 sum(duplicated(payroll_tax_parameters$tax_type))
-
 
 # Check for invalid income boundaries.
 
 sum(payroll_tax_parameters$upper_bound <=
     payroll_tax_parameters$lower_bound)
 
-
 # Check for invalid tax rates.
 
 sum(payroll_tax_parameters$tax_rate < 0 |
     payroll_tax_parameters$tax_rate > 1)
-
 
 # K. Verify the combined regular payroll tax rate.
 
@@ -1710,7 +1704,6 @@ regular_payroll_rate <- payroll_tax_parameters %>%
 
 print(regular_payroll_rate)
 
-
 # L. Export the two tax reference datasets.
 
 write_csv(income_tax_brackets,
@@ -1719,7 +1712,6 @@ write_csv(income_tax_brackets,
 write_csv(payroll_tax_parameters,
   "data_raw/payroll_tax_parameters_2024.csv")
 
-
 # M. Verify the exported tax datasets.
 
 file.exists("data_raw/income_tax_brackets_2024.csv")
@@ -1727,3 +1719,37 @@ file.exists("data_raw/income_tax_brackets_2024.csv")
 file.exists("data_raw/payroll_tax_parameters_2024.csv")
 
 list.files("data_raw")
+
+# 39. Import Heat Vulnerability Index datasets --------
+
+# Import HVI rankings
+
+hvi_raw <- read_csv(
+  "data_raw/nyc_heat_vulnerability_index.csv",
+  col_types = cols(.default = col_character())
+)
+
+# Import ZCTA boundaries
+
+zcta_raw <- sf::st_read(
+  "data_raw/nyc_zcta_boundaries_2020.shp",
+  quiet = TRUE
+)
+
+# Inspect imported datasets
+
+dim(hvi_raw)
+
+names(hvi_raw)
+
+head(hvi_raw)
+
+dim(zcta_raw)
+
+names(zcta_raw)
+
+sf::st_crs(zcta_raw)
+
+# Verify raw data files
+
+length(list.files("data_raw"))
