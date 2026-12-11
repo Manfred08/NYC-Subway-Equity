@@ -4915,3 +4915,256 @@ affordability_check %>%
                           na.rm = TRUE)
   ) %>%
   print(width = Inf)
+
+# 40. Clean and integrate Heat Vulnerability Index --------
+
+# Import HVI rankings
+
+hvi_raw <- read_csv(
+  "data_raw/nyc_heat_vulnerability_index.csv",
+  col_types = cols(.default = col_character())
+) %>%
+  janitor::clean_names()
+
+# Import ZCTA boundaries
+
+zcta_raw <- sf::st_read("data_raw/nyc_zcta_boundaries_2020.shp",
+  quiet = TRUE)
+
+# Clean HVI rankings
+
+hvi_clean <- hvi_raw %>%
+  rename(zcta5 = zip_code_tabulation_area_zcta_2020,
+    hvi_score = heat_vulnerability_index_hvi
+  ) %>%
+  mutate(hvi_score = as.integer(hvi_score),
+    high_heat_vulnerability = hvi_score %in% c(4, 5))
+
+# Prepare ZCTA boundaries
+
+zcta_clean <- zcta_raw %>%
+  select(zcta5) %>%
+  sf::st_transform(crs = 2263)
+
+# Join HVI rankings with ZCTA boundaries
+
+zcta_hvi <- zcta_clean %>%
+  left_join(hvi_clean,
+    by = "zcta5",
+    relationship = "one-to-one")
+
+# Validate geographic matching
+
+dim(hvi_clean)
+
+dim(zcta_hvi)
+
+sum(duplicated(hvi_clean$zcta5))
+
+table(zcta_hvi$hvi_score, useNA = "always")
+
+table(zcta_hvi$high_heat_vulnerability, useNA = "always")
+
+hvi_clean %>%
+  anti_join(zcta_clean %>% sf::st_drop_geometry(),
+    by = "zcta5")
+
+sf::st_crs(zcta_hvi)$epsg
+
+sum(!sf::st_is_valid(zcta_hvi))
+
+# 41. Assign HVI rankings to census tracts --------
+
+# Import and project census tract boundaries
+
+tracts_projected <- sf::st_read(
+  "data_raw/nyc_census_tracts_2020.geojson",
+  quiet = TRUE
+) %>%
+  sf::st_transform(crs = 2263)
+
+# Prepare census tract boundaries
+
+tracts_hvi_base <- tracts_projected %>%
+  select(geoid) %>%
+  mutate(tract_area = as.numeric(sf::st_area(geometry)))
+
+# Calculate geographic intersections
+
+tract_zcta_overlap <- sf::st_intersection(
+  tracts_hvi_base,
+  zcta_hvi
+) %>%
+  mutate(overlap_area = as.numeric(sf::st_area(geometry)),
+    overlap_pct = overlap_area / tract_area * 100
+  ) %>%
+  filter(overlap_area > 0)
+
+# Identify largest overlapping ZCTA
+
+tract_hvi_lookup <- tract_zcta_overlap %>%
+  sf::st_drop_geometry() %>%
+  arrange(geoid, desc(overlap_area), zcta5) %>%
+  group_by(geoid) %>%
+  slice_head(n = 1) %>%
+  ungroup() %>%
+  select(geoid,
+    zcta5,
+    hvi_score,
+    high_heat_vulnerability,
+    overlap_pct)
+
+# Join HVI rankings to census tracts
+
+tracts_hvi <- tracts_projected %>%
+  left_join(tract_hvi_lookup,
+    by = "geoid",
+    relationship = "one-to-one")
+
+# Validate spatial assignment
+
+dim(tract_zcta_overlap)
+
+dim(tract_hvi_lookup)
+
+dim(tracts_hvi)
+
+sum(duplicated(tracts_hvi$geoid))
+
+table(tracts_hvi$hvi_score, useNA = "always")
+
+table(tracts_hvi$high_heat_vulnerability,
+  useNA = "always")
+
+summary(tracts_hvi$overlap_pct)
+
+sum(tracts_hvi$overlap_pct < 50, na.rm = TRUE)
+
+sum(is.na(tracts_hvi$zcta5))
+
+sum(is.na(tracts_hvi$hvi_score))
+
+# 42. Integrate HVI and financial affordability --------
+
+# Import financial affordability indicators
+
+affordability_indicators <- read_csv("data_processed/nyc_tract_affordability_indicators.csv",
+  col_types = cols(geoid = col_character(),
+    tract_name = col_character(),
+    income_quartile = col_character(),
+    income_group = col_character(),
+    earnings_quartile = col_character(),
+    earnings_group = col_character(),
+    budget_status_solo = col_character(),
+    budget_status_shared = col_character(),
+    rent_missing = col_logical(),
+    rent_upper_censored = col_logical(),
+    no_residential_households = col_logical(),
+    affordability_eligible = col_logical(),
+    nys_recapture_flag = col_logical(),
+    .default = col_double()))
+
+# Integrate environmental and financial indicators
+
+tracts_cumulative <- tracts_hvi %>%
+  left_join(affordability_indicators,
+    by = "geoid",
+    relationship = "one-to-one"
+  ) %>%
+  mutate(hvi_assignment_reliable = !is.na(hvi_score) &
+      !is.na(overlap_pct) & overlap_pct >= 50,
+    
+    high_heat_vulnerability_analysis = if_else(
+      hvi_assignment_reliable,
+      high_heat_vulnerability,
+      NA),
+    
+    financial_deficit_solo = if_else(
+      affordability_eligible,
+      monthly_residual_after_transit_solo < 0,
+      NA),
+    
+    financial_deficit_shared = if_else(
+      affordability_eligible,
+      monthly_residual_after_transit_shared < 0,
+      NA))
+
+# Validate integrated dataset
+
+dim(tracts_cumulative)
+
+sum(duplicated(tracts_cumulative$geoid))
+
+sum(tracts_cumulative$population, na.rm = TRUE)
+
+table(tracts_cumulative$hvi_assignment_reliable,
+  useNA = "always")
+
+table(tracts_cumulative$high_heat_vulnerability_analysis,
+  useNA = "always")
+
+table(tracts_cumulative$financial_deficit_solo,
+  useNA = "always")
+
+table(tracts_cumulative$financial_deficit_shared,
+  useNA = "always")
+
+sf::st_crs(tracts_cumulative)$epsg
+
+# 43. Export integrated HVI datasets --------
+
+# Export tract-level HVI indicators
+
+tracts_hvi %>%
+  sf::st_drop_geometry() %>%
+  select(geoid,
+    zcta5,
+    hvi_score,
+    high_heat_vulnerability,
+    overlap_pct
+  ) %>%
+  write_csv("data_processed/nyc_tract_hvi_indicators.csv")
+
+# Export integrated cumulative indicators
+
+tracts_cumulative %>%
+  sf::st_drop_geometry() %>%
+  write_csv("data_processed/nyc_tract_cumulative_indicators.csv")
+
+# Export HVI boundaries
+
+sf::st_write(zcta_hvi,
+  "data_processed/nyc_subway_equity.gpkg",
+  layer = "zcta_hvi",
+  delete_layer = TRUE,
+  quiet = TRUE)
+
+# Export integrated census tract boundaries
+
+sf::st_write(tracts_cumulative,
+  "data_processed/nyc_subway_equity.gpkg",
+  layer = "census_tracts_cumulative",
+  delete_layer = TRUE,
+  quiet = TRUE)
+
+# Verify exported datasets
+
+sf::st_layers(
+  "data_processed/nyc_subway_equity.gpkg"
+)
+
+cumulative_check <- sf::st_read(
+  "data_processed/nyc_subway_equity.gpkg",
+  layer = "census_tracts_cumulative",
+  quiet = TRUE
+)
+
+dim(cumulative_check)
+
+sum(duplicated(cumulative_check$geoid))
+
+sum(!sf::st_is_valid(cumulative_check))
+
+sf::st_crs(cumulative_check)$epsg
+
+length(list.files("data_processed"))

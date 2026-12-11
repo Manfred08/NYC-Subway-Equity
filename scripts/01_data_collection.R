@@ -1724,17 +1724,13 @@ list.files("data_raw")
 
 # Import HVI rankings
 
-hvi_raw <- read_csv(
-  "data_raw/nyc_heat_vulnerability_index.csv",
-  col_types = cols(.default = col_character())
-)
+hvi_raw <- read_csv("data_raw/nyc_heat_vulnerability_index.csv",
+  col_types = cols(.default = col_character()))
 
 # Import ZCTA boundaries
 
-zcta_raw <- sf::st_read(
-  "data_raw/nyc_zcta_boundaries_2020.shp",
-  quiet = TRUE
-)
+zcta_raw <- sf::st_read("data_raw/nyc_zcta_boundaries_2020.shp",
+  quiet = TRUE)
 
 # Inspect imported datasets
 
