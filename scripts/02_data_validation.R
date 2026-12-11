@@ -629,8 +629,7 @@ validation_summary <- tibble(
     "October 15, 2024 scheduled departures"
   ),
   
-  records = c(
-    nrow(stations),
+  records = c(nrow(stations),
     nrow(entrances),
     nrow(tracts),
     nrow(acs_nyc),
@@ -638,8 +637,7 @@ validation_summary <- tibble(
     nrow(schedule_departures)
   ),
   
-  variables = c(
-    ncol(stations),
+  variables = c(ncol(stations),
     ncol(entrances),
     ncol(tracts),
     ncol(acs_nyc),
@@ -647,14 +645,12 @@ validation_summary <- tibble(
     ncol(schedule_departures)
   ),
   
-  duplicated_records = c(
-    sum(duplicated(stations)),
+  duplicated_records = c(sum(duplicated(stations)),
     sum(duplicated(entrances)),
     sum(duplicated(tract_attributes)),
     sum(duplicated(acs_nyc)),
     sum(duplicated(ridership_october)),
-    sum(duplicated(schedule_departures))
-  )
+    sum(duplicated(schedule_departures)))
 )
 
 # Examine the validation summary.
@@ -663,38 +659,25 @@ print(validation_summary, width = Inf)
 
 # Create a summary of dataset matching results.
 
-matching_summary <- tibble(
-  validation = c(
-    "Station complexes matched to entrances",
+matching_summary <- tibble(validation = c("Station complexes matched to entrances",
     "Census boundaries matched to ACS",
     "ACS observations matched to boundaries",
-    "Scheduled departures matched to stations"
-  ),
+    "Scheduled departures matched to stations"),
   
-  total_records = c(
-    n_distinct(stations$complex_id),
+  total_records = c(n_distinct(stations$complex_id),
     nrow(tracts),
     nrow(acs_nyc),
-    nrow(schedule_departures)
-  ),
+    nrow(schedule_departures)),
   
-  matched_records = c(
-    n_distinct(
-      stations %>%
+  matched_records = c(n_distinct(stations %>%
         semi_join(entrances, by = "complex_id") %>%
-        pull(complex_id)
-    ),
+        pull(complex_id)),
     nrow(tracts) - nrow(tracts_unmatched),
     nrow(acs_matched),
-    nrow(schedule_matched)
-  )
+    nrow(schedule_matched))
 ) %>%
-  mutate(
-    unmatched_records = total_records - matched_records,
-    matching_pct = round(
-      matched_records / total_records * 100, 4
-    )
-  )
+  mutate(unmatched_records = total_records - matched_records,
+    matching_pct = round(matched_records / total_records * 100, 4))
 
 # Examine the matching summary.
 
@@ -713,3 +696,58 @@ write_csv(matching_summary,
 file.exists("documentation/data_validation_summary.csv")
 
 file.exists("documentation/dataset_matching_summary.csv")
+
+# 11. Validate additional ACS personal earnings data --------
+
+# A. Import the additional raw personal earnings dataset.
+
+acs_earnings <- read_csv("data_raw/nyc_acs_personal_earnings_2024.csv",
+  col_types = cols(GEOID = col_character(),
+    NAME = col_character(),
+    median_earningsE = col_double(),
+    median_earningsM = col_double()))
+
+# B. Import the existing processed socioeconomic indicators.
+
+tracts_socioeconomic <- read_csv(
+  "data_processed/nyc_tract_socioeconomic_indicators.csv",
+  col_types = cols(.default = col_double(),
+    geoid = col_character(),
+    tract_name = col_character(),
+    income_quartile = col_character(),
+    income_group = col_character()))
+
+# C. Verify the imported datasets.
+
+dim(acs_earnings)
+
+dim(tracts_socioeconomic)
+
+problems(acs_earnings)
+
+problems(tracts_socioeconomic)
+
+
+# D. Identify earnings records outside the research boundaries.
+
+earnings_unmatched <- acs_earnings %>%
+  anti_join(tracts_socioeconomic,
+    by = c("GEOID" = "geoid"))
+
+print(earnings_unmatched, width = Inf)
+
+# E. Identify research tracts without a matching earnings record.
+
+tracts_unmatched_earnings <- tracts_socioeconomic %>%
+  anti_join(acs_earnings,
+    by = c("geoid" = "GEOID"))
+
+nrow(tracts_unmatched_earnings)
+
+
+# F. Calculate the geographic matching rate.
+
+earnings_matching_rate <- (1 - nrow(tracts_unmatched_earnings) /
+    nrow(tracts_socioeconomic)) * 100
+
+print(earnings_matching_rate)

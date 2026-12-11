@@ -1126,3 +1126,604 @@ file.exists("references/mta_unmatched_schedule_stops.csv")
 
 file.size("data_raw/mta_subway_departures_2024_10_15.csv"
 ) / 1024^2
+
+# 35. Collect ACS personal earnings data ---------------------
+
+# Source: U.S. Census Bureau
+# ACS 2020-2024 five-year estimates
+# Table B20002
+#
+# Median annual earnings for the population aged 16
+# and over with earnings in the past 12 months.
+#
+# Source:
+# https://api.census.gov/data/2024/acs/acs5/groups/B20002.html
+
+
+# A. Load the required packages.
+
+library(tidyverse)
+library(tidycensus)
+
+
+# B. Load the existing Census API key configuration.
+
+readRenviron("~/.Renviron")
+
+
+# C. Define the additional ACS research variable.
+
+earnings_variable <- c(
+  median_earnings = "B20002_001")
+
+
+# D. Download census tract personal earnings data
+# for all five NYC boroughs.
+
+acs_earnings <- get_acs(geography = "tract",
+  variables = earnings_variable,
+  state = "NY",
+  county = c("Bronx",
+    "Kings",
+    "New York",
+    "Queens",
+    "Richmond"),
+  year = 2024,
+  survey = "acs5",
+  output = "wide",
+  geometry = FALSE)
+
+# E. Inspect the downloaded dataset.
+
+dim(acs_earnings)
+
+names(acs_earnings)
+
+glimpse(acs_earnings)
+
+head(acs_earnings)
+
+summary(acs_earnings$median_earningsE)
+
+# F. Validate the downloaded personal earnings dataset.
+
+# Check for missing census tract identifiers.
+
+sum(is.na(acs_earnings$GEOID))
+
+# Check for duplicate census tract identifiers.
+
+sum(duplicated(acs_earnings$GEOID))
+
+# Check that all GEOIDs contain 11 characters.
+
+table(nchar(acs_earnings$GEOID))
+
+# Check for missing personal earnings estimates.
+
+sum(is.na(acs_earnings$median_earningsE))
+
+# Check for missing margins of error.
+
+sum(is.na(acs_earnings$median_earningsM))
+
+# Check for zero or negative personal earnings estimates.
+
+sum(acs_earnings$median_earningsE <= 0,
+  na.rm = TRUE)
+
+# Check for negative margins of error.
+
+sum(acs_earnings$median_earningsM < 0,
+  na.rm = TRUE)
+
+# Check whether missing estimates and missing margins
+# of error occur in the same census tracts.
+
+sum(is.na(acs_earnings$median_earningsE) !=
+    is.na(acs_earnings$median_earningsM))
+
+# G. Save the raw ACS personal earnings dataset.
+
+write_csv(acs_earnings,
+  "data_raw/nyc_acs_personal_earnings_2024.csv")
+
+
+# H. Verify that the raw dataset has been saved.
+
+file.exists("data_raw/nyc_acs_personal_earnings_2024.csv")
+
+list.files("data_raw")
+
+# 36. Collect ACS housing expenditure data ------------------
+
+# Source: U.S. Census Bureau
+# ACS 2020-2024 five-year estimates
+# Table B25064
+#
+# Median monthly gross rent.
+# Gross rent includes applicable tenant-paid
+# utilities and fuel costs.
+#
+# Source:
+# https://api.census.gov/data/2024/acs/acs5/groups/B25064.html
+
+# A. Define the additional ACS housing variable.
+
+housing_variable <- c(median_gross_rent = "B25064_001")
+
+
+# B. Download median gross rent estimates
+# for all five NYC boroughs.
+
+acs_housing <- get_acs(geography = "tract",
+  variables = housing_variable,
+  state = "NY",
+  county = c("Bronx",
+    "Kings",
+    "New York",
+    "Queens",
+    "Richmond"),
+  year = 2024,
+  survey = "acs5",
+  output = "wide",
+  geometry = FALSE)
+
+# C. Inspect the downloaded housing dataset.
+
+dim(acs_housing)
+
+names(acs_housing)
+
+glimpse(acs_housing)
+
+head(acs_housing)
+
+summary(acs_housing$median_gross_rentE)
+
+# D. Check for missing housing estimates.
+
+sum(is.na(acs_housing$median_gross_rentE))
+
+sum(is.na(acs_housing$median_gross_rentM))
+
+# E. Validate the downloaded housing expenditure dataset.
+
+# Check for missing census tract identifiers.
+
+sum(is.na(acs_housing$GEOID))
+
+# Check for duplicate census tract identifiers.
+
+sum(duplicated(acs_housing$GEOID))
+
+# Check that all GEOIDs contain 11 characters.
+
+table(nchar(acs_housing$GEOID))
+
+# Check for zero or negative gross rent estimates.
+
+sum(acs_housing$median_gross_rentE <= 0,
+  na.rm = TRUE)
+
+# Check for negative margins of error.
+
+sum(acs_housing$median_gross_rentM < 0,
+  na.rm = TRUE)
+
+# F. Investigate missing estimates and margins of error.
+
+table(estimate_missing = is.na(acs_housing$median_gross_rentE),
+  moe_missing = is.na(
+    acs_housing$median_gross_rentM))
+
+# Identify valid rent estimates with missing margins
+# of error.
+
+housing_missing_moe <- acs_housing %>%
+  filter(!is.na(median_gross_rentE),
+    is.na(median_gross_rentM))
+
+dim(housing_missing_moe)
+
+summary(housing_missing_moe$median_gross_rentE)
+
+# Examine the most common rent values among
+# observations with missing margins of error.
+
+housing_missing_moe %>%
+  count(median_gross_rentE, sort = TRUE) %>%
+  head(10) %>%
+  print()
+
+# G. Investigate the maximum reported gross rent.
+
+sum(acs_housing$median_gross_rentE == 3501,
+  na.rm = TRUE)
+
+acs_housing %>%
+  filter(median_gross_rentE == 3501) %>%
+  select(GEOID,
+    NAME,
+    median_gross_rentE,
+    median_gross_rentM
+  ) %>%
+  head(10) %>%
+  print(width = Inf)
+
+# H. Export the raw ACS housing expenditure dataset.
+
+write_csv(acs_housing,
+  "data_raw/nyc_acs_housing_2024.csv")
+
+# I. Verify the exported dataset.
+
+file.exists("data_raw/nyc_acs_housing_2024.csv")
+
+list.files("data_raw")
+
+# 37. Collect ALICE essential expenditure benchmarks --------
+
+# Source: United For ALICE (2026)
+# The State of ALICE in New York:
+# 2026 Update on Financial Hardship
+#
+# Figure 3, printed pages 4-5 (PDF pages 5-6).
+#
+# Reference year: 2024
+# Geography: New York State
+# Household type: Single adult, age 18-64
+#
+# Source document:
+# references/2026-NYS-ALICE-Report.pdf
+#
+# Monthly expenditure figures manually transcribed
+# from the original published report.
+
+
+# A. Create the original ALICE expenditure dataset.
+
+alice_budget <- tibble(expenditure_category = c("Housing",
+    "Childcare",
+    "Food",
+    "Transportation",
+    "Healthcare",
+    "Technology",
+    "Miscellaneous",
+    "Taxes"),
+  
+  monthly_cost = c(1210,
+    0,
+    518,
+    385,
+    204,
+    129,
+    245,
+    472),
+  
+  reference_year = 2024,
+  
+  publication_year = 2026,
+  
+  geography = "New York State",
+  
+  household_type = "Single adult, age 18-64")
+
+
+# B. Calculate annual expenditure for each category.
+
+alice_budget <- alice_budget %>%
+  mutate(annual_cost = monthly_cost * 12)
+
+# C. Inspect the expenditure dataset.
+
+dim(alice_budget)
+
+glimpse(alice_budget)
+
+print(alice_budget, width = Inf)
+
+
+# D. Calculate the total monthly and annual budget.
+
+alice_monthly_total <- sum(alice_budget$monthly_cost)
+
+alice_annual_total <- sum(alice_budget$annual_cost)
+
+print(alice_monthly_total)
+
+print(alice_annual_total)
+
+
+# E. Validate against the published report.
+
+alice_monthly_total == 3163
+
+alice_annual_total == 37956
+
+
+# Check for duplicate expenditure categories.
+
+sum(duplicated(alice_budget$expenditure_category))
+
+
+# Check for missing values.
+
+sum(is.na(alice_budget))
+
+
+# Check for negative expenditure values.
+
+sum(alice_budget$monthly_cost < 0)
+
+
+# F. Export the original expenditure benchmarks.
+
+write_csv(alice_budget,
+  "data_raw/alice_ny_single_adult_budget_2024.csv")
+
+# G. Verify the exported file.
+
+file.exists("data_raw/alice_ny_single_adult_budget_2024.csv")
+
+list.files("data_raw")
+
+# 38. Collect 2024 individual income tax parameters ---------
+
+# Standardized tax scenario:
+# Single adult, full-year NYC resident.
+# All earnings treated as employee wages.
+# Standard deductions applied.
+#
+# Federal source:
+# IRS Revenue Procedure 2023-34
+# https://www.irs.gov/pub/irs-drop/rp-23-34.pdf
+
+
+# A. Define the 2024 standard deductions.
+
+federal_standard_deduction <- 14600
+
+nys_standard_deduction <- 8000
+
+nyc_standard_deduction <- 8000
+
+
+# B. Create the federal marginal tax bracket dataset.
+
+federal_tax_brackets <- tibble(
+  jurisdiction = "Federal",
+  
+  tax_year = 2024,
+  
+  filing_status = "Single",
+  
+  lower_bound = c(0,
+    11600,
+    47150,
+    100525,
+    191950,
+    243725,
+    609350),
+  
+  upper_bound = c(11600,
+    47150,
+    100525,
+    191950,
+    243725,
+    609350,
+    Inf),
+  
+  marginal_rate = c(0.10,
+    0.12,
+    0.22,
+    0.24,
+    0.32,
+    0.35,
+    0.37),
+  
+  standard_deduction = federal_standard_deduction)
+
+# C. Inspect and validate the federal tax brackets.
+
+dim(federal_tax_brackets)
+
+print(federal_tax_brackets, width = Inf)
+
+sum(is.na(federal_tax_brackets))
+
+sum(federal_tax_brackets$upper_bound <=
+    federal_tax_brackets$lower_bound)
+
+sum(federal_tax_brackets$marginal_rate < 0 |
+    federal_tax_brackets$marginal_rate > 1)
+
+# D. Create the New York State marginal tax brackets.
+
+# Source: 2024 IT-201 instructions
+# https://www.tax.ny.gov/forms/html-instructions/2024/it/it201i-2024.htm
+
+nys_tax_brackets <- tibble(jurisdiction = "New York State",
+  
+  tax_year = 2024,
+  
+  filing_status = "Single",
+  
+  lower_bound = c(0,
+    8500,
+    11700,
+    13900,
+    80650,
+    215400,
+    1077550,
+    5000000,
+    25000000),
+  
+  upper_bound = c(8500,
+    11700,
+    13900,
+    80650,
+    215400,
+    1077550,
+    5000000,
+    25000000,
+    Inf),
+  
+  marginal_rate = c(0.04,
+    0.045,
+    0.0525,
+    0.055,
+    0.06,
+    0.0685,
+    0.0965,
+    0.103,
+    0.109),
+  
+  standard_deduction = nys_standard_deduction)
+
+# E. Create the New York City marginal tax brackets.
+
+nyc_tax_brackets <- tibble(jurisdiction = "New York City",
+  
+  tax_year = 2024,
+  
+  filing_status = "Single",
+  
+  lower_bound = c(0,
+    12000,
+    25000,
+    50000),
+  
+  upper_bound = c(12000,
+    25000,
+    50000,
+    Inf),
+  
+  marginal_rate = c(0.03078,
+    0.03762,
+    0.03819,
+    0.03876),
+  
+  standard_deduction = nyc_standard_deduction)
+
+# F. Combine the three income tax bracket datasets.
+
+income_tax_brackets <- bind_rows(federal_tax_brackets,
+  nys_tax_brackets,
+  nyc_tax_brackets)
+
+# G. Inspect and validate the combined tax dataset.
+
+dim(income_tax_brackets)
+
+print(income_tax_brackets, width = Inf, n = Inf)
+
+# Count the number of brackets by jurisdiction.
+
+income_tax_brackets %>%
+  count(jurisdiction)
+
+# Check for missing values.
+
+sum(is.na(income_tax_brackets))
+
+# Check for invalid tax bracket boundaries.
+
+sum(income_tax_brackets$upper_bound <=
+    income_tax_brackets$lower_bound)
+
+# Check for invalid marginal tax rates.
+
+sum(income_tax_brackets$marginal_rate < 0 |
+    income_tax_brackets$marginal_rate > 1)
+
+# Check for duplicate tax bracket records.
+
+sum(duplicated(income_tax_brackets %>%
+      select(jurisdiction, lower_bound, upper_bound)))
+
+# H. Create the 2024 employee payroll tax dataset.
+
+# Sources:
+# https://www.ssa.gov/oact/cola/cbb.html
+# https://www.irs.gov/taxtopics/tc751
+# https://www.irs.gov/taxtopics/tc560
+
+payroll_tax_parameters <- tibble(tax_type = c("Social Security",
+    "Medicare",
+    "Additional Medicare"),
+  
+  tax_year = 2024,
+  
+  lower_bound = c(0,
+    0,
+    200000),
+  
+  upper_bound = c(168600,
+    Inf,
+    Inf),
+  
+  tax_rate = c(0.062,
+    0.0145,
+    0.009))
+
+
+# I. Inspect the payroll tax dataset.
+
+dim(payroll_tax_parameters)
+
+print(payroll_tax_parameters, width = Inf)
+
+glimpse(payroll_tax_parameters)
+
+
+# J. Validate the payroll tax parameters.
+
+# Check for missing values.
+
+sum(is.na(payroll_tax_parameters))
+
+
+# Check for duplicate tax categories.
+
+sum(duplicated(payroll_tax_parameters$tax_type))
+
+
+# Check for invalid income boundaries.
+
+sum(payroll_tax_parameters$upper_bound <=
+    payroll_tax_parameters$lower_bound)
+
+
+# Check for invalid tax rates.
+
+sum(payroll_tax_parameters$tax_rate < 0 |
+    payroll_tax_parameters$tax_rate > 1)
+
+
+# K. Verify the combined regular payroll tax rate.
+
+regular_payroll_rate <- payroll_tax_parameters %>%
+  filter(tax_type %in% c("Social Security", "Medicare")
+  ) %>%
+  summarize(combined_rate = sum(tax_rate))
+
+print(regular_payroll_rate)
+
+
+# L. Export the two tax reference datasets.
+
+write_csv(income_tax_brackets,
+  "data_raw/income_tax_brackets_2024.csv")
+
+write_csv(payroll_tax_parameters,
+  "data_raw/payroll_tax_parameters_2024.csv")
+
+
+# M. Verify the exported tax datasets.
+
+file.exists("data_raw/income_tax_brackets_2024.csv")
+
+file.exists("data_raw/payroll_tax_parameters_2024.csv")
+
+list.files("data_raw")

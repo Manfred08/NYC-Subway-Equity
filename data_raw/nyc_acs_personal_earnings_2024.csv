@@ -1,0 +1,2328 @@
+GEOID,NAME,median_earningsE,median_earningsM
+36005000100,Census Tract 1; Bronx County; New York,18611,16935
+36005000200,Census Tract 2; Bronx County; New York,43573,7176
+36005000400,Census Tract 4; Bronx County; New York,51742,4105
+36005001600,Census Tract 16; Bronx County; New York,35670,4924
+36005001901,Census Tract 19.01; Bronx County; New York,48598,15741
+36005001902,Census Tract 19.02; Bronx County; New York,24949,15527
+36005001903,Census Tract 19.03; Bronx County; New York,NA,NA
+36005001904,Census Tract 19.04; Bronx County; New York,NA,NA
+36005002001,Census Tract 20.01; Bronx County; New York,21583,12323
+36005002002,Census Tract 20.02; Bronx County; New York,34219,21984
+36005002300,Census Tract 23; Bronx County; New York,23646,6923
+36005002400,Census Tract 24; Bronx County; New York,NA,NA
+36005002500,Census Tract 25; Bronx County; New York,25910,3674
+36005002701,Census Tract 27.01; Bronx County; New York,22783,16090
+36005002702,Census Tract 27.02; Bronx County; New York,33043,4848
+36005002800,Census Tract 28; Bronx County; New York,49202,13722
+36005003100,Census Tract 31; Bronx County; New York,32679,20079
+36005003300,Census Tract 33; Bronx County; New York,44023,22862
+36005003500,Census Tract 35; Bronx County; New York,28438,10865
+36005003700,Census Tract 37; Bronx County; New York,47031,35702
+36005003800,Census Tract 38; Bronx County; New York,41029,22757
+36005003900,Census Tract 39; Bronx County; New York,31933,8692
+36005004001,Census Tract 40.01; Bronx County; New York,59375,28392
+36005004100,Census Tract 41; Bronx County; New York,34643,20202
+36005004200,Census Tract 42; Bronx County; New York,44362,7091
+36005004300,Census Tract 43; Bronx County; New York,31703,4720
+36005004400,Census Tract 44; Bronx County; New York,28785,6014
+36005004600,Census Tract 46; Bronx County; New York,32381,19045
+36005004800,Census Tract 48; Bronx County; New York,32302,5513
+36005005001,Census Tract 50.01; Bronx County; New York,26960,5221
+36005005002,Census Tract 50.02; Bronx County; New York,32362,4803
+36005005100,Census Tract 51; Bronx County; New York,30413,8501
+36005005200,Census Tract 52; Bronx County; New York,39353,9484
+36005005300,Census Tract 53; Bronx County; New York,16654,10552
+36005005400,Census Tract 54; Bronx County; New York,36026,6019
+36005005600,Census Tract 56; Bronx County; New York,37379,8174
+36005005902,Census Tract 59.02; Bronx County; New York,46736,16566
+36005006000,Census Tract 60; Bronx County; New York,35096,5077
+36005006100,Census Tract 61; Bronx County; New York,57691,6227
+36005006200,Census Tract 62; Bronx County; New York,30971,1566
+36005006301,Census Tract 63.01; Bronx County; New York,48597,13885
+36005006302,Census Tract 63.02; Bronx County; New York,NA,NA
+36005006400,Census Tract 64; Bronx County; New York,31286,2830
+36005006500,Census Tract 65; Bronx County; New York,40793,9845
+36005006700,Census Tract 67; Bronx County; New York,17981,14502
+36005006800,Census Tract 68; Bronx County; New York,25927,6329
+36005006900,Census Tract 69; Bronx County; New York,22259,6397
+36005007000,Census Tract 70; Bronx County; New York,37967,4379
+36005007100,Census Tract 71; Bronx County; New York,30903,7183
+36005007200,Census Tract 72; Bronx County; New York,35487,4991
+36005007300,Census Tract 73; Bronx County; New York,23987,14226
+36005007400,Census Tract 74; Bronx County; New York,42885,2718
+36005007500,Census Tract 75; Bronx County; New York,38670,14865
+36005007600,Census Tract 76; Bronx County; New York,35171,4590
+36005007700,Census Tract 77; Bronx County; New York,38816,11470
+36005007800,Census Tract 78; Bronx County; New York,42922,6562
+36005007900,Census Tract 79; Bronx County; New York,33655,3914
+36005008300,Census Tract 83; Bronx County; New York,41708,10878
+36005008400,Census Tract 84; Bronx County; New York,43939,1819
+36005008500,Census Tract 85; Bronx County; New York,32580,8111
+36005008600,Census Tract 86; Bronx County; New York,20938,4718
+36005008700,Census Tract 87; Bronx County; New York,24809,12949
+36005008900,Census Tract 89; Bronx County; New York,29728,4265
+36005009000,Census Tract 90; Bronx County; New York,35772,5491
+36005009200,Census Tract 92; Bronx County; New York,31088,7595
+36005009301,Census Tract 93.01; Bronx County; New York,33822,10412
+36005009302,Census Tract 93.02; Bronx County; New York,27857,2647
+36005009600,Census Tract 96; Bronx County; New York,45000,8890
+36005009800,Census Tract 98; Bronx County; New York,51912,16372
+36005011000,Census Tract 110; Bronx County; New York,NA,NA
+36005011502,Census Tract 115.02; Bronx County; New York,25667,6073
+36005011701,Census Tract 117.01; Bronx County; New York,24570,6439
+36005011702,Census Tract 117.02; Bronx County; New York,NA,NA
+36005011800,Census Tract 118; Bronx County; New York,37747,13084
+36005011900,Census Tract 119; Bronx County; New York,39185,5147
+36005012101,Census Tract 121.01; Bronx County; New York,24471,4699
+36005012102,Census Tract 121.02; Bronx County; New York,32679,9228
+36005012300,Census Tract 123; Bronx County; New York,26561,4984
+36005012500,Census Tract 125; Bronx County; New York,42097,11694
+36005012701,Census Tract 127.01; Bronx County; New York,27526,7347
+36005012901,Census Tract 129.01; Bronx County; New York,30405,4649
+36005013000,Census Tract 130; Bronx County; New York,41830,17806
+36005013100,Census Tract 131; Bronx County; New York,41917,9155
+36005013200,Census Tract 132; Bronx County; New York,66222,15731
+36005013300,Census Tract 133; Bronx County; New York,21150,6272
+36005013500,Census Tract 135; Bronx County; New York,26265,8474
+36005013800,Census Tract 138; Bronx County; New York,69219,23214
+36005014100,Census Tract 141; Bronx County; New York,33694,5336
+36005014300,Census Tract 143; Bronx County; New York,25884,9007
+36005014400,Census Tract 144; Bronx County; New York,32109,12079
+36005014500,Census Tract 145; Bronx County; New York,21333,6738
+36005014701,Census Tract 147.01; Bronx County; New York,21328,16913
+36005014702,Census Tract 147.02; Bronx County; New York,24032,7989
+36005014900,Census Tract 149; Bronx County; New York,40625,16157
+36005015100,Census Tract 151; Bronx County; New York,30625,3207
+36005015200,Census Tract 152; Bronx County; New York,52844,4516
+36005015300,Census Tract 153; Bronx County; New York,44875,34111
+36005015500,Census Tract 155; Bronx County; New York,39288,7848
+36005015700,Census Tract 157; Bronx County; New York,29973,2747
+36005015800,Census Tract 158; Bronx County; New York,58125,8130
+36005015900,Census Tract 159; Bronx County; New York,31216,1717
+36005016000,Census Tract 160; Bronx County; New York,49865,30156
+36005016100,Census Tract 161; Bronx County; New York,31009,11083
+36005016200,Census Tract 162; Bronx County; New York,65114,20916
+36005016300,Census Tract 163; Bronx County; New York,NA,NA
+36005016400,Census Tract 164; Bronx County; New York,53229,28154
+36005016500,Census Tract 165; Bronx County; New York,44701,5899
+36005016600,Census Tract 166; Bronx County; New York,56332,12291
+36005016700,Census Tract 167; Bronx County; New York,33929,13563
+36005016900,Census Tract 169; Bronx County; New York,26953,10311
+36005017100,Census Tract 171; Bronx County; New York,NA,NA
+36005017300,Census Tract 173; Bronx County; New York,40705,15649
+36005017500,Census Tract 175; Bronx County; New York,18379,12473
+36005017701,Census Tract 177.01; Bronx County; New York,33522,6314
+36005017702,Census Tract 177.02; Bronx County; New York,29727,3374
+36005017901,Census Tract 179.01; Bronx County; New York,31750,5134
+36005017902,Census Tract 179.02; Bronx County; New York,42604,3312
+36005018101,Census Tract 181.01; Bronx County; New York,35976,8089
+36005018102,Census Tract 181.02; Bronx County; New York,28679,5724
+36005018301,Census Tract 183.01; Bronx County; New York,45122,7600
+36005018302,Census Tract 183.02; Bronx County; New York,41815,5265
+36005018400,Census Tract 184; Bronx County; New York,48088,10129
+36005018501,Census Tract 185.01; Bronx County; New York,31431,12954
+36005018502,Census Tract 185.02; Bronx County; New York,40237,12697
+36005018900,Census Tract 189; Bronx County; New York,44776,7180
+36005019300,Census Tract 193; Bronx County; New York,40437,8246
+36005019400,Census Tract 194; Bronx County; New York,55820,10958
+36005019500,Census Tract 195; Bronx County; New York,36776,3997
+36005019700,Census Tract 197; Bronx County; New York,31900,15513
+36005019900,Census Tract 199; Bronx County; New York,36640,11685
+36005020000,Census Tract 200; Bronx County; New York,35171,10256
+36005020100,Census Tract 201; Bronx County; New York,25925,6602
+36005020200,Census Tract 202; Bronx County; New York,30145,7662
+36005020400,Census Tract 204; Bronx County; New York,47431,21911
+36005020501,Census Tract 205.01; Bronx County; New York,27245,23236
+36005020502,Census Tract 205.02; Bronx County; New York,38101,12222
+36005020601,Census Tract 206.01; Bronx County; New York,49502,2513
+36005020900,Census Tract 209; Bronx County; New York,34381,8972
+36005021001,Census Tract 210.01; Bronx County; New York,50231,15124
+36005021002,Census Tract 210.02; Bronx County; New York,56079,9656
+36005021100,Census Tract 211; Bronx County; New York,44844,22831
+36005021200,Census Tract 212; Bronx County; New York,42026,11629
+36005021301,Census Tract 213.01; Bronx County; New York,22102,9503
+36005021302,Census Tract 213.02; Bronx County; New York,24394,8730
+36005021501,Census Tract 215.01; Bronx County; New York,28601,13363
+36005021502,Census Tract 215.02; Bronx County; New York,16880,12446
+36005021601,Census Tract 216.01; Bronx County; New York,31013,2079
+36005021602,Census Tract 216.02; Bronx County; New York,31705,3774
+36005021700,Census Tract 217; Bronx County; New York,28010,5203
+36005021800,Census Tract 218; Bronx County; New York,40084,9723
+36005021900,Census Tract 219; Bronx County; New York,31358,1775
+36005022000,Census Tract 220; Bronx County; New York,26875,8174
+36005022101,Census Tract 221.01; Bronx County; New York,32490,4252
+36005022102,Census Tract 221.02; Bronx County; New York,31335,5276
+36005022200,Census Tract 222; Bronx County; New York,41944,2707
+36005022300,Census Tract 223; Bronx County; New York,30796,7420
+36005022401,Census Tract 224.01; Bronx County; New York,46473,7390
+36005022403,Census Tract 224.03; Bronx County; New York,43601,15251
+36005022404,Census Tract 224.04; Bronx County; New York,47025,4516
+36005022500,Census Tract 225; Bronx County; New York,27464,3514
+36005022701,Census Tract 227.01; Bronx County; New York,30399,10597
+36005022702,Census Tract 227.02; Bronx County; New York,32337,6478
+36005022703,Census Tract 227.03; Bronx County; New York,59926,4876
+36005022800,Census Tract 228; Bronx County; New York,55782,13709
+36005022901,Census Tract 229.01; Bronx County; New York,31587,4209
+36005022902,Census Tract 229.02; Bronx County; New York,34355,17828
+36005023000,Census Tract 230; Bronx County; New York,30506,4727
+36005023100,Census Tract 231; Bronx County; New York,27690,11796
+36005023200,Census Tract 232; Bronx County; New York,35292,11033
+36005023301,Census Tract 233.01; Bronx County; New York,34207,12104
+36005023302,Census Tract 233.02; Bronx County; New York,29937,4171
+36005023501,Census Tract 235.01; Bronx County; New York,30894,9210
+36005023502,Census Tract 235.02; Bronx County; New York,31044,9074
+36005023600,Census Tract 236; Bronx County; New York,31128,6108
+36005023702,Census Tract 237.02; Bronx County; New York,28708,5285
+36005023703,Census Tract 237.03; Bronx County; New York,30422,11020
+36005023704,Census Tract 237.04; Bronx County; New York,27109,8926
+36005023800,Census Tract 238; Bronx County; New York,40111,6299
+36005023900,Census Tract 239; Bronx County; New York,20000,12021
+36005024000,Census Tract 240; Bronx County; New York,47300,7881
+36005024100,Census Tract 241; Bronx County; New York,25658,7327
+36005024300,Census Tract 243; Bronx County; New York,37231,2643
+36005024400,Census Tract 244; Bronx County; New York,41761,8175
+36005024501,Census Tract 245.01; Bronx County; New York,28826,11264
+36005024502,Census Tract 245.02; Bronx County; New York,28074,8098
+36005024600,Census Tract 246; Bronx County; New York,47656,14733
+36005024700,Census Tract 247; Bronx County; New York,35380,11527
+36005024800,Census Tract 248; Bronx County; New York,42601,11902
+36005024900,Census Tract 249; Bronx County; New York,NA,NA
+36005025000,Census Tract 250; Bronx County; New York,39722,11757
+36005025100,Census Tract 251; Bronx County; New York,32589,13116
+36005025200,Census Tract 252; Bronx County; New York,34583,7888
+36005025300,Census Tract 253; Bronx County; New York,30034,4980
+36005025400,Census Tract 254; Bronx County; New York,49934,8033
+36005025500,Census Tract 255; Bronx County; New York,30225,5514
+36005025600,Census Tract 256; Bronx County; New York,38169,5597
+36005025700,Census Tract 257; Bronx County; New York,35769,15347
+36005026100,Census Tract 261; Bronx County; New York,69663,13750
+36005026300,Census Tract 263; Bronx County; New York,27548,9559
+36005026400,Census Tract 264; Bronx County; New York,41538,20103
+36005026500,Census Tract 265; Bronx County; New York,35581,8701
+36005026601,Census Tract 266.01; Bronx County; New York,41546,11087
+36005026602,Census Tract 266.02; Bronx County; New York,46014,3828
+36005026701,Census Tract 267.01; Bronx County; New York,32993,12436
+36005026702,Census Tract 267.02; Bronx County; New York,37276,4302
+36005026900,Census Tract 269; Bronx County; New York,29027,7931
+36005027300,Census Tract 273; Bronx County; New York,31901,9467
+36005027401,Census Tract 274.01; Bronx County; New York,73906,10570
+36005027402,Census Tract 274.02; Bronx County; New York,64418,15285
+36005027600,Census Tract 276; Bronx County; New York,37344,4825
+36005027700,Census Tract 277; Bronx County; New York,39677,19445
+36005027900,Census Tract 279; Bronx County; New York,44764,7938
+36005028100,Census Tract 281; Bronx County; New York,51486,10914
+36005028300,Census Tract 283; Bronx County; New York,NA,NA
+36005028400,Census Tract 284; Bronx County; New York,NA,NA
+36005028500,Census Tract 285; Bronx County; New York,45886,5869
+36005028600,Census Tract 286; Bronx County; New York,45993,25368
+36005028700,Census Tract 287; Bronx County; New York,42250,13038
+36005028800,Census Tract 288; Bronx County; New York,52708,12989
+36005028900,Census Tract 289; Bronx County; New York,47104,10742
+36005029301,Census Tract 293.01; Bronx County; New York,91389,27988
+36005029302,Census Tract 293.02; Bronx County; New York,80611,7600
+36005029500,Census Tract 295; Bronx County; New York,64497,22466
+36005029600,Census Tract 296; Bronx County; New York,55846,6330
+36005029700,Census Tract 297; Bronx County; New York,92935,24507
+36005030000,Census Tract 300; Bronx County; New York,54367,8448
+36005030100,Census Tract 301; Bronx County; New York,83056,15128
+36005030201,Census Tract 302.01; Bronx County; New York,48661,13570
+36005030202,Census Tract 302.02; Bronx County; New York,50366,5858
+36005030701,Census Tract 307.01; Bronx County; New York,72398,9122
+36005030900,Census Tract 309; Bronx County; New York,89814,17158
+36005031000,Census Tract 310; Bronx County; New York,70714,21850
+36005031200,Census Tract 312; Bronx County; New York,64282,6938
+36005031400,Census Tract 314; Bronx County; New York,51472,8098
+36005031600,Census Tract 316; Bronx County; New York,46500,18583
+36005031800,Census Tract 318; Bronx County; New York,47813,2839
+36005031900,Census Tract 319; Bronx County; New York,3876,868
+36005032300,Census Tract 323; Bronx County; New York,80934,9515
+36005032400,Census Tract 324; Bronx County; New York,31378,3512
+36005032600,Census Tract 326; Bronx County; New York,44821,8740
+36005032800,Census Tract 328; Bronx County; New York,37928,8583
+36005033000,Census Tract 330; Bronx County; New York,32724,3761
+36005033201,Census Tract 332.01; Bronx County; New York,41524,8851
+36005033202,Census Tract 332.02; Bronx County; New York,43763,4204
+36005033400,Census Tract 334; Bronx County; New York,NA,NA
+36005033500,Census Tract 335; Bronx County; New York,42230,23197
+36005033601,Census Tract 336.01; Bronx County; New York,24685,9641
+36005033602,Census Tract 336.02; Bronx County; New York,50977,24392
+36005033700,Census Tract 337; Bronx County; New York,72179,27076
+36005033801,Census Tract 338.01; Bronx County; New York,31867,2513
+36005033802,Census Tract 338.02; Bronx County; New York,30388,13308
+36005034000,Census Tract 340; Bronx County; New York,37326,10010
+36005034200,Census Tract 342; Bronx County; New York,56038,4861
+36005034300,Census Tract 343; Bronx County; New York,60504,27521
+36005034400,Census Tract 344; Bronx County; New York,48058,11785
+36005034500,Census Tract 345; Bronx County; New York,70784,12837
+36005034800,Census Tract 348; Bronx County; New York,46025,5793
+36005035000,Census Tract 350; Bronx County; New York,46103,7757
+36005035100,Census Tract 351; Bronx County; New York,57911,14469
+36005035600,Census Tract 356; Bronx County; New York,50728,7271
+36005035800,Census Tract 358; Bronx County; New York,52266,5943
+36005035900,Census Tract 359; Bronx County; New York,37011,15122
+36005036000,Census Tract 360; Bronx County; New York,58833,17968
+36005036100,Census Tract 361; Bronx County; New York,27649,8628
+36005036300,Census Tract 363; Bronx County; New York,27491,8849
+36005036400,Census Tract 364; Bronx County; New York,36507,2007
+36005036501,Census Tract 365.01; Bronx County; New York,31831,10613
+36005036502,Census Tract 365.02; Bronx County; New York,24679,5464
+36005036700,Census Tract 367; Bronx County; New York,32179,4331
+36005036800,Census Tract 368; Bronx County; New York,44722,18326
+36005036901,Census Tract 369.01; Bronx County; New York,27969,8755
+36005036902,Census Tract 369.02; Bronx County; New York,43618,13170
+36005037000,Census Tract 370; Bronx County; New York,52596,7746
+36005037100,Census Tract 371; Bronx County; New York,35321,5937
+36005037200,Census Tract 372; Bronx County; New York,41343,6523
+36005037300,Census Tract 373; Bronx County; New York,37656,16413
+36005037400,Census Tract 374; Bronx County; New York,31250,10359
+36005037504,Census Tract 375.04; Bronx County; New York,27005,8802
+36005037600,Census Tract 376; Bronx County; New York,45980,10587
+36005037800,Census Tract 378; Bronx County; New York,43512,5677
+36005037900,Census Tract 379; Bronx County; New York,38333,12139
+36005038000,Census Tract 380; Bronx County; New York,41502,7585
+36005038100,Census Tract 381; Bronx County; New York,26883,4996
+36005038200,Census Tract 382; Bronx County; New York,49450,9684
+36005038301,Census Tract 383.01; Bronx County; New York,24601,5266
+36005038303,Census Tract 383.03; Bronx County; New York,28854,5566
+36005038304,Census Tract 383.04; Bronx County; New York,28750,15289
+36005038500,Census Tract 385; Bronx County; New York,19846,11568
+36005038600,Census Tract 386; Bronx County; New York,39172,14515
+36005038700,Census Tract 387; Bronx County; New York,31588,1688
+36005038800,Census Tract 388; Bronx County; New York,55254,11070
+36005038900,Census Tract 389; Bronx County; New York,27301,6333
+36005039000,Census Tract 390; Bronx County; New York,43971,2842
+36005039100,Census Tract 391; Bronx County; New York,30911,9366
+36005039200,Census Tract 392; Bronx County; New York,56644,13378
+36005039300,Census Tract 393; Bronx County; New York,29515,9990
+36005039400,Census Tract 394; Bronx County; New York,43900,11163
+36005039500,Census Tract 395; Bronx County; New York,36162,9792
+36005039600,Census Tract 396; Bronx County; New York,43922,9367
+36005039700,Census Tract 397; Bronx County; New York,5178,780
+36005039800,Census Tract 398; Bronx County; New York,30733,7546
+36005039901,Census Tract 399.01; Bronx County; New York,30331,4952
+36005039902,Census Tract 399.02; Bronx County; New York,34408,3583
+36005040100,Census Tract 401; Bronx County; New York,28390,4061
+36005040302,Census Tract 403.02; Bronx County; New York,32000,7602
+36005040303,Census Tract 403.03; Bronx County; New York,21957,3505
+36005040304,Census Tract 403.04; Bronx County; New York,26045,6101
+36005040400,Census Tract 404; Bronx County; New York,37457,9974
+36005040501,Census Tract 405.01; Bronx County; New York,32168,4352
+36005040502,Census Tract 405.02; Bronx County; New York,29199,8804
+36005040600,Census Tract 406; Bronx County; New York,43087,18168
+36005040701,Census Tract 407.01; Bronx County; New York,36402,6603
+36005040702,Census Tract 407.02; Bronx County; New York,29065,4963
+36005040800,Census Tract 408; Bronx County; New York,38792,6464
+36005040900,Census Tract 409; Bronx County; New York,41902,12158
+36005041100,Census Tract 411; Bronx County; New York,40247,5021
+36005041300,Census Tract 413; Bronx County; New York,41368,3934
+36005041400,Census Tract 414; Bronx County; New York,46810,14735
+36005041500,Census Tract 415; Bronx County; New York,36569,7284
+36005041800,Census Tract 418; Bronx County; New York,47002,8281
+36005041900,Census Tract 419; Bronx County; New York,41801,8674
+36005042000,Census Tract 420; Bronx County; New York,33125,10171
+36005042100,Census Tract 421; Bronx County; New York,36895,5863
+36005042200,Census Tract 422; Bronx County; New York,47049,8534
+36005042300,Census Tract 423; Bronx County; New York,41494,6454
+36005042400,Census Tract 424; Bronx County; New York,57778,10859
+36005042500,Census Tract 425; Bronx County; New York,26938,5794
+36005042600,Census Tract 426; Bronx County; New York,50634,17997
+36005042800,Census Tract 428; Bronx County; New York,43972,3463
+36005042901,Census Tract 429.01; Bronx County; New York,28262,3491
+36005042902,Census Tract 429.02; Bronx County; New York,38542,9193
+36005043000,Census Tract 430; Bronx County; New York,52399,23503
+36005043101,Census Tract 431.01; Bronx County; New York,29500,8972
+36005043102,Census Tract 431.02; Bronx County; New York,36856,8978
+36005043400,Census Tract 434; Bronx County; New York,42668,5831
+36005043501,Census Tract 435.01; Bronx County; New York,45625,16788
+36005043502,Census Tract 435.02; Bronx County; New York,NA,NA
+36005043503,Census Tract 435.03; Bronx County; New York,NA,NA
+36005043600,Census Tract 436; Bronx County; New York,48933,2964
+36005044200,Census Tract 442; Bronx County; New York,38042,11239
+36005044400,Census Tract 444; Bronx County; New York,60495,7612
+36005044800,Census Tract 448; Bronx County; New York,40750,15924
+36005044901,Census Tract 449.01; Bronx County; New York,74181,15675
+36005044902,Census Tract 449.02; Bronx County; New York,63295,10269
+36005045101,Census Tract 451.01; Bronx County; New York,75088,13039
+36005045102,Census Tract 451.02; Bronx County; New York,76250,11470
+36005045600,Census Tract 456; Bronx County; New York,45436,12713
+36005045800,Census Tract 458; Bronx County; New York,31855,6833
+36005046000,Census Tract 460; Bronx County; New York,30111,7857
+36005046203,Census Tract 462.03; Bronx County; New York,46743,13432
+36005046204,Census Tract 462.04; Bronx County; New York,51322,8440
+36005046205,Census Tract 462.05; Bronx County; New York,51948,4732
+36005046206,Census Tract 462.06; Bronx County; New York,39877,9237
+36005046207,Census Tract 462.07; Bronx County; New York,52298,7988
+36005046208,Census Tract 462.08; Bronx County; New York,45286,23771
+36005046209,Census Tract 462.09; Bronx County; New York,32444,8962
+36005048401,Census Tract 484.01; Bronx County; New York,51567,19289
+36005048402,Census Tract 484.02; Bronx County; New York,NA,NA
+36005050400,Census Tract 504; Bronx County; New York,NA,NA
+36005051601,Census Tract 516.01; Bronx County; New York,73129,16612
+36005051602,Census Tract 516.02; Bronx County; New York,NA,NA
+36047000100,Census Tract 1; Kings County; New York,112940,30653
+36047000200,Census Tract 2; Kings County; New York,29226,12467
+36047000301,Census Tract 3.01; Kings County; New York,121319,36934
+36047000501,Census Tract 5.01; Kings County; New York,63920,33857
+36047000502,Census Tract 5.02; Kings County; New York,132672,24896
+36047000700,Census Tract 7; Kings County; New York,126743,18568
+36047000900,Census Tract 9; Kings County; New York,144531,44875
+36047001100,Census Tract 11; Kings County; New York,118750,13367
+36047001300,Census Tract 13; Kings County; New York,123859,10923
+36047001501,Census Tract 15.01; Kings County; New York,86698,24336
+36047001502,Census Tract 15.02; Kings County; New York,110075,14640
+36047001801,Census Tract 18.01; Kings County; New York,22083,12939
+36047001802,Census Tract 18.02; Kings County; New York,NA,NA
+36047001803,Census Tract 18.03; Kings County; New York,NA,NA
+36047001804,Census Tract 18.04; Kings County; New York,NA,NA
+36047002000,Census Tract 20; Kings County; New York,38661,4287
+36047002100,Census Tract 21; Kings County; New York,148227,41947
+36047002200,Census Tract 22; Kings County; New York,34055,11118
+36047002300,Census Tract 23; Kings County; New York,27188,3443
+36047002901,Census Tract 29.01; Kings County; New York,29300,8591
+36047003000,Census Tract 30; Kings County; New York,60571,12672
+36047003101,Census Tract 31.01; Kings County; New York,97260,26025
+36047003102,Census Tract 31.02; Kings County; New York,NA,NA
+36047003300,Census Tract 33; Kings County; New York,88333,26348
+36047003400,Census Tract 34; Kings County; New York,94055,16994
+36047003500,Census Tract 35; Kings County; New York,91731,18161
+36047003600,Census Tract 36; Kings County; New York,73632,10073
+36047003700,Census Tract 37; Kings County; New York,152083,22059
+36047003800,Census Tract 38; Kings County; New York,78889,37847
+36047003900,Census Tract 39; Kings County; New York,117857,32092
+36047004100,Census Tract 41; Kings County; New York,121563,10988
+36047004300,Census Tract 43; Kings County; New York,116587,16914
+36047004400,Census Tract 44; Kings County; New York,92647,12447
+36047004500,Census Tract 45; Kings County; New York,120128,27302
+36047004600,Census Tract 46; Kings County; New York,120023,76199
+36047004700,Census Tract 47; Kings County; New York,93438,17567
+36047004900,Census Tract 49; Kings County; New York,114286,22694
+36047005000,Census Tract 50; Kings County; New York,84100,22904
+36047005100,Census Tract 51; Kings County; New York,93654,13591
+36047005201,Census Tract 52.01; Kings County; New York,86806,25291
+36047005202,Census Tract 52.02; Kings County; New York,76438,22225
+36047005301,Census Tract 53.01; Kings County; New York,80648,27510
+36047005302,Census Tract 53.02; Kings County; New York,123438,30772
+36047005303,Census Tract 53.03; Kings County; New York,101766,27165
+36047005400,Census Tract 54; Kings County; New York,59009,21916
+36047005601,Census Tract 56.01; Kings County; New York,86750,23513
+36047005602,Census Tract 56.02; Kings County; New York,89602,12546
+36047005800,Census Tract 58; Kings County; New York,60342,9916
+36047005900,Census Tract 59; Kings County; New York,80652,29884
+36047006000,Census Tract 60; Kings County; New York,41855,6648
+36047006200,Census Tract 62; Kings County; New York,47143,14452
+36047006300,Census Tract 63; Kings County; New York,110769,23093
+36047006400,Census Tract 64; Kings County; New York,65511,13935
+36047006500,Census Tract 65; Kings County; New York,111375,11343
+36047006600,Census Tract 66; Kings County; New York,61264,2419
+36047006700,Census Tract 67; Kings County; New York,129028,26391
+36047006800,Census Tract 68; Kings County; New York,44656,10726
+36047006901,Census Tract 69.01; Kings County; New York,100061,7282
+36047006902,Census Tract 69.02; Kings County; New York,129821,32700
+36047007000,Census Tract 70; Kings County; New York,57833,19362
+36047007100,Census Tract 71; Kings County; New York,32253,10392
+36047007200,Census Tract 72; Kings County; New York,36461,4205
+36047007400,Census Tract 74; Kings County; New York,31338,4832
+36047007500,Census Tract 75; Kings County; New York,84813,27201
+36047007600,Census Tract 76; Kings County; New York,31395,3841
+36047007700,Census Tract 77; Kings County; New York,131557,25542
+36047007800,Census Tract 78; Kings County; New York,44063,13575
+36047008000,Census Tract 80; Kings County; New York,41494,8634
+36047008200,Census Tract 82; Kings County; New York,55175,20479
+36047008400,Census Tract 84; Kings County; New York,48785,17143
+36047008500,Census Tract 85; Kings County; New York,33569,16946
+36047008600,Census Tract 86; Kings County; New York,NA,NA
+36047008800,Census Tract 88; Kings County; New York,39167,16476
+36047009001,Census Tract 90.01; Kings County; New York,30844,4986
+36047009002,Census Tract 90.02; Kings County; New York,36182,9982
+36047009201,Census Tract 92.01; Kings County; New York,36250,16248
+36047009202,Census Tract 92.02; Kings County; New York,25697,5155
+36047009401,Census Tract 94.01; Kings County; New York,30578,6104
+36047009402,Census Tract 94.02; Kings County; New York,26553,8073
+36047009600,Census Tract 96; Kings County; New York,37693,6109
+36047009800,Census Tract 98; Kings County; New York,30179,3635
+36047010000,Census Tract 100; Kings County; New York,29913,4492
+36047010100,Census Tract 101; Kings County; New York,60417,14591
+36047010200,Census Tract 102; Kings County; New York,28652,5044
+36047010401,Census Tract 104.01; Kings County; New York,29839,5031
+36047010402,Census Tract 104.02; Kings County; New York,27964,4509
+36047010601,Census Tract 106.01; Kings County; New York,23662,6762
+36047010602,Census Tract 106.02; Kings County; New York,28876,2145
+36047010801,Census Tract 108.01; Kings County; New York,33925,10744
+36047010802,Census Tract 108.02; Kings County; New York,26175,2239
+36047011000,Census Tract 110; Kings County; New York,42200,21626
+36047011200,Census Tract 112; Kings County; New York,29550,3200
+36047011400,Census Tract 114; Kings County; New York,32257,21859
+36047011600,Census Tract 116; Kings County; New York,27754,5100
+36047011700,Census Tract 117; Kings County; New York,89754,16220
+36047011800,Census Tract 118; Kings County; New York,25417,16271
+36047011901,Census Tract 119.01; Kings County; New York,71750,13189
+36047011902,Census Tract 119.02; Kings County; New York,NA,NA
+36047012000,Census Tract 120; Kings County; New York,27444,11456
+36047012100,Census Tract 121; Kings County; New York,85789,8833
+36047012200,Census Tract 122; Kings County; New York,31354,14026
+36047012600,Census Tract 126; Kings County; New York,36222,7997
+36047012700,Census Tract 127; Kings County; New York,55625,32130
+36047012801,Census Tract 128.01; Kings County; New York,32619,7509
+36047012901,Census Tract 129.01; Kings County; New York,111125,21193
+36047012902,Census Tract 129.02; Kings County; New York,106968,19410
+36047013000,Census Tract 130; Kings County; New York,48547,11253
+36047013100,Census Tract 131; Kings County; New York,105653,9122
+36047013200,Census Tract 132; Kings County; New York,51875,27346
+36047013300,Census Tract 133; Kings County; New York,112778,10931
+36047013400,Census Tract 134; Kings County; New York,50762,10592
+36047013500,Census Tract 135; Kings County; New York,102356,24056
+36047013600,Census Tract 136; Kings County; New York,73058,7533
+36047013700,Census Tract 137; Kings County; New York,101442,13589
+36047013800,Census Tract 138; Kings County; New York,65474,6563
+36047013900,Census Tract 139; Kings County; New York,90799,9288
+36047014000,Census Tract 140; Kings County; New York,NA,NA
+36047014101,Census Tract 141.01; Kings County; New York,95481,17955
+36047014102,Census Tract 141.02; Kings County; New York,106375,22464
+36047014200,Census Tract 142; Kings County; New York,37067,16040
+36047014300,Census Tract 143; Kings County; New York,62221,9725
+36047014500,Census Tract 145; Kings County; New York,69716,10016
+36047014700,Census Tract 147; Kings County; New York,107943,9866
+36047014800,Census Tract 148; Kings County; New York,51172,30659
+36047014901,Census Tract 149.01; Kings County; New York,104188,15559
+36047014902,Census Tract 149.02; Kings County; New York,99440,12501
+36047015000,Census Tract 150; Kings County; New York,58790,13439
+36047015100,Census Tract 151; Kings County; New York,102917,6183
+36047015200,Census Tract 152; Kings County; New York,50294,13464
+36047015300,Census Tract 153; Kings County; New York,80847,9269
+36047015400,Census Tract 154; Kings County; New York,NA,NA
+36047015500,Census Tract 155; Kings County; New York,156476,32595
+36047015700,Census Tract 157; Kings County; New York,112922,37902
+36047015900,Census Tract 159; Kings County; New York,131100,11266
+36047016000,Census Tract 160; Kings County; New York,46420,11842
+36047016100,Census Tract 161; Kings County; New York,91493,28180
+36047016200,Census Tract 162; Kings County; New York,74844,48589
+36047016300,Census Tract 163; Kings County; New York,121000,22139
+36047016400,Census Tract 164; Kings County; New York,53224,7873
+36047016500,Census Tract 165; Kings County; New York,122415,18615
+36047016600,Census Tract 166; Kings County; New York,58050,15817
+36047016700,Census Tract 167; Kings County; New York,91714,29983
+36047016800,Census Tract 168; Kings County; New York,85116,29492
+36047016900,Census Tract 169; Kings County; New York,84532,18109
+36047017000,Census Tract 170; Kings County; New York,47839,7761
+36047017100,Census Tract 171; Kings County; New York,101507,27736
+36047017200,Census Tract 172; Kings County; New York,65787,11207
+36047017400,Census Tract 174; Kings County; New York,60250,16061
+36047017500,Census Tract 175; Kings County; New York,NA,NA
+36047017600,Census Tract 176; Kings County; New York,50329,16404
+36047017700,Census Tract 177; Kings County; New York,NA,NA
+36047017800,Census Tract 178; Kings County; New York,65764,26195
+36047017900,Census Tract 179; Kings County; New York,69018,23719
+36047018000,Census Tract 180; Kings County; New York,43475,4824
+36047018100,Census Tract 181; Kings County; New York,104076,11876
+36047018200,Census Tract 182; Kings County; New York,40938,10513
+36047018300,Census Tract 183; Kings County; New York,121268,17610
+36047018400,Census Tract 184; Kings County; New York,52188,18823
+36047018501,Census Tract 185.01; Kings County; New York,47065,23764
+36047018600,Census Tract 186; Kings County; New York,44200,18056
+36047018700,Census Tract 187; Kings County; New York,77600,14047
+36047018800,Census Tract 188; Kings County; New York,45993,10663
+36047019000,Census Tract 190; Kings County; New York,27025,3005
+36047019100,Census Tract 191; Kings County; New York,100733,7736
+36047019200,Census Tract 192; Kings County; New York,28688,6649
+36047019300,Census Tract 193; Kings County; New York,42725,33441
+36047019400,Census Tract 194; Kings County; New York,31412,1013
+36047019500,Census Tract 195; Kings County; New York,105847,14440
+36047019600,Census Tract 196; Kings County; New York,46365,17723
+36047019700,Census Tract 197; Kings County; New York,108861,10785
+36047019800,Census Tract 198; Kings County; New York,NA,NA
+36047019900,Census Tract 199; Kings County; New York,88431,27992
+36047020000,Census Tract 200; Kings County; New York,46875,22530
+36047020100,Census Tract 201; Kings County; New York,75313,15842
+36047020200,Census Tract 202; Kings County; New York,65865,34178
+36047020300,Census Tract 203; Kings County; New York,100348,27541
+36047020400,Census Tract 204; Kings County; New York,69516,23535
+36047020500,Census Tract 205; Kings County; New York,103625,42302
+36047020600,Census Tract 206; Kings County; New York,45625,17890
+36047020700,Census Tract 207; Kings County; New York,109589,7161
+36047020800,Census Tract 208; Kings County; New York,37958,26228
+36047021000,Census Tract 210; Kings County; New York,31762,4232
+36047021100,Census Tract 211; Kings County; New York,64250,10507
+36047021200,Census Tract 212; Kings County; New York,35230,16912
+36047021300,Census Tract 213; Kings County; New York,44706,21437
+36047021400,Census Tract 214; Kings County; New York,32015,4459
+36047021500,Census Tract 215; Kings County; New York,85871,15966
+36047021600,Census Tract 216; Kings County; New York,24669,16159
+36047021700,Census Tract 217; Kings County; New York,76413,9289
+36047021800,Census Tract 218; Kings County; New York,36606,6475
+36047021900,Census Tract 219; Kings County; New York,62138,15675
+36047022000,Census Tract 220; Kings County; New York,50094,14384
+36047022100,Census Tract 221; Kings County; New York,68795,13210
+36047022200,Census Tract 222; Kings County; New York,23859,9621
+36047022400,Census Tract 224; Kings County; New York,32794,11852
+36047022600,Census Tract 226; Kings County; New York,33450,10227
+36047022700,Census Tract 227; Kings County; New York,73029,36021
+36047022800,Census Tract 228; Kings County; New York,28705,17072
+36047022900,Census Tract 229; Kings County; New York,74079,18531
+36047023000,Census Tract 230; Kings County; New York,32896,13650
+36047023100,Census Tract 231; Kings County; New York,97428,12750
+36047023200,Census Tract 232; Kings County; New York,30186,6885
+36047023300,Census Tract 233; Kings County; New York,66322,20526
+36047023400,Census Tract 234; Kings County; New York,24028,3980
+36047023500,Census Tract 235; Kings County; New York,59759,15308
+36047023600,Census Tract 236; Kings County; New York,31982,6042
+36047023800,Census Tract 238; Kings County; New York,36624,3527
+36047024000,Census Tract 240; Kings County; New York,29757,4139
+36047024100,Census Tract 241; Kings County; New York,67045,16090
+36047024200,Census Tract 242; Kings County; New York,36705,25883
+36047024300,Census Tract 243; Kings County; New York,83141,19179
+36047024400,Census Tract 244; Kings County; New York,22986,18158
+36047024500,Census Tract 245; Kings County; New York,59097,6049
+36047024600,Census Tract 246; Kings County; New York,39265,8893
+36047024700,Census Tract 247; Kings County; New York,56113,12906
+36047024800,Census Tract 248; Kings County; New York,29922,12557
+36047024900,Census Tract 249; Kings County; New York,55474,9502
+36047025000,Census Tract 250; Kings County; New York,33779,5379
+36047025100,Census Tract 251; Kings County; New York,45685,15198
+36047025200,Census Tract 252; Kings County; New York,31931,4028
+36047025300,Census Tract 253; Kings County; New York,60186,11691
+36047025400,Census Tract 254; Kings County; New York,31471,2557
+36047025500,Census Tract 255; Kings County; New York,27356,9595
+36047025600,Census Tract 256; Kings County; New York,29371,8030
+36047025700,Census Tract 257; Kings County; New York,36094,14538
+36047025800,Census Tract 258; Kings County; New York,26425,4912
+36047025901,Census Tract 259.01; Kings County; New York,47276,7242
+36047025902,Census Tract 259.02; Kings County; New York,32743,17467
+36047026000,Census Tract 260; Kings County; New York,34848,6963
+36047026100,Census Tract 261; Kings County; New York,69436,9223
+36047026200,Census Tract 262; Kings County; New York,36071,3868
+36047026300,Census Tract 263; Kings County; New York,54792,14026
+36047026400,Census Tract 264; Kings County; New York,30038,3865
+36047026500,Census Tract 265; Kings County; New York,58750,16994
+36047026600,Census Tract 266; Kings County; New York,27333,7773
+36047026700,Census Tract 267; Kings County; New York,83073,14046
+36047026800,Census Tract 268; Kings County; New York,42246,6240
+36047026900,Census Tract 269; Kings County; New York,51446,9681
+36047027000,Census Tract 270; Kings County; New York,44179,6691
+36047027100,Census Tract 271; Kings County; New York,62547,8026
+36047027200,Census Tract 272; Kings County; New York,41944,15593
+36047027300,Census Tract 273; Kings County; New York,57365,17525
+36047027400,Census Tract 274; Kings County; New York,40182,6585
+36047027500,Census Tract 275; Kings County; New York,54401,6305
+36047027600,Census Tract 276; Kings County; New York,36133,10578
+36047027700,Census Tract 277; Kings County; New York,51410,6458
+36047027800,Census Tract 278; Kings County; New York,49667,18694
+36047027900,Census Tract 279; Kings County; New York,52435,15037
+36047028000,Census Tract 280; Kings County; New York,46675,8799
+36047028100,Census Tract 281; Kings County; New York,39821,11480
+36047028200,Census Tract 282; Kings County; New York,36579,4603
+36047028300,Census Tract 283; Kings County; New York,50121,17888
+36047028400,Census Tract 284; Kings County; New York,34167,5919
+36047028501,Census Tract 285.01; Kings County; New York,39924,17121
+36047028502,Census Tract 285.02; Kings County; New York,28616,11230
+36047028600,Census Tract 286; Kings County; New York,44020,8342
+36047028700,Census Tract 287; Kings County; New York,62816,10924
+36047028800,Census Tract 288; Kings County; New York,45991,7361
+36047028900,Census Tract 289; Kings County; New York,48678,10265
+36047029000,Census Tract 290; Kings County; New York,49956,10307
+36047029100,Census Tract 291; Kings County; New York,47087,18411
+36047029200,Census Tract 292; Kings County; New York,35638,4265
+36047029300,Census Tract 293; Kings County; New York,47706,11503
+36047029400,Census Tract 294; Kings County; New York,63281,12104
+36047029500,Census Tract 295; Kings County; New York,65076,9198
+36047029600,Census Tract 296; Kings County; New York,30919,1417
+36047029700,Census Tract 297; Kings County; New York,59414,18779
+36047029800,Census Tract 298; Kings County; New York,35260,4731
+36047029900,Census Tract 299; Kings County; New York,47238,14753
+36047030000,Census Tract 300; Kings County; New York,43514,14896
+36047030100,Census Tract 301; Kings County; New York,48224,7577
+36047030200,Census Tract 302; Kings County; New York,34038,4692
+36047030300,Census Tract 303; Kings County; New York,34107,6155
+36047030400,Census Tract 304; Kings County; New York,47545,3519
+36047030500,Census Tract 305; Kings County; New York,78427,8343
+36047030600,Census Tract 306; Kings County; New York,28000,9162
+36047030700,Census Tract 307; Kings County; New York,40898,11986
+36047030800,Census Tract 308; Kings County; New York,60655,41677
+36047030900,Census Tract 309; Kings County; New York,43797,4085
+36047031100,Census Tract 311; Kings County; New York,60523,14058
+36047031300,Census Tract 313; Kings County; New York,73357,23262
+36047031401,Census Tract 314.01; Kings County; New York,66165,15826
+36047031402,Census Tract 314.02; Kings County; New York,NA,NA
+36047031500,Census Tract 315; Kings County; New York,65875,12102
+36047031701,Census Tract 317.01; Kings County; New York,59913,17544
+36047031702,Census Tract 317.02; Kings County; New York,72804,7207
+36047031900,Census Tract 319; Kings County; New York,56620,15788
+36047032100,Census Tract 321; Kings County; New York,56700,13910
+36047032300,Census Tract 323; Kings County; New York,57183,13224
+36047032500,Census Tract 325; Kings County; New York,39115,2034
+36047032600,Census Tract 326; Kings County; New York,38855,4100
+36047032700,Census Tract 327; Kings County; New York,68750,26802
+36047032800,Census Tract 328; Kings County; New York,35097,9528
+36047032900,Census Tract 329; Kings County; New York,39052,35436
+36047033000,Census Tract 330; Kings County; New York,30532,7796
+36047033100,Census Tract 331; Kings County; New York,36618,6519
+36047033300,Census Tract 333; Kings County; New York,37217,9398
+36047033500,Census Tract 335; Kings County; New York,45507,12328
+36047033600,Census Tract 336; Kings County; New York,29762,19177
+36047033701,Census Tract 337.01; Kings County; New York,55000,20942
+36047033702,Census Tract 337.02; Kings County; New York,44091,9935
+36047033900,Census Tract 339; Kings County; New York,52411,12664
+36047034000,Census Tract 340; Kings County; New York,37619,32984
+36047034100,Census Tract 341; Kings County; New York,73750,34470
+36047034200,Census Tract 342; Kings County; New York,NA,NA
+36047034300,Census Tract 343; Kings County; New York,44740,11488
+36047034500,Census Tract 345; Kings County; New York,57083,28288
+36047034700,Census Tract 347; Kings County; New York,42744,6943
+36047034800,Census Tract 348; Kings County; New York,35810,5924
+36047034901,Census Tract 349.01; Kings County; New York,36461,2783
+36047034902,Census Tract 349.02; Kings County; New York,38733,10892
+36047035000,Census Tract 350; Kings County; New York,44933,4817
+36047035101,Census Tract 351.01; Kings County; New York,45000,15926
+36047035102,Census Tract 351.02; Kings County; New York,40974,9126
+36047035200,Census Tract 352; Kings County; New York,40811,853
+36047035301,Census Tract 353.01; Kings County; New York,31327,23145
+36047035302,Census Tract 353.02; Kings County; New York,40990,9296
+36047035400,Census Tract 354; Kings County; New York,73299,14363
+36047035500,Census Tract 355; Kings County; New York,42102,20432
+36047035601,Census Tract 356.01; Kings County; New York,54922,17405
+36047035602,Census Tract 356.02; Kings County; New York,45489,18683
+36047035701,Census Tract 357.01; Kings County; New York,48759,4930
+36047035702,Census Tract 357.02; Kings County; New York,NA,NA
+36047035900,Census Tract 359; Kings County; New York,46510,13313
+36047036001,Census Tract 360.01; Kings County; New York,45926,8866
+36047036002,Census Tract 360.02; Kings County; New York,40250,6646
+36047036100,Census Tract 361; Kings County; New York,37993,10031
+36047036200,Census Tract 362; Kings County; New York,33355,10211
+36047036300,Census Tract 363; Kings County; New York,47871,13098
+36047036400,Census Tract 364; Kings County; New York,37146,9679
+36047036501,Census Tract 365.01; Kings County; New York,50570,12437
+36047036502,Census Tract 365.02; Kings County; New York,45556,11057
+36047036600,Census Tract 366; Kings County; New York,33318,11532
+36047036700,Census Tract 367; Kings County; New York,51164,12101
+36047036900,Census Tract 369; Kings County; New York,47665,15855
+36047037000,Census Tract 370; Kings County; New York,50833,9390
+36047037100,Census Tract 371; Kings County; New York,46823,8311
+36047037300,Census Tract 373; Kings County; New York,47200,12847
+36047037401,Census Tract 374.01; Kings County; New York,46838,9223
+36047037402,Census Tract 374.02; Kings County; New York,47399,8695
+36047037500,Census Tract 375; Kings County; New York,58125,13800
+36047037700,Census Tract 377; Kings County; New York,56890,6823
+36047037900,Census Tract 379; Kings County; New York,41468,7473
+36047038100,Census Tract 381; Kings County; New York,57826,12891
+36047038200,Census Tract 382; Kings County; New York,29626,14596
+36047038300,Census Tract 383; Kings County; New York,52083,12302
+36047038500,Census Tract 385; Kings County; New York,57258,8495
+36047038600,Census Tract 386; Kings County; New York,37530,11183
+36047038700,Census Tract 387; Kings County; New York,47431,2264
+36047038800,Census Tract 388; Kings County; New York,46439,10127
+36047038900,Census Tract 389; Kings County; New York,53125,15778
+36047039000,Census Tract 390; Kings County; New York,36625,32846
+36047039100,Census Tract 391; Kings County; New York,68587,13915
+36047039200,Census Tract 392; Kings County; New York,31250,9808
+36047039300,Census Tract 393; Kings County; New York,60575,4315
+36047039400,Census Tract 394; Kings County; New York,46571,9067
+36047039500,Census Tract 395; Kings County; New York,56628,9427
+36047039600,Census Tract 396; Kings County; New York,45718,12618
+36047039700,Census Tract 397; Kings County; New York,44724,12771
+36047039800,Census Tract 398; Kings County; New York,53901,10438
+36047039900,Census Tract 399; Kings County; New York,46444,11974
+36047040000,Census Tract 400; Kings County; New York,30481,2269
+36047040100,Census Tract 401; Kings County; New York,36529,3913
+36047040200,Census Tract 402; Kings County; New York,41140,21206
+36047040300,Census Tract 403; Kings County; New York,51119,6269
+36047040400,Census Tract 404; Kings County; New York,41441,8854
+36047040500,Census Tract 405; Kings County; New York,41411,14118
+36047040600,Census Tract 406; Kings County; New York,43661,8936
+36047040700,Census Tract 407; Kings County; New York,NA,NA
+36047040800,Census Tract 408; Kings County; New York,48611,13879
+36047040900,Census Tract 409; Kings County; New York,37374,4765
+36047041000,Census Tract 410; Kings County; New York,NA,NA
+36047041100,Census Tract 411; Kings County; New York,41232,11466
+36047041200,Census Tract 412; Kings County; New York,40400,14675
+36047041300,Census Tract 413; Kings County; New York,46319,7498
+36047041401,Census Tract 414.01; Kings County; New York,46406,11117
+36047041402,Census Tract 414.02; Kings County; New York,30561,5141
+36047041500,Census Tract 415; Kings County; New York,43729,8419
+36047041600,Census Tract 416; Kings County; New York,43906,4058
+36047041700,Census Tract 417; Kings County; New York,20607,8554
+36047041800,Census Tract 418; Kings County; New York,51888,10245
+36047041900,Census Tract 419; Kings County; New York,51589,12736
+36047042000,Census Tract 420; Kings County; New York,31657,2299
+36047042100,Census Tract 421; Kings County; New York,38151,9456
+36047042200,Census Tract 422; Kings County; New York,40357,19311
+36047042300,Census Tract 423; Kings County; New York,61579,8064
+36047042400,Census Tract 424; Kings County; New York,35954,8589
+36047042500,Census Tract 425; Kings County; New York,51450,2083
+36047042600,Census Tract 426; Kings County; New York,34015,10485
+36047042700,Census Tract 427; Kings County; New York,56278,11627
+36047042800,Census Tract 428; Kings County; New York,40417,9408
+36047042900,Census Tract 429; Kings County; New York,48906,17596
+36047043000,Census Tract 430; Kings County; New York,36654,4419
+36047043100,Census Tract 431; Kings County; New York,49117,18888
+36047043200,Census Tract 432; Kings County; New York,48849,16087
+36047043300,Census Tract 433; Kings County; New York,40389,9597
+36047043400,Census Tract 434; Kings County; New York,39336,7353
+36047043500,Census Tract 435; Kings County; New York,43304,12546
+36047043600,Census Tract 436; Kings County; New York,36765,19843
+36047043700,Census Tract 437; Kings County; New York,40859,11792
+36047043800,Census Tract 438; Kings County; New York,37193,8346
+36047043900,Census Tract 439; Kings County; New York,49663,8350
+36047044000,Census Tract 440; Kings County; New York,53092,8417
+36047044100,Census Tract 441; Kings County; New York,37568,14180
+36047044200,Census Tract 442; Kings County; New York,50332,10665
+36047044300,Census Tract 443; Kings County; New York,51136,10904
+36047044400,Census Tract 444; Kings County; New York,37703,15043
+36047044500,Census Tract 445; Kings County; New York,50000,13209
+36047044600,Census Tract 446; Kings County; New York,40880,9640
+36047044700,Census Tract 447; Kings County; New York,58162,14115
+36047044800,Census Tract 448; Kings County; New York,41387,5795
+36047044901,Census Tract 449.01; Kings County; New York,47159,9924
+36047044902,Census Tract 449.02; Kings County; New York,NA,NA
+36047045000,Census Tract 450; Kings County; New York,42212,39126
+36047045200,Census Tract 452; Kings County; New York,52260,17272
+36047045300,Census Tract 453; Kings County; New York,45667,13946
+36047045400,Census Tract 454; Kings County; New York,45357,11151
+36047045600,Census Tract 456; Kings County; New York,43906,22846
+36047045800,Census Tract 458; Kings County; New York,34740,25419
+36047046000,Census Tract 460; Kings County; New York,52847,14473
+36047046201,Census Tract 462.01; Kings County; New York,45500,9809
+36047046202,Census Tract 462.02; Kings County; New York,44549,6941
+36047046400,Census Tract 464; Kings County; New York,44219,12268
+36047046800,Census Tract 468; Kings County; New York,22143,7817
+36047047000,Census Tract 470; Kings County; New York,43250,10591
+36047047200,Census Tract 472; Kings County; New York,34226,20072
+36047047400,Census Tract 474; Kings County; New York,45291,9728
+36047047600,Census Tract 476; Kings County; New York,41058,28732
+36047047700,Census Tract 477; Kings County; New York,90680,13917
+36047047800,Census Tract 478; Kings County; New York,40141,15363
+36047048000,Census Tract 480; Kings County; New York,26816,5700
+36047048100,Census Tract 481; Kings County; New York,83750,11029
+36047048200,Census Tract 482; Kings County; New York,46022,7621
+36047048400,Census Tract 484; Kings County; New York,53169,8065
+36047048500,Census Tract 485; Kings County; New York,58425,11457
+36047048600,Census Tract 486; Kings County; New York,33622,4174
+36047048800,Census Tract 488; Kings County; New York,50189,10198
+36047048900,Census Tract 489; Kings County; New York,41594,8108
+36047049000,Census Tract 490; Kings County; New York,45519,7963
+36047049100,Census Tract 491; Kings County; New York,41228,7463
+36047049200,Census Tract 492; Kings County; New York,68333,36146
+36047049301,Census Tract 493.01; Kings County; New York,33723,7060
+36047049302,Census Tract 493.02; Kings County; New York,73407,8352
+36047049400,Census Tract 494; Kings County; New York,52239,20430
+36047049500,Census Tract 495; Kings County; New York,85162,15429
+36047049600,Census Tract 496; Kings County; New York,40107,12311
+36047049700,Census Tract 497; Kings County; New York,86719,10477
+36047049800,Census Tract 498; Kings County; New York,50881,12214
+36047049900,Census Tract 499; Kings County; New York,85214,21023
+36047050001,Census Tract 500.01; Kings County; New York,98125,26297
+36047050002,Census Tract 500.02; Kings County; New York,96176,10210
+36047050100,Census Tract 501; Kings County; New York,75329,11645
+36047050202,Census Tract 502.02; Kings County; New York,88913,18011
+36047050300,Census Tract 503; Kings County; New York,85334,6173
+36047050401,Census Tract 504.01; Kings County; New York,83234,8515
+36047050402,Census Tract 504.02; Kings County; New York,72353,23167
+36047050500,Census Tract 505; Kings County; New York,54451,12401
+36047050600,Census Tract 506; Kings County; New York,48863,4424
+36047050700,Census Tract 507; Kings County; New York,26544,10742
+36047050801,Census Tract 508.01; Kings County; New York,45132,4557
+36047050803,Census Tract 508.03; Kings County; New York,50889,12526
+36047050804,Census Tract 508.04; Kings County; New York,75050,11092
+36047050900,Census Tract 509; Kings County; New York,27014,12837
+36047051001,Census Tract 510.01; Kings County; New York,42473,9129
+36047051002,Census Tract 510.02; Kings County; New York,55795,11643
+36047051100,Census Tract 511; Kings County; New York,64005,10974
+36047051200,Census Tract 512; Kings County; New York,43143,7035
+36047051300,Census Tract 513; Kings County; New York,72326,20302
+36047051400,Census Tract 514; Kings County; New York,44396,7946
+36047051500,Census Tract 515; Kings County; New York,122130,21071
+36047051601,Census Tract 516.01; Kings County; New York,42611,8257
+36047051602,Census Tract 516.02; Kings County; New York,51176,7907
+36047051700,Census Tract 517; Kings County; New York,121000,27414
+36047051800,Census Tract 518; Kings County; New York,77679,11069
+36047051900,Census Tract 519; Kings County; New York,133293,33473
+36047052000,Census Tract 520; Kings County; New York,74028,21403
+36047052300,Census Tract 523; Kings County; New York,62900,18719
+36047052500,Census Tract 525; Kings County; New York,61061,21989
+36047052600,Census Tract 526; Kings County; New York,69750,21565
+36047052700,Census Tract 527; Kings County; New York,58042,14506
+36047052800,Census Tract 528; Kings County; New York,81406,18524
+36047052900,Census Tract 529; Kings County; New York,22195,4840
+36047053000,Census Tract 530; Kings County; New York,47436,4940
+36047053101,Census Tract 531.01; Kings County; New York,40359,12524
+36047053102,Census Tract 531.02; Kings County; New York,45818,36187
+36047053200,Census Tract 532; Kings County; New York,41843,11006
+36047053300,Census Tract 533; Kings County; New York,21577,8088
+36047053400,Census Tract 534; Kings County; New York,51005,15475
+36047053500,Census Tract 535; Kings County; New York,45248,20026
+36047053700,Census Tract 537; Kings County; New York,28569,4121
+36047053800,Census Tract 538; Kings County; New York,50604,13495
+36047053900,Census Tract 539; Kings County; New York,30826,12468
+36047054200,Census Tract 542; Kings County; New York,42443,10683
+36047054300,Census Tract 543; Kings County; New York,NA,NA
+36047054400,Census Tract 544; Kings County; New York,43523,8421
+36047054500,Census Tract 545; Kings County; New York,30339,9100
+36047054600,Census Tract 546; Kings County; New York,53355,15827
+36047054700,Census Tract 547; Kings County; New York,71231,24675
+36047054800,Census Tract 548; Kings County; New York,44962,22304
+36047054900,Census Tract 549; Kings County; New York,100499,8557
+36047055000,Census Tract 550; Kings County; New York,45881,5989
+36047055100,Census Tract 551; Kings County; New York,141093,14461
+36047055200,Census Tract 552; Kings County; New York,60847,7678
+36047055300,Census Tract 553; Kings County; New York,97201,14368
+36047055400,Census Tract 554; Kings County; New York,42390,8852
+36047055500,Census Tract 555; Kings County; New York,125127,24885
+36047055600,Census Tract 556; Kings County; New York,46118,12031
+36047055700,Census Tract 557; Kings County; New York,86250,27178
+36047055800,Census Tract 558; Kings County; New York,51914,6503
+36047056000,Census Tract 560; Kings County; New York,60702,9628
+36047056100,Census Tract 561; Kings County; New York,76282,9611
+36047056200,Census Tract 562; Kings County; New York,61532,19893
+36047056301,Census Tract 563.01; Kings County; New York,96555,11030
+36047056302,Census Tract 563.02; Kings County; New York,74610,12255
+36047056400,Census Tract 564; Kings County; New York,61534,15996
+36047056500,Census Tract 565; Kings County; New York,74426,21400
+36047056600,Census Tract 566; Kings County; New York,48611,8134
+36047056800,Census Tract 568; Kings County; New York,53500,13742
+36047056900,Census Tract 569; Kings County; New York,81838,14356
+36047057000,Census Tract 570; Kings County; New York,39602,5872
+36047057100,Census Tract 571; Kings County; New York,79171,7197
+36047057200,Census Tract 572; Kings County; New York,29419,10205
+36047057300,Census Tract 573; Kings County; New York,69826,9973
+36047057400,Census Tract 574; Kings County; New York,46010,17921
+36047057500,Census Tract 575; Kings County; New York,69615,15390
+36047057600,Census Tract 576; Kings County; New York,67679,31611
+36047057800,Census Tract 578; Kings County; New York,41191,4861
+36047057901,Census Tract 579.01; Kings County; New York,73438,9181
+36047057902,Census Tract 579.02; Kings County; New York,NA,NA
+36047058000,Census Tract 580; Kings County; New York,45588,33762
+36047058200,Census Tract 582; Kings County; New York,40434,5619
+36047058400,Census Tract 584; Kings County; New York,47169,12229
+36047058600,Census Tract 586; Kings County; New York,49781,26554
+36047058800,Census Tract 588; Kings County; New York,60927,12681
+36047058901,Census Tract 589.01; Kings County; New York,80455,17861
+36047058902,Census Tract 589.02; Kings County; New York,NA,NA
+36047059000,Census Tract 590; Kings County; New York,39219,18517
+36047059100,Census Tract 591; Kings County; New York,83083,6624
+36047059200,Census Tract 592; Kings County; New York,57694,17717
+36047059300,Census Tract 593; Kings County; New York,74120,16336
+36047059402,Census Tract 594.02; Kings County; New York,59646,8639
+36047059403,Census Tract 594.03; Kings County; New York,52442,16657
+36047059404,Census Tract 594.04; Kings County; New York,45632,9287
+36047059600,Census Tract 596; Kings County; New York,48646,10284
+36047059800,Census Tract 598; Kings County; New York,49488,4925
+36047060000,Census Tract 600; Kings County; New York,56606,9172
+36047060600,Census Tract 606; Kings County; New York,49328,12095
+36047060800,Census Tract 608; Kings County; New York,65898,11891
+36047061002,Census Tract 610.02; Kings County; New York,50757,19198
+36047061003,Census Tract 610.03; Kings County; New York,35559,8204
+36047061004,Census Tract 610.04; Kings County; New York,42435,6353
+36047061200,Census Tract 612; Kings County; New York,70915,11340
+36047061600,Census Tract 616; Kings County; New York,98375,17115
+36047062000,Census Tract 620; Kings County; New York,51806,9851
+36047062200,Census Tract 622; Kings County; New York,57625,13799
+36047062600,Census Tract 626; Kings County; New York,46477,5280
+36047062800,Census Tract 628; Kings County; New York,78423,4983
+36047063200,Census Tract 632; Kings County; New York,65000,32179
+36047063600,Census Tract 636; Kings County; New York,77813,35023
+36047063800,Census Tract 638; Kings County; New York,74005,15360
+36047064000,Census Tract 640; Kings County; New York,57009,39812
+36047064200,Census Tract 642; Kings County; New York,62614,16281
+36047064400,Census Tract 644; Kings County; New York,56042,19301
+36047064600,Census Tract 646; Kings County; New York,61122,4702
+36047064800,Census Tract 648; Kings County; New York,48973,9839
+36047065000,Census Tract 650; Kings County; New York,60000,17757
+36047065200,Census Tract 652; Kings County; New York,69848,4992
+36047065400,Census Tract 654; Kings County; New York,40852,23388
+36047065600,Census Tract 656; Kings County; New York,77670,13574
+36047065800,Census Tract 658; Kings County; New York,59671,37318
+36047066000,Census Tract 660; Kings County; New York,72895,8165
+36047066200,Census Tract 662; Kings County; New York,55417,23387
+36047066600,Census Tract 666; Kings County; New York,NA,NA
+36047067000,Census Tract 670; Kings County; New York,49841,14520
+36047067200,Census Tract 672; Kings County; New York,66439,33106
+36047067400,Census Tract 674; Kings County; New York,61321,11794
+36047067600,Census Tract 676; Kings County; New York,49574,15488
+36047067800,Census Tract 678; Kings County; New York,44818,20070
+36047068000,Census Tract 680; Kings County; New York,51330,14985
+36047068200,Census Tract 682; Kings County; New York,51538,8762
+36047068600,Census Tract 686; Kings County; New York,59850,25903
+36047068800,Census Tract 688; Kings County; New York,59583,32647
+36047069000,Census Tract 690; Kings County; New York,50417,21719
+36047069200,Census Tract 692; Kings County; New York,54565,4365
+36047069601,Census Tract 696.01; Kings County; New York,51901,7557
+36047069602,Census Tract 696.02; Kings County; New York,68579,11742
+36047069800,Census Tract 698; Kings County; New York,62647,12795
+36047070000,Census Tract 700; Kings County; New York,53950,12792
+36047070201,Census Tract 702.01; Kings County; New York,88685,17307
+36047070202,Census Tract 702.02; Kings County; New York,NA,NA
+36047070203,Census Tract 702.03; Kings County; New York,NA,NA
+36047070601,Census Tract 706.01; Kings County; New York,90290,23701
+36047070602,Census Tract 706.02; Kings County; New York,NA,NA
+36047072000,Census Tract 720; Kings County; New York,49450,11138
+36047072200,Census Tract 722; Kings County; New York,38109,17960
+36047072400,Census Tract 724; Kings County; New York,52188,4316
+36047072600,Census Tract 726; Kings County; New York,42589,4633
+36047072800,Census Tract 728; Kings County; New York,56731,8734
+36047073000,Census Tract 730; Kings County; New York,49910,4481
+36047073200,Census Tract 732; Kings County; New York,39870,13796
+36047073400,Census Tract 734; Kings County; New York,59375,16144
+36047073600,Census Tract 736; Kings County; New York,40000,11305
+36047073800,Census Tract 738; Kings County; New York,46779,9753
+36047074000,Census Tract 740; Kings County; New York,31447,4625
+36047074200,Census Tract 742; Kings County; New York,41507,8443
+36047074400,Census Tract 744; Kings County; New York,46094,27770
+36047074600,Census Tract 746; Kings County; New York,66146,28978
+36047074800,Census Tract 748; Kings County; New York,57250,40295
+36047075000,Census Tract 750; Kings County; New York,50156,16119
+36047075200,Census Tract 752; Kings County; New York,73056,26843
+36047075400,Census Tract 754; Kings County; New York,54522,46681
+36047075600,Census Tract 756; Kings County; New York,70000,11873
+36047075800,Census Tract 758; Kings County; New York,82813,25709
+36047076000,Census Tract 760; Kings County; New York,35873,13754
+36047076200,Census Tract 762; Kings County; New York,36153,6725
+36047076400,Census Tract 764; Kings County; New York,41753,7428
+36047076600,Census Tract 766; Kings County; New York,38158,9291
+36047076800,Census Tract 768; Kings County; New York,45196,11857
+36047077000,Census Tract 770; Kings County; New York,59523,7152
+36047077200,Census Tract 772; Kings County; New York,52324,14187
+36047077400,Census Tract 774; Kings County; New York,49382,1903
+36047077600,Census Tract 776; Kings County; New York,60017,7300
+36047078000,Census Tract 780; Kings County; New York,59554,23006
+36047078200,Census Tract 782; Kings County; New York,40564,7717
+36047078400,Census Tract 784; Kings County; New York,58750,12339
+36047078601,Census Tract 786.01; Kings County; New York,62438,23810
+36047078602,Census Tract 786.02; Kings County; New York,51955,13784
+36047078801,Census Tract 788.01; Kings County; New York,35453,5660
+36047078802,Census Tract 788.02; Kings County; New York,37708,6970
+36047079001,Census Tract 790.01; Kings County; New York,44688,14292
+36047079002,Census Tract 790.02; Kings County; New York,44792,12513
+36047079201,Census Tract 792.01; Kings County; New York,57679,44277
+36047079202,Census Tract 792.02; Kings County; New York,48804,5515
+36047079400,Census Tract 794; Kings County; New York,49482,9404
+36047079601,Census Tract 796.01; Kings County; New York,64602,13189
+36047079602,Census Tract 796.02; Kings County; New York,44462,13584
+36047079801,Census Tract 798.01; Kings County; New York,63513,7989
+36047079802,Census Tract 798.02; Kings County; New York,78674,8653
+36047080000,Census Tract 800; Kings County; New York,83817,18692
+36047080200,Census Tract 802; Kings County; New York,72450,17058
+36047080400,Census Tract 804; Kings County; New York,50536,10880
+36047080600,Census Tract 806; Kings County; New York,39830,5342
+36047080800,Census Tract 808; Kings County; New York,NA,NA
+36047081000,Census Tract 810; Kings County; New York,56035,13038
+36047081400,Census Tract 814; Kings County; New York,49590,14885
+36047081600,Census Tract 816; Kings County; New York,47813,7012
+36047081800,Census Tract 818; Kings County; New York,54924,13788
+36047082000,Census Tract 820; Kings County; New York,39987,13157
+36047082200,Census Tract 822; Kings County; New York,51771,13863
+36047082400,Census Tract 824; Kings County; New York,40805,5316
+36047082600,Census Tract 826; Kings County; New York,61909,13633
+36047082800,Census Tract 828; Kings County; New York,49287,13113
+36047083000,Census Tract 830; Kings County; New York,54545,15174
+36047083200,Census Tract 832; Kings County; New York,63889,28462
+36047083400,Census Tract 834; Kings County; New York,59231,7115
+36047083600,Census Tract 836; Kings County; New York,49741,12171
+36047083800,Census Tract 838; Kings County; New York,44825,10926
+36047084000,Census Tract 840; Kings County; New York,47991,11592
+36047084600,Census Tract 846; Kings County; New York,56406,12557
+36047084800,Census Tract 848; Kings County; New York,41198,15233
+36047085000,Census Tract 850; Kings County; New York,49430,9312
+36047085200,Census Tract 852; Kings County; New York,NA,NA
+36047085400,Census Tract 854; Kings County; New York,60074,12349
+36047085600,Census Tract 856; Kings County; New York,62225,9124
+36047085800,Census Tract 858; Kings County; New York,51855,14118
+36047086000,Census Tract 860; Kings County; New York,55948,12731
+36047086200,Census Tract 862; Kings County; New York,48974,6526
+36047086400,Census Tract 864; Kings County; New York,43611,14484
+36047086600,Census Tract 866; Kings County; New York,51426,9992
+36047086800,Census Tract 868; Kings County; New York,36304,8597
+36047087000,Census Tract 870; Kings County; New York,51395,13391
+36047087200,Census Tract 872; Kings County; New York,49806,14367
+36047087401,Census Tract 874.01; Kings County; New York,36589,12341
+36047087600,Census Tract 876; Kings County; New York,49042,3457
+36047087800,Census Tract 878; Kings County; New York,37426,6683
+36047088001,Census Tract 880.01; Kings County; New York,42473,12437
+36047088002,Census Tract 880.02; Kings County; New York,44945,15966
+36047088200,Census Tract 882; Kings County; New York,43818,10491
+36047088400,Census Tract 884; Kings County; New York,30636,9302
+36047088600,Census Tract 886; Kings County; New York,22474,8234
+36047088800,Census Tract 888; Kings County; New York,39711,4426
+36047089000,Census Tract 890; Kings County; New York,37924,19771
+36047089200,Census Tract 892; Kings County; New York,37289,4981
+36047089400,Census Tract 894; Kings County; New York,29898,16357
+36047089600,Census Tract 896; Kings County; New York,29500,15256
+36047089800,Census Tract 898; Kings County; New York,38672,7963
+36047090000,Census Tract 900; Kings County; New York,35472,18835
+36047090200,Census Tract 902; Kings County; New York,31758,10309
+36047090600,Census Tract 906; Kings County; New York,34619,11764
+36047090800,Census Tract 908; Kings County; New York,32466,6960
+36047091000,Census Tract 910; Kings County; New York,25580,7950
+36047091200,Census Tract 912; Kings County; New York,30934,12826
+36047091600,Census Tract 916; Kings County; New York,37802,5113
+36047091800,Census Tract 918; Kings County; New York,47214,15815
+36047092000,Census Tract 920; Kings County; New York,43382,5771
+36047092200,Census Tract 922; Kings County; New York,50586,19646
+36047092400,Census Tract 924; Kings County; New York,32273,8779
+36047092800,Census Tract 928; Kings County; New York,51875,7881
+36047093000,Census Tract 930; Kings County; New York,43044,3854
+36047093200,Census Tract 932; Kings County; New York,41875,22037
+36047093400,Census Tract 934; Kings County; New York,48585,5002
+36047093600,Census Tract 936; Kings County; New York,58929,27303
+36047093800,Census Tract 938; Kings County; New York,36455,7742
+36047094401,Census Tract 944.01; Kings County; New York,44412,12623
+36047094402,Census Tract 944.02; Kings County; New York,32604,16949
+36047094600,Census Tract 946; Kings County; New York,49065,1822
+36047095000,Census Tract 950; Kings County; New York,50139,22263
+36047095400,Census Tract 954; Kings County; New York,51344,7360
+36047095600,Census Tract 956; Kings County; New York,47310,12651
+36047095800,Census Tract 958; Kings County; New York,37717,16801
+36047096000,Census Tract 960; Kings County; New York,NA,NA
+36047096200,Census Tract 962; Kings County; New York,47455,4117
+36047096400,Census Tract 964; Kings County; New York,55946,4824
+36047096600,Census Tract 966; Kings County; New York,39635,14856
+36047096800,Census Tract 968; Kings County; New York,43056,30542
+36047097000,Census Tract 970; Kings County; New York,61848,10324
+36047097400,Census Tract 974; Kings County; New York,48269,8625
+36047098200,Census Tract 982; Kings County; New York,27156,8083
+36047098400,Census Tract 984; Kings County; New York,48672,12522
+36047098600,Census Tract 986; Kings County; New York,59129,14405
+36047098800,Census Tract 988; Kings County; New York,45781,8020
+36047099000,Census Tract 990; Kings County; New York,45563,17139
+36047099200,Census Tract 992; Kings County; New York,52705,6422
+36047099400,Census Tract 994; Kings County; New York,47083,5077
+36047099600,Census Tract 996; Kings County; New York,70595,25278
+36047099800,Census Tract 998; Kings County; New York,50026,4845
+36047100400,Census Tract 1004; Kings County; New York,47665,16351
+36047100600,Census Tract 1006; Kings County; New York,57043,6837
+36047100800,Census Tract 1008; Kings County; New York,46274,12829
+36047101000,Census Tract 1010; Kings County; New York,49756,10357
+36047101200,Census Tract 1012; Kings County; New York,54639,6387
+36047101400,Census Tract 1014; Kings County; New York,45776,10813
+36047101600,Census Tract 1016; Kings County; New York,81648,15560
+36047101800,Census Tract 1018; Kings County; New York,65238,8267
+36047102000,Census Tract 1020; Kings County; New York,54102,9633
+36047102200,Census Tract 1022; Kings County; New York,54786,8720
+36047102400,Census Tract 1024; Kings County; New York,48787,7823
+36047102600,Census Tract 1026; Kings County; New York,38050,8562
+36047102801,Census Tract 1028.01; Kings County; New York,55517,17855
+36047102802,Census Tract 1028.02; Kings County; New York,NA,NA
+36047103401,Census Tract 1034.01; Kings County; New York,37500,12554
+36047103402,Census Tract 1034.02; Kings County; New York,NA,NA
+36047105801,Census Tract 1058.01; Kings County; New York,49777,18553
+36047105804,Census Tract 1058.04; Kings County; New York,43789,10699
+36047107001,Census Tract 1070.01; Kings County; New York,56853,7293
+36047107002,Census Tract 1070.02; Kings County; New York,NA,NA
+36047107003,Census Tract 1070.03; Kings County; New York,NA,NA
+36047107800,Census Tract 1078; Kings County; New York,59688,3654
+36047109800,Census Tract 1098; Kings County; New York,42692,6474
+36047110400,Census Tract 1104; Kings County; New York,46021,10495
+36047110600,Census Tract 1106; Kings County; New York,36857,9576
+36047111000,Census Tract 1110; Kings County; New York,25692,11865
+36047111600,Census Tract 1116; Kings County; New York,40450,7655
+36047111800,Census Tract 1118; Kings County; New York,42596,14913
+36047112000,Census Tract 1120; Kings County; New York,39074,16055
+36047112200,Census Tract 1122; Kings County; New York,48775,10080
+36047112400,Census Tract 1124; Kings County; New York,50208,22566
+36047112600,Census Tract 1126; Kings County; New York,40496,4939
+36047112800,Census Tract 1128; Kings County; New York,41742,7560
+36047113000,Census Tract 1130; Kings County; New York,37804,9991
+36047113200,Census Tract 1132; Kings County; New York,39450,4499
+36047113400,Census Tract 1134; Kings County; New York,23314,5640
+36047114201,Census Tract 1142.01; Kings County; New York,45781,13009
+36047114202,Census Tract 1142.02; Kings County; New York,48692,5978
+36047114400,Census Tract 1144; Kings County; New York,49452,28388
+36047114600,Census Tract 1146; Kings County; New York,48188,14400
+36047115000,Census Tract 1150; Kings County; New York,41065,12565
+36047115200,Census Tract 1152; Kings County; New York,63914,5672
+36047115600,Census Tract 1156; Kings County; New York,29115,7432
+36047115800,Census Tract 1158; Kings County; New York,36103,10627
+36047116000,Census Tract 1160; Kings County; New York,40226,7326
+36047116200,Census Tract 1162; Kings County; New York,49861,18342
+36047116400,Census Tract 1164; Kings County; New York,49006,6891
+36047116600,Census Tract 1166; Kings County; New York,40781,18296
+36047116800,Census Tract 1168; Kings County; New York,44209,8306
+36047117000,Census Tract 1170; Kings County; New York,38824,6199
+36047117201,Census Tract 1172.01; Kings County; New York,41300,20237
+36047117202,Census Tract 1172.02; Kings County; New York,44861,18399
+36047117400,Census Tract 1174; Kings County; New York,41382,14886
+36047117601,Census Tract 1176.01; Kings County; New York,41953,16314
+36047117602,Census Tract 1176.02; Kings County; New York,61357,4724
+36047117800,Census Tract 1178; Kings County; New York,29844,6136
+36047118000,Census Tract 1180; Kings County; New York,NA,NA
+36047118201,Census Tract 1182.01; Kings County; New York,38625,10422
+36047118202,Census Tract 1182.02; Kings County; New York,41544,6371
+36047118400,Census Tract 1184; Kings County; New York,32473,3567
+36047118600,Census Tract 1186; Kings County; New York,36389,12002
+36047118800,Census Tract 1188; Kings County; New York,37395,8513
+36047119000,Census Tract 1190; Kings County; New York,30952,14050
+36047119200,Census Tract 1192; Kings County; New York,50966,15413
+36047119400,Census Tract 1194; Kings County; New York,42896,3853
+36047119600,Census Tract 1196; Kings County; New York,35133,12677
+36047119800,Census Tract 1198; Kings County; New York,37536,13135
+36047120000,Census Tract 1200; Kings County; New York,33016,11359
+36047120200,Census Tract 1202; Kings County; New York,37500,11606
+36047120801,Census Tract 1208.01; Kings County; New York,44005,8004
+36047120802,Census Tract 1208.02; Kings County; New York,33765,5272
+36047120803,Census Tract 1208.03; Kings County; New York,41250,19219
+36047121000,Census Tract 1210; Kings County; New York,28947,12223
+36047121400,Census Tract 1214; Kings County; New York,37663,20577
+36047122000,Census Tract 1220; Kings County; New York,45797,4538
+36047123700,Census Tract 1237; Kings County; New York,40535,6891
+36047150200,Census Tract 1502; Kings County; New York,81196,22036
+36047152200,Census Tract 1522; Kings County; New York,100719,46485
+36047990100,Census Tract 9901; Kings County; New York,NA,NA
+36061000100,Census Tract 1; New York County; New York,NA,NA
+36061000201,Census Tract 2.01; New York County; New York,36278,10848
+36061000202,Census Tract 2.02; New York County; New York,35267,17949
+36061000500,Census Tract 5; New York County; New York,NA,NA
+36061000600,Census Tract 6; New York County; New York,37085,12865
+36061000700,Census Tract 7; New York County; New York,105306,24985
+36061000800,Census Tract 8; New York County; New York,32229,11929
+36061000900,Census Tract 9; New York County; New York,182598,32098
+36061001001,Census Tract 10.01; New York County; New York,92567,8594
+36061001002,Census Tract 10.02; New York County; New York,26669,7056
+36061001200,Census Tract 12; New York County; New York,81555,16039
+36061001300,Census Tract 13; New York County; New York,116806,13417
+36061001401,Census Tract 14.01; New York County; New York,87311,27258
+36061001402,Census Tract 14.02; New York County; New York,87939,11719
+36061001501,Census Tract 15.01; New York County; New York,101697,31311
+36061001502,Census Tract 15.02; New York County; New York,104908,23988
+36061001600,Census Tract 16; New York County; New York,72838,17096
+36061001800,Census Tract 18; New York County; New York,73093,12958
+36061002000,Census Tract 20; New York County; New York,38583,16311
+36061002100,Census Tract 21; New York County; New York,157936,45075
+36061002201,Census Tract 22.01; New York County; New York,48000,19430
+36061002202,Census Tract 22.02; New York County; New York,116197,31491
+36061002400,Census Tract 24; New York County; New York,33547,4193
+36061002500,Census Tract 25; New York County; New York,24074,4068
+36061002601,Census Tract 26.01; New York County; New York,45439,11631
+36061002602,Census Tract 26.02; New York County; New York,88120,23222
+36061002700,Census Tract 27; New York County; New York,67292,19091
+36061002800,Census Tract 28; New York County; New York,78867,23318
+36061002901,Census Tract 29.01; New York County; New York,27500,24394
+36061002902,Census Tract 29.02; New York County; New York,41750,17572
+36061003001,Census Tract 30.01; New York County; New York,66777,26313
+36061003002,Census Tract 30.02; New York County; New York,95238,7870
+36061003100,Census Tract 31; New York County; New York,50964,39200
+36061003200,Census Tract 32; New York County; New York,90997,11349
+36061003300,Census Tract 33; New York County; New York,166310,57845
+36061003400,Census Tract 34; New York County; New York,83684,19485
+36061003601,Census Tract 36.01; New York County; New York,73906,35352
+36061003602,Census Tract 36.02; New York County; New York,81537,15579
+36061003700,Census Tract 37; New York County; New York,130536,80551
+36061003800,Census Tract 38; New York County; New York,69046,22602
+36061003900,Census Tract 39; New York County; New York,144688,65745
+36061004001,Census Tract 40.01; New York County; New York,85865,14104
+36061004002,Census Tract 40.02; New York County; New York,69931,22616
+36061004100,Census Tract 41; New York County; New York,72911,25868
+36061004200,Census Tract 42; New York County; New York,13240,4769
+36061004300,Census Tract 43; New York County; New York,96167,11875
+36061004400,Census Tract 44; New York County; New York,101111,15377
+36061004500,Census Tract 45; New York County; New York,81845,41906
+36061004700,Census Tract 47; New York County; New York,128304,63955
+36061004800,Census Tract 48; New York County; New York,91372,14990
+36061004900,Census Tract 49; New York County; New York,87775,12879
+36061005000,Census Tract 50; New York County; New York,146316,27347
+36061005200,Census Tract 52; New York County; New York,97656,26694
+36061005400,Census Tract 54; New York County; New York,111667,24409
+36061005501,Census Tract 55.01; New York County; New York,100915,17893
+36061005502,Census Tract 55.02; New York County; New York,183725,53337
+36061005600,Census Tract 56; New York County; New York,120806,37391
+36061005700,Census Tract 57; New York County; New York,154620,52907
+36061005800,Census Tract 58; New York County; New York,183858,24580
+36061005900,Census Tract 59; New York County; New York,114531,43463
+36061006000,Census Tract 60; New York County; New York,123046,18224
+36061006100,Census Tract 61; New York County; New York,70565,39555
+36061006200,Census Tract 62; New York County; New York,55500,5999
+36061006300,Census Tract 63; New York County; New York,122280,23064
+36061006400,Census Tract 64; New York County; New York,102900,22143
+36061006500,Census Tract 65; New York County; New York,85660,14957
+36061006600,Census Tract 66; New York County; New York,82089,27783
+36061006700,Census Tract 67; New York County; New York,111141,13165
+36061006800,Census Tract 68; New York County; New York,108227,15865
+36061006900,Census Tract 69; New York County; New York,123667,46774
+36061007001,Census Tract 70.01; New York County; New York,103827,19032
+36061007002,Census Tract 70.02; New York County; New York,98221,12944
+36061007100,Census Tract 71; New York County; New York,99032,21312
+36061007200,Census Tract 72; New York County; New York,114115,15849
+36061007300,Census Tract 73; New York County; New York,130769,36346
+36061007400,Census Tract 74; New York County; New York,139659,34447
+36061007500,Census Tract 75; New York County; New York,117045,37741
+36061007600,Census Tract 76; New York County; New York,141813,36697
+36061007700,Census Tract 77; New York County; New York,143018,30201
+36061007800,Census Tract 78; New York County; New York,122045,16236
+36061007900,Census Tract 79; New York County; New York,194215,61932
+36061008000,Census Tract 80; New York County; New York,97015,15150
+36061008100,Census Tract 81; New York County; New York,120627,13488
+36061008200,Census Tract 82; New York County; New York,99206,24910
+36061008300,Census Tract 83; New York County; New York,113627,35227
+36061008400,Census Tract 84; New York County; New York,131944,50907
+36061008601,Census Tract 86.01; New York County; New York,107844,18570
+36061008602,Census Tract 86.02; New York County; New York,NA,NA
+36061008603,Census Tract 86.03; New York County; New York,128491,31210
+36061008700,Census Tract 87; New York County; New York,115466,14786
+36061008800,Census Tract 88; New York County; New York,102512,15468
+36061008900,Census Tract 89; New York County; New York,78333,26541
+36061009000,Census Tract 90; New York County; New York,99745,24387
+36061009100,Census Tract 91; New York County; New York,129978,28053
+36061009200,Census Tract 92; New York County; New York,133750,32659
+36061009300,Census Tract 93; New York County; New York,99237,29922
+36061009400,Census Tract 94; New York County; New York,34167,14723
+36061009500,Census Tract 95; New York County; New York,82917,23582
+36061009600,Census Tract 96; New York County; New York,NA,NA
+36061009700,Census Tract 97; New York County; New York,61250,23617
+36061009800,Census Tract 98; New York County; New York,109333,30386
+36061009901,Census Tract 99.01; New York County; New York,176042,66015
+36061009902,Census Tract 99.02; New York County; New York,123901,33369
+36061009903,Census Tract 99.03; New York County; New York,142750,40717
+36061010000,Census Tract 100; New York County; New York,91083,34858
+36061010100,Census Tract 101; New York County; New York,103080,24437
+36061010200,Census Tract 102; New York County; New York,99643,79634
+36061010300,Census Tract 103; New York County; New York,84263,5627
+36061010400,Census Tract 104; New York County; New York,112202,28126
+36061010601,Census Tract 106.01; New York County; New York,204006,55995
+36061010602,Census Tract 106.02; New York County; New York,98897,27706
+36061010801,Census Tract 108.01; New York County; New York,120366,20655
+36061010802,Census Tract 108.02; New York County; New York,89936,22644
+36061010803,Census Tract 108.03; New York County; New York,150745,46390
+36061010900,Census Tract 109; New York County; New York,96250,36014
+36061011000,Census Tract 110; New York County; New York,113858,9845
+36061011100,Census Tract 111; New York County; New York,99151,11392
+36061011201,Census Tract 112.01; New York County; New York,128684,41632
+36061011202,Census Tract 112.02; New York County; New York,NA,NA
+36061011203,Census Tract 112.03; New York County; New York,137647,29885
+36061011300,Census Tract 113; New York County; New York,92857,76404
+36061011401,Census Tract 114.01; New York County; New York,221094,87854
+36061011402,Census Tract 114.02; New York County; New York,157140,8829
+36061011500,Census Tract 115; New York County; New York,93658,9378
+36061011600,Census Tract 116; New York County; New York,108895,32301
+36061011700,Census Tract 117; New York County; New York,110179,29945
+36061011800,Census Tract 118; New York County; New York,107553,28776
+36061011900,Census Tract 119; New York County; New York,NA,NA
+36061012000,Census Tract 120; New York County; New York,173510,47634
+36061012101,Census Tract 121.01; New York County; New York,58357,19637
+36061012102,Census Tract 121.02; New York County; New York,58105,25638
+36061012200,Census Tract 122; New York County; New York,148917,55638
+36061012400,Census Tract 124; New York County; New York,88789,20367
+36061012500,Census Tract 125; New York County; New York,132966,24298
+36061012601,Census Tract 126.01; New York County; New York,96918,20112
+36061012602,Census Tract 126.02; New York County; New York,152083,71059
+36061012700,Census Tract 127; New York County; New York,102328,17912
+36061012800,Census Tract 128; New York County; New York,119136,21692
+36061012901,Census Tract 129.01; New York County; New York,97482,23685
+36061012902,Census Tract 129.02; New York County; New York,83933,26346
+36061013000,Census Tract 130; New York County; New York,92159,36182
+36061013100,Census Tract 131; New York County; New York,131842,53712
+36061013201,Census Tract 132.01; New York County; New York,89853,12238
+36061013202,Census Tract 132.02; New York County; New York,101622,11144
+36061013203,Census Tract 132.03; New York County; New York,97840,18444
+36061013300,Census Tract 133; New York County; New York,93790,23446
+36061013400,Census Tract 134; New York County; New York,113564,38761
+36061013501,Census Tract 135.01; New York County; New York,72049,31057
+36061013502,Census Tract 135.02; New York County; New York,133374,62148
+36061013601,Census Tract 136.01; New York County; New York,163125,26953
+36061013602,Census Tract 136.02; New York County; New York,155416,45092
+36061013603,Census Tract 136.03; New York County; New York,116180,45456
+36061013604,Census Tract 136.04; New York County; New York,143158,65483
+36061013700,Census Tract 137; New York County; New York,149483,24255
+36061013800,Census Tract 138; New York County; New York,118648,13935
+36061013900,Census Tract 139; New York County; New York,92814,13628
+36061014000,Census Tract 140; New York County; New York,112489,17577
+36061014200,Census Tract 142; New York County; New York,122258,58414
+36061014300,Census Tract 143; New York County; New York,NA,NA
+36061014401,Census Tract 144.01; New York County; New York,104278,9729
+36061014402,Census Tract 144.02; New York County; New York,110378,31899
+36061014500,Census Tract 145; New York County; New York,116528,34245
+36061014601,Census Tract 146.01; New York County; New York,121000,14399
+36061014602,Census Tract 146.02; New York County; New York,101944,24497
+36061014700,Census Tract 147; New York County; New York,121835,27144
+36061014801,Census Tract 148.01; New York County; New York,112074,7235
+36061014802,Census Tract 148.02; New York County; New York,101270,33516
+36061014900,Census Tract 149; New York County; New York,115561,23370
+36061015001,Census Tract 150.01; New York County; New York,125813,43099
+36061015002,Census Tract 150.02; New York County; New York,172266,60585
+36061015101,Census Tract 151.01; New York County; New York,60412,15001
+36061015102,Census Tract 151.02; New York County; New York,145809,57536
+36061015200,Census Tract 152; New York County; New York,119211,39848
+36061015301,Census Tract 153.01; New York County; New York,109883,63636
+36061015302,Census Tract 153.02; New York County; New York,153600,35281
+36061015401,Census Tract 154.01; New York County; New York,104649,20786
+36061015402,Census Tract 154.02; New York County; New York,91950,17730
+36061015403,Census Tract 154.03; New York County; New York,113976,26072
+36061015501,Census Tract 155.01; New York County; New York,145785,51499
+36061015502,Census Tract 155.02; New York County; New York,102220,42216
+36061015601,Census Tract 156.01; New York County; New York,91500,11964
+36061015602,Census Tract 156.02; New York County; New York,86364,37131
+36061015700,Census Tract 157; New York County; New York,108276,28174
+36061015801,Census Tract 158.01; New York County; New York,88936,8907
+36061015802,Census Tract 158.02; New York County; New York,79962,13318
+36061015900,Census Tract 159; New York County; New York,111504,23451
+36061016001,Census Tract 160.01; New York County; New York,145222,62086
+36061016002,Census Tract 160.02; New York County; New York,60451,9425
+36061016100,Census Tract 161; New York County; New York,119529,28555
+36061016200,Census Tract 162; New York County; New York,34649,16532
+36061016300,Census Tract 163; New York County; New York,113750,39461
+36061016400,Census Tract 164; New York County; New York,36265,3950
+36061016500,Census Tract 165; New York County; New York,134353,29908
+36061016600,Census Tract 166; New York County; New York,55440,7485
+36061016700,Census Tract 167; New York County; New York,158283,50868
+36061016800,Census Tract 168; New York County; New York,32338,4020
+36061016900,Census Tract 169; New York County; New York,116808,14383
+36061017000,Census Tract 170; New York County; New York,39432,9278
+36061017100,Census Tract 171; New York County; New York,89529,48944
+36061017200,Census Tract 172; New York County; New York,40528,17472
+36061017300,Census Tract 173; New York County; New York,126791,33701
+36061017401,Census Tract 174.01; New York County; New York,36096,7699
+36061017402,Census Tract 174.02; New York County; New York,55560,13011
+36061017500,Census Tract 175; New York County; New York,96759,20672
+36061017700,Census Tract 177; New York County; New York,85111,30093
+36061017800,Census Tract 178; New York County; New York,65513,16755
+36061017900,Census Tract 179; New York County; New York,98263,29717
+36061018000,Census Tract 180; New York County; New York,41343,13100
+36061018100,Census Tract 181; New York County; New York,102191,19222
+36061018200,Census Tract 182; New York County; New York,32044,10603
+36061018300,Census Tract 183; New York County; New York,69961,41131
+36061018400,Census Tract 184; New York County; New York,49574,15151
+36061018500,Census Tract 185; New York County; New York,94572,24229
+36061018600,Census Tract 186; New York County; New York,40175,9973
+36061018700,Census Tract 187; New York County; New York,59989,20206
+36061018800,Census Tract 188; New York County; New York,33765,9970
+36061018900,Census Tract 189; New York County; New York,51504,16915
+36061019000,Census Tract 190; New York County; New York,88056,29239
+36061019100,Census Tract 191; New York County; New York,79089,11813
+36061019200,Census Tract 192; New York County; New York,35134,6777
+36061019300,Census Tract 193; New York County; New York,48065,6416
+36061019400,Census Tract 194; New York County; New York,45727,7211
+36061019500,Census Tract 195; New York County; New York,57008,10664
+36061019600,Census Tract 196; New York County; New York,48065,5819
+36061019701,Census Tract 197.01; New York County; New York,56667,15868
+36061019702,Census Tract 197.02; New York County; New York,81269,21633
+36061019800,Census Tract 198; New York County; New York,72006,20578
+36061019900,Census Tract 199; New York County; New York,24365,7702
+36061020000,Census Tract 200; New York County; New York,81680,19329
+36061020101,Census Tract 201.01; New York County; New York,13360,1731
+36061020102,Census Tract 201.02; New York County; New York,64196,15867
+36061020300,Census Tract 203; New York County; New York,8511,2089
+36061020500,Census Tract 205; New York County; New York,11627,2915
+36061020600,Census Tract 206; New York County; New York,55428,9107
+36061020701,Census Tract 207.01; New York County; New York,45985,10365
+36061020800,Census Tract 208; New York County; New York,56472,6764
+36061020901,Census Tract 209.01; New York County; New York,41637,5986
+36061021000,Census Tract 210; New York County; New York,39170,13318
+36061021100,Census Tract 211; New York County; New York,47862,16721
+36061021200,Census Tract 212; New York County; New York,84771,12453
+36061021303,Census Tract 213.03; New York County; New York,43863,9769
+36061021400,Census Tract 214; New York County; New York,71588,34276
+36061021500,Census Tract 215; New York County; New York,53423,10974
+36061021600,Census Tract 216; New York County; New York,46629,7948
+36061021703,Census Tract 217.03; New York County; New York,5231,1313
+36061021800,Census Tract 218; New York County; New York,59200,21511
+36061021900,Census Tract 219; New York County; New York,34436,4744
+36061022000,Census Tract 220; New York County; New York,63000,22298
+36061022102,Census Tract 221.02; New York County; New York,45375,13812
+36061022200,Census Tract 222; New York County; New York,62177,27579
+36061022301,Census Tract 223.01; New York County; New York,36158,2231
+36061022302,Census Tract 223.02; New York County; New York,45250,11059
+36061022400,Census Tract 224; New York County; New York,43153,15189
+36061022500,Census Tract 225; New York County; New York,38963,6170
+36061022600,Census Tract 226; New York County; New York,70324,19750
+36061022700,Census Tract 227; New York County; New York,36875,18793
+36061022800,Census Tract 228; New York County; New York,48750,19346
+36061022900,Census Tract 229; New York County; New York,33715,7953
+36061023000,Census Tract 230; New York County; New York,47163,17258
+36061023100,Census Tract 231; New York County; New York,41512,10623
+36061023200,Census Tract 232; New York County; New York,29805,7098
+36061023300,Census Tract 233; New York County; New York,54491,3270
+36061023400,Census Tract 234; New York County; New York,41819,9249
+36061023501,Census Tract 235.01; New York County; New York,40818,10275
+36061023502,Census Tract 235.02; New York County; New York,41458,12454
+36061023600,Census Tract 236; New York County; New York,27203,7452
+36061023700,Census Tract 237; New York County; New York,42825,9692
+36061023802,Census Tract 238.02; New York County; New York,80000,16379
+36061023803,Census Tract 238.03; New York County; New York,65034,13791
+36061023804,Census Tract 238.04; New York County; New York,99262,15338
+36061023900,Census Tract 239; New York County; New York,32368,22655
+36061024000,Census Tract 240; New York County; New York,14720,13215
+36061024100,Census Tract 241; New York County; New York,47767,9418
+36061024200,Census Tract 242; New York County; New York,40288,14940
+36061024301,Census Tract 243.01; New York County; New York,45234,3622
+36061024302,Census Tract 243.02; New York County; New York,24676,8985
+36061024500,Census Tract 245; New York County; New York,36518,7200
+36061024700,Census Tract 247; New York County; New York,48552,9388
+36061024900,Census Tract 249; New York County; New York,41094,31055
+36061025100,Census Tract 251; New York County; New York,26967,2342
+36061025300,Census Tract 253; New York County; New York,44765,10123
+36061025500,Census Tract 255; New York County; New York,44473,13328
+36061025700,Census Tract 257; New York County; New York,101367,11258
+36061025900,Census Tract 259; New York County; New York,50365,15561
+36061026100,Census Tract 261; New York County; New York,30342,2254
+36061026300,Census Tract 263; New York County; New York,37896,4740
+36061026500,Census Tract 265; New York County; New York,52832,4944
+36061026700,Census Tract 267; New York County; New York,24014,2616
+36061026900,Census Tract 269; New York County; New York,40700,8701
+36061027100,Census Tract 271; New York County; New York,42788,10861
+36061027300,Census Tract 273; New York County; New York,82258,11550
+36061027500,Census Tract 275; New York County; New York,98021,36275
+36061027700,Census Tract 277; New York County; New York,33361,10057
+36061027900,Census Tract 279; New York County; New York,44495,7248
+36061028100,Census Tract 281; New York County; New York,98588,8707
+36061028300,Census Tract 283; New York County; New York,48796,8196
+36061028500,Census Tract 285; New York County; New York,30481,4913
+36061028700,Census Tract 287; New York County; New York,62574,11507
+36061029100,Census Tract 291; New York County; New York,46520,11108
+36061029300,Census Tract 293; New York County; New York,31052,10506
+36061029500,Census Tract 295; New York County; New York,60377,5264
+36061029700,Census Tract 297; New York County; New York,NA,NA
+36061029900,Census Tract 299; New York County; New York,28658,3117
+36061030300,Census Tract 303; New York County; New York,66211,19216
+36061030700,Census Tract 307; New York County; New York,81815,9003
+36061030900,Census Tract 309; New York County; New York,25092,8104
+36061031100,Census Tract 311; New York County; New York,NA,NA
+36061031703,Census Tract 317.03; New York County; New York,221806,65646
+36061031704,Census Tract 317.04; New York County; New York,130983,19581
+36061031900,Census Tract 319; New York County; New York,NA,NA
+36081000101,Census Tract 1.01; Queens County; New York,113458,20036
+36081000102,Census Tract 1.02; Queens County; New York,130681,8576
+36081000103,Census Tract 1.03; Queens County; New York,125547,1911
+36081000104,Census Tract 1.04; Queens County; New York,NA,NA
+36081000200,Census Tract 2; Queens County; New York,39512,5821
+36081000400,Census Tract 4; Queens County; New York,42008,6559
+36081000600,Census Tract 6; Queens County; New York,40395,17489
+36081000701,Census Tract 7.01; Queens County; New York,90729,13460
+36081000702,Census Tract 7.02; Queens County; New York,90391,28354
+36081000800,Census Tract 8; Queens County; New York,38854,4723
+36081001000,Census Tract 10; Queens County; New York,33336,6510
+36081001200,Census Tract 12; Queens County; New York,43190,10743
+36081001400,Census Tract 14; Queens County; New York,48447,18139
+36081001600,Census Tract 16; Queens County; New York,31397,7207
+36081001800,Census Tract 18; Queens County; New York,38875,11930
+36081001901,Census Tract 19.01; Queens County; New York,138438,24179
+36081001902,Census Tract 19.02; Queens County; New York,125862,20427
+36081001903,Census Tract 19.03; Queens County; New York,116905,33342
+36081002000,Census Tract 20; Queens County; New York,47425,16149
+36081002200,Census Tract 22; Queens County; New York,42727,13447
+36081002400,Census Tract 24; Queens County; New York,42700,13512
+36081002500,Census Tract 25; Queens County; New York,33586,6000
+36081002600,Census Tract 26; Queens County; New York,43021,11721
+36081002800,Census Tract 28; Queens County; New York,50958,17222
+36081003000,Census Tract 30; Queens County; New York,39583,25395
+36081003100,Census Tract 31; Queens County; New York,78077,10809
+36081003200,Census Tract 32; Queens County; New York,33482,6188
+36081003301,Census Tract 33.01; Queens County; New York,102660,18240
+36081003302,Census Tract 33.02; Queens County; New York,33214,5501
+36081003400,Census Tract 34; Queens County; New York,46131,7877
+36081003600,Census Tract 36; Queens County; New York,40102,12828
+36081003700,Census Tract 37; Queens County; New York,NA,NA
+36081003800,Census Tract 38; Queens County; New York,45206,7802
+36081003900,Census Tract 39; Queens County; New York,43547,5564
+36081004001,Census Tract 40.01; Queens County; New York,46000,9167
+36081004002,Census Tract 40.02; Queens County; New York,26288,2810
+36081004200,Census Tract 42; Queens County; New York,46203,5929
+36081004300,Census Tract 43; Queens County; New York,45143,7790
+36081004401,Census Tract 44.01; Queens County; New York,43750,12190
+36081004500,Census Tract 45; Queens County; New York,81741,12785
+36081004700,Census Tract 47; Queens County; New York,50864,9812
+36081005000,Census Tract 50; Queens County; New York,NA,NA
+36081005100,Census Tract 51; Queens County; New York,45119,9333
+36081005200,Census Tract 52; Queens County; New York,53365,18679
+36081005300,Census Tract 53; Queens County; New York,65768,23748
+36081005400,Census Tract 54; Queens County; New York,40565,8429
+36081005500,Census Tract 55; Queens County; New York,55259,30866
+36081005700,Census Tract 57; Queens County; New York,63891,10327
+36081005800,Census Tract 58; Queens County; New York,44265,15492
+36081005900,Census Tract 59; Queens County; New York,61448,14022
+36081006100,Census Tract 61; Queens County; New York,80996,6433
+36081006201,Census Tract 62.01; Queens County; New York,66890,10675
+36081006202,Census Tract 62.02; Queens County; New York,57630,6721
+36081006300,Census Tract 63; Queens County; New York,72512,8463
+36081006501,Census Tract 65.01; Queens County; New York,59320,7312
+36081006502,Census Tract 65.02; Queens County; New York,67706,11663
+36081006900,Census Tract 69; Queens County; New York,78624,24659
+36081007100,Census Tract 71; Queens County; New York,76297,6105
+36081007300,Census Tract 73; Queens County; New York,72653,12684
+36081007500,Census Tract 75; Queens County; New York,71121,20954
+36081007700,Census Tract 77; Queens County; New York,86595,26260
+36081007900,Census Tract 79; Queens County; New York,60280,8067
+36081008100,Census Tract 81; Queens County; New York,85269,12450
+36081008300,Census Tract 83; Queens County; New York,62165,21257
+36081008500,Census Tract 85; Queens County; New York,42095,5189
+36081008600,Census Tract 86; Queens County; New York,39858,10927
+36081008700,Census Tract 87; Queens County; New York,33625,8364
+36081008800,Census Tract 88; Queens County; New York,62971,13097
+36081009100,Census Tract 91; Queens County; New York,74093,14727
+36081009400,Census Tract 94; Queens County; New York,37768,4756
+36081009500,Census Tract 95; Queens County; New York,78873,8319
+36081009600,Census Tract 96; Queens County; New York,48455,8444
+36081009700,Census Tract 97; Queens County; New York,72450,22679
+36081009800,Census Tract 98; Queens County; New York,46327,9812
+36081009900,Census Tract 99; Queens County; New York,NA,NA
+36081010000,Census Tract 100; Queens County; New York,52240,13206
+36081010100,Census Tract 101; Queens County; New York,90139,37761
+36081010200,Census Tract 102; Queens County; New York,43138,8123
+36081010300,Census Tract 103; Queens County; New York,65605,11141
+36081010400,Census Tract 104; Queens County; New York,43785,3183
+36081010500,Census Tract 105; Queens County; New York,53136,4240
+36081010600,Census Tract 106; Queens County; New York,47540,8196
+36081010701,Census Tract 107.01; Queens County; New York,NA,NA
+36081010800,Census Tract 108; Queens County; New York,36981,12301
+36081011000,Census Tract 110; Queens County; New York,32538,3582
+36081011100,Census Tract 111; Queens County; New York,85141,10291
+36081011200,Census Tract 112; Queens County; New York,47453,7268
+36081011300,Census Tract 113; Queens County; New York,54704,17857
+36081011400,Census Tract 114; Queens County; New York,60389,16273
+36081011500,Census Tract 115; Queens County; New York,73839,15539
+36081011600,Census Tract 116; Queens County; New York,31379,8193
+36081011700,Census Tract 117; Queens County; New York,79183,8571
+36081011800,Census Tract 118; Queens County; New York,35927,10961
+36081011900,Census Tract 119; Queens County; New York,43403,25198
+36081012000,Census Tract 120; Queens County; New York,42558,11576
+36081012100,Census Tract 121; Queens County; New York,72143,16552
+36081012200,Census Tract 122; Queens County; New York,51854,14002
+36081012301,Census Tract 123.01; Queens County; New York,79609,13340
+36081012400,Census Tract 124; Queens County; New York,37198,11153
+36081012500,Census Tract 125; Queens County; New York,67109,16190
+36081012601,Census Tract 126.01; Queens County; New York,42447,4398
+36081012602,Census Tract 126.02; Queens County; New York,43178,3989
+36081012800,Census Tract 128; Queens County; New York,54148,11234
+36081013000,Census Tract 130; Queens County; New York,49433,5761
+36081013200,Census Tract 132; Queens County; New York,60254,22122
+36081013400,Census Tract 134; Queens County; New York,57368,9297
+36081013500,Census Tract 135; Queens County; New York,90000,39013
+36081013600,Census Tract 136; Queens County; New York,70278,15834
+36081013700,Census Tract 137; Queens County; New York,68061,12527
+36081013800,Census Tract 138; Queens County; New York,43235,15054
+36081014000,Census Tract 140; Queens County; New York,66250,20857
+36081014100,Census Tract 141; Queens County; New York,61045,3759
+36081014201,Census Tract 142.01; Queens County; New York,31512,8915
+36081014202,Census Tract 142.02; Queens County; New York,35800,7475
+36081014300,Census Tract 143; Queens County; New York,67538,13578
+36081014400,Census Tract 144; Queens County; New York,41719,10144
+36081014500,Census Tract 145; Queens County; New York,60417,10777
+36081014700,Census Tract 147; Queens County; New York,60423,11800
+36081014800,Census Tract 148; Queens County; New York,34632,11908
+36081014900,Census Tract 149; Queens County; New York,30352,12063
+36081015000,Census Tract 150; Queens County; New York,48733,4882
+36081015100,Census Tract 151; Queens County; New York,43365,14171
+36081015200,Census Tract 152; Queens County; New York,49038,8035
+36081015300,Census Tract 153; Queens County; New York,52273,24516
+36081015400,Census Tract 154; Queens County; New York,37262,9941
+36081015500,Census Tract 155; Queens County; New York,73950,12991
+36081015600,Census Tract 156; Queens County; New York,46299,8941
+36081015700,Census Tract 157; Queens County; New York,55363,5620
+36081015801,Census Tract 158.01; Queens County; New York,45727,7740
+36081015802,Census Tract 158.02; Queens County; New York,41685,4446
+36081015900,Census Tract 159; Queens County; New York,51946,6345
+36081016100,Census Tract 161; Queens County; New York,43839,8560
+36081016300,Census Tract 163; Queens County; New York,42197,9668
+36081016400,Census Tract 164; Queens County; New York,44634,12819
+36081016600,Census Tract 166; Queens County; New York,40873,10381
+36081016800,Census Tract 168; Queens County; New York,41829,6941
+36081016900,Census Tract 169; Queens County; New York,72703,17571
+36081017000,Census Tract 170; Queens County; New York,53750,6214
+36081017101,Census Tract 171.01; Queens County; New York,NA,NA
+36081017102,Census Tract 171.02; Queens County; New York,183952,10392
+36081017200,Census Tract 172; Queens County; New York,40600,10207
+36081017400,Census Tract 174; Queens County; New York,44348,10037
+36081017600,Census Tract 176; Queens County; New York,32277,4336
+36081017800,Census Tract 178; Queens County; New York,32140,6472
+36081017901,Census Tract 179.01; Queens County; New York,49514,9108
+36081017902,Census Tract 179.02; Queens County; New York,NA,NA
+36081018000,Census Tract 180; Queens County; New York,40417,9467
+36081018101,Census Tract 181.01; Queens County; New York,49808,17191
+36081018102,Census Tract 181.02; Queens County; New York,74274,9821
+36081018200,Census Tract 182; Queens County; New York,45357,3357
+36081018300,Census Tract 183; Queens County; New York,47999,5711
+36081018401,Census Tract 184.01; Queens County; New York,41970,7145
+36081018402,Census Tract 184.02; Queens County; New York,44266,4929
+36081018501,Census Tract 185.01; Queens County; New York,61851,17577
+36081018502,Census Tract 185.02; Queens County; New York,62399,10185
+36081018600,Census Tract 186; Queens County; New York,42061,5690
+36081018700,Census Tract 187; Queens County; New York,60128,7472
+36081018800,Census Tract 188; Queens County; New York,37328,26761
+36081018900,Census Tract 189; Queens County; New York,38750,15758
+36081019000,Census Tract 190; Queens County; New York,45465,10615
+36081019200,Census Tract 192; Queens County; New York,42885,4703
+36081019400,Census Tract 194; Queens County; New York,42070,5829
+36081019600,Census Tract 196; Queens County; New York,38578,6871
+36081019800,Census Tract 198; Queens County; New York,37971,7961
+36081019901,Census Tract 199.01; Queens County; New York,17679,8003
+36081019902,Census Tract 199.02; Queens County; New York,36563,19137
+36081019903,Census Tract 199.03; Queens County; New York,NA,NA
+36081020200,Census Tract 202; Queens County; New York,42083,28498
+36081020400,Census Tract 204; Queens County; New York,35439,5605
+36081020500,Census Tract 205; Queens County; New York,41738,7292
+36081020600,Census Tract 206; Queens County; New York,31295,3033
+36081020800,Census Tract 208; Queens County; New York,32765,4563
+36081021200,Census Tract 212; Queens County; New York,41375,19233
+36081021400,Census Tract 214; Queens County; New York,51694,9441
+36081021601,Census Tract 216.01; Queens County; New York,75286,18861
+36081021602,Census Tract 216.02; Queens County; New York,42641,13457
+36081021603,Census Tract 216.03; Queens County; New York,NA,NA
+36081021900,Census Tract 219; Queens County; New York,NA,NA
+36081022001,Census Tract 220.01; Queens County; New York,60589,14142
+36081022002,Census Tract 220.02; Queens County; New York,72298,5591
+36081022900,Census Tract 229; Queens County; New York,NA,NA
+36081023000,Census Tract 230; Queens County; New York,60033,17942
+36081023200,Census Tract 232; Queens County; New York,64307,9657
+36081023501,Census Tract 235.01; Queens County; New York,46100,9333
+36081023502,Census Tract 235.02; Queens County; New York,37593,7883
+36081023600,Census Tract 236; Queens County; New York,45217,7399
+36081023800,Census Tract 238; Queens County; New York,38137,4822
+36081024000,Census Tract 240; Queens County; New York,33030,4556
+36081024300,Census Tract 243; Queens County; New York,41030,3824
+36081024500,Census Tract 245; Queens County; New York,52129,10601
+36081024600,Census Tract 246; Queens County; New York,NA,NA
+36081024700,Census Tract 247; Queens County; New York,26741,15516
+36081024900,Census Tract 249; Queens County; New York,41635,11505
+36081025100,Census Tract 251; Queens County; New York,59034,18103
+36081025301,Census Tract 253.01; Queens County; New York,56002,9702
+36081025302,Census Tract 253.02; Queens County; New York,39303,13592
+36081025401,Census Tract 254.01; Queens County; New York,35966,13305
+36081025402,Census Tract 254.02; Queens County; New York,35479,16138
+36081025500,Census Tract 255; Queens County; New York,59205,24741
+36081025700,Census Tract 257; Queens County; New York,60096,16463
+36081025800,Census Tract 258; Queens County; New York,39836,4847
+36081025900,Census Tract 259; Queens County; New York,47690,8874
+36081026000,Census Tract 260; Queens County; New York,30542,4562
+36081026100,Census Tract 261; Queens County; New York,39661,7709
+36081026200,Census Tract 262; Queens County; New York,41667,7840
+36081026300,Census Tract 263; Queens County; New York,52077,10511
+36081026400,Census Tract 264; Queens County; New York,41890,7848
+36081026501,Census Tract 265.01; Queens County; New York,41368,6531
+36081026502,Census Tract 265.02; Queens County; New York,38958,3528
+36081026600,Census Tract 266; Queens County; New York,44769,8414
+36081026700,Census Tract 267; Queens County; New York,35465,5452
+36081026901,Census Tract 269.01; Queens County; New York,35288,4459
+36081026902,Census Tract 269.02; Queens County; New York,31702,1798
+36081027000,Census Tract 270; Queens County; New York,46625,18274
+36081027101,Census Tract 271.01; Queens County; New York,35657,2205
+36081027102,Census Tract 271.02; Queens County; New York,32371,3793
+36081027200,Census Tract 272; Queens County; New York,40582,9402
+36081027301,Census Tract 273.01; Queens County; New York,29716,10414
+36081027302,Census Tract 273.02; Queens County; New York,42266,6900
+36081027400,Census Tract 274; Queens County; New York,37632,6175
+36081027500,Census Tract 275; Queens County; New York,35630,4928
+36081027600,Census Tract 276; Queens County; New York,46774,9620
+36081027701,Census Tract 277.01; Queens County; New York,42066,15951
+36081027702,Census Tract 277.02; Queens County; New York,51996,7796
+36081027800,Census Tract 278; Queens County; New York,43868,11141
+36081027900,Census Tract 279; Queens County; New York,38700,8765
+36081028000,Census Tract 280; Queens County; New York,48021,8375
+36081028100,Census Tract 281; Queens County; New York,51861,8528
+36081028200,Census Tract 282; Queens County; New York,41111,21765
+36081028300,Census Tract 283; Queens County; New York,49585,13727
+36081028400,Census Tract 284; Queens County; New York,38665,5914
+36081028500,Census Tract 285; Queens County; New York,73481,25034
+36081028700,Census Tract 287; Queens County; New York,66419,18772
+36081028801,Census Tract 288.01; Queens County; New York,57127,6095
+36081028802,Census Tract 288.02; Queens County; New York,49938,17703
+36081028803,Census Tract 288.03; Queens County; New York,NA,NA
+36081028900,Census Tract 289; Queens County; New York,62380,14334
+36081029100,Census Tract 291; Queens County; New York,35192,7814
+36081029300,Census Tract 293; Queens County; New York,45156,8265
+36081029400,Census Tract 294; Queens County; New York,49878,7124
+36081029500,Census Tract 295; Queens County; New York,76766,14344
+36081029700,Census Tract 297; Queens County; New York,44231,7463
+36081029900,Census Tract 299; Queens County; New York,NA,NA
+36081030600,Census Tract 306; Queens County; New York,50263,5791
+36081030903,Census Tract 309.03; Queens County; New York,47027,8132
+36081030904,Census Tract 309.04; Queens County; New York,42833,9503
+36081030905,Census Tract 309.05; Queens County; New York,41821,7170
+36081030906,Census Tract 309.06; Queens County; New York,40909,5029
+36081031700,Census Tract 317; Queens County; New York,56479,11910
+36081032000,Census Tract 320; Queens County; New York,36804,4993
+36081032700,Census Tract 327; Queens County; New York,41910,8392
+36081032800,Census Tract 328; Queens County; New York,44015,2264
+36081032900,Census Tract 329; Queens County; New York,31638,11645
+36081033000,Census Tract 330; Queens County; New York,54898,16613
+36081033100,Census Tract 331; Queens County; New York,NA,NA
+36081033401,Census Tract 334.01; Queens County; New York,46371,6550
+36081033403,Census Tract 334.03; Queens County; New York,51916,12968
+36081033404,Census Tract 334.04; Queens County; New York,41991,14779
+36081033405,Census Tract 334.05; Queens County; New York,65174,19285
+36081033700,Census Tract 337; Queens County; New York,33889,7167
+36081033900,Census Tract 339; Queens County; New York,50924,9511
+36081034700,Census Tract 347; Queens County; New York,42835,6491
+36081035100,Census Tract 351; Queens County; New York,45528,5458
+36081035200,Census Tract 352; Queens County; New York,48203,4415
+36081035300,Census Tract 353; Queens County; New York,39988,7342
+36081035700,Census Tract 357; Queens County; New York,48250,10901
+36081035800,Census Tract 358; Queens County; New York,51103,7398
+36081036100,Census Tract 361; Queens County; New York,36263,2009
+36081036300,Census Tract 363; Queens County; New York,36500,4307
+36081036500,Census Tract 365; Queens County; New York,36743,8403
+36081036600,Census Tract 366; Queens County; New York,48852,7881
+36081036700,Census Tract 367; Queens County; New York,40348,10636
+36081036800,Census Tract 368; Queens County; New York,44944,10147
+36081037100,Census Tract 371; Queens County; New York,47768,26968
+36081037300,Census Tract 373; Queens County; New York,42553,5419
+36081037501,Census Tract 375.01; Queens County; New York,32557,5344
+36081037502,Census Tract 375.02; Queens County; New York,34976,5799
+36081037600,Census Tract 376; Queens County; New York,53357,5302
+36081037700,Census Tract 377; Queens County; New York,34164,5229
+36081037900,Census Tract 379; Queens County; New York,32695,2361
+36081038100,Census Tract 381; Queens County; New York,33149,2347
+36081038301,Census Tract 383.01; Queens County; New York,NA,NA
+36081038302,Census Tract 383.02; Queens County; New York,NA,NA
+36081038400,Census Tract 384; Queens County; New York,50521,10465
+36081039400,Census Tract 394; Queens County; New York,50058,6285
+36081039800,Census Tract 398; Queens County; New York,47721,10746
+36081039901,Census Tract 399.01; Queens County; New York,38220,6527
+36081039902,Census Tract 399.02; Queens County; New York,30024,14565
+36081040000,Census Tract 400; Queens County; New York,54714,7398
+36081040101,Census Tract 401.01; Queens County; New York,34382,2725
+36081040102,Census Tract 401.02; Queens County; New York,32358,3389
+36081040200,Census Tract 402; Queens County; New York,53516,16905
+36081040301,Census Tract 403.01; Queens County; New York,30729,2792
+36081040302,Census Tract 403.02; Queens County; New York,32773,9337
+36081040400,Census Tract 404; Queens County; New York,55716,16195
+36081040501,Census Tract 405.01; Queens County; New York,34777,2107
+36081040502,Census Tract 405.02; Queens County; New York,44781,6338
+36081040701,Census Tract 407.01; Queens County; New York,35977,10811
+36081040702,Census Tract 407.02; Queens County; New York,35416,1429
+36081040901,Census Tract 409.01; Queens County; New York,36144,3719
+36081040902,Census Tract 409.02; Queens County; New York,36681,2485
+36081041100,Census Tract 411; Queens County; New York,36302,3131
+36081041300,Census Tract 413; Queens County; New York,36980,3326
+36081041400,Census Tract 414; Queens County; New York,41572,9788
+36081041500,Census Tract 415; Queens County; New York,38417,6502
+36081042400,Census Tract 424; Queens County; New York,56029,25263
+36081042600,Census Tract 426; Queens County; New York,21250,4226
+36081042700,Census Tract 427; Queens County; New York,35116,10301
+36081043200,Census Tract 432; Queens County; New York,50125,12680
+36081043400,Census Tract 434; Queens County; New York,50000,14866
+36081043701,Census Tract 437.01; Queens County; New York,35347,2886
+36081043702,Census Tract 437.02; Queens County; New York,38393,10164
+36081043900,Census Tract 439; Queens County; New York,37500,3872
+36081044000,Census Tract 440; Queens County; New York,47787,5329
+36081044301,Census Tract 443.01; Queens County; New York,26561,3891
+36081044302,Census Tract 443.02; Queens County; New York,33724,3369
+36081044400,Census Tract 444; Queens County; New York,43780,6122
+36081044601,Census Tract 446.01; Queens County; New York,37204,4186
+36081044602,Census Tract 446.02; Queens County; New York,29760,5262
+36081044800,Census Tract 448; Queens County; New York,39409,13171
+36081045000,Census Tract 450; Queens County; New York,39063,24738
+36081045200,Census Tract 452; Queens County; New York,25063,11653
+36081045400,Census Tract 454; Queens County; New York,47075,11121
+36081045500,Census Tract 455; Queens County; New York,36151,11603
+36081045600,Census Tract 456; Queens County; New York,31866,13350
+36081045700,Census Tract 457; Queens County; New York,39403,6751
+36081045800,Census Tract 458; Queens County; New York,41623,9390
+36081045900,Census Tract 459; Queens County; New York,39680,5039
+36081046000,Census Tract 460; Queens County; New York,31512,7876
+36081046100,Census Tract 461; Queens County; New York,34583,6033
+36081046200,Census Tract 462; Queens County; New York,31195,8317
+36081046300,Census Tract 463; Queens County; New York,32139,7378
+36081046400,Census Tract 464; Queens County; New York,37037,20901
+36081046500,Census Tract 465; Queens County; New York,31629,762
+36081046600,Census Tract 466; Queens County; New York,43141,15172
+36081046700,Census Tract 467; Queens County; New York,38170,4010
+36081046800,Census Tract 468; Queens County; New York,36682,8268
+36081046901,Census Tract 469.01; Queens County; New York,37875,6290
+36081046902,Census Tract 469.02; Queens County; New York,30212,3378
+36081047000,Census Tract 470; Queens County; New York,33333,7329
+36081047100,Census Tract 471; Queens County; New York,41074,12468
+36081047200,Census Tract 472; Queens County; New York,56932,9481
+36081047300,Census Tract 473; Queens County; New York,40399,8979
+36081047500,Census Tract 475; Queens County; New York,40520,6915
+36081047600,Census Tract 476; Queens County; New York,72755,16932
+36081047801,Census Tract 478.01; Queens County; New York,46379,24328
+36081047802,Census Tract 478.02; Queens County; New York,44750,12317
+36081047900,Census Tract 479; Queens County; New York,34836,5139
+36081048000,Census Tract 480; Queens County; New York,42708,9104
+36081048100,Census Tract 481; Queens County; New York,31976,4727
+36081048200,Census Tract 482; Queens County; New York,36522,18645
+36081048301,Census Tract 483.01; Queens County; New York,39625,12547
+36081048302,Census Tract 483.02; Queens County; New York,49091,4586
+36081048400,Census Tract 484; Queens County; New York,42845,9181
+36081048500,Census Tract 485; Queens County; New York,34448,4918
+36081048900,Census Tract 489; Queens County; New York,46458,11082
+36081049201,Census Tract 492.01; Queens County; New York,54340,18122
+36081049202,Census Tract 492.02; Queens County; New York,32868,19692
+36081049301,Census Tract 493.01; Queens County; New York,46659,11141
+36081049302,Census Tract 493.02; Queens County; New York,33875,8934
+36081049500,Census Tract 495; Queens County; New York,59674,7359
+36081049600,Census Tract 496; Queens County; New York,47868,4911
+36081049700,Census Tract 497; Queens County; New York,36635,24251
+36081049900,Census Tract 499; Queens County; New York,36793,4336
+36081050000,Census Tract 500; Queens County; New York,44332,4021
+36081050201,Census Tract 502.01; Queens County; New York,45188,17542
+36081050202,Census Tract 502.02; Queens County; New York,46696,21695
+36081050400,Census Tract 504; Queens County; New York,62088,6004
+36081050500,Census Tract 505; Queens County; New York,49827,3793
+36081050600,Census Tract 506; Queens County; New York,50476,16451
+36081050700,Census Tract 507; Queens County; New York,60532,9351
+36081050800,Census Tract 508; Queens County; New York,39575,7542
+36081051000,Census Tract 510; Queens County; New York,47446,17683
+36081051100,Census Tract 511; Queens County; New York,58864,14602
+36081051200,Census Tract 512; Queens County; New York,46639,5900
+36081051300,Census Tract 513; Queens County; New York,58056,10066
+36081051500,Census Tract 515; Queens County; New York,60052,10822
+36081051600,Census Tract 516; Queens County; New York,43929,3597
+36081051700,Census Tract 517; Queens County; New York,63673,7719
+36081051800,Census Tract 518; Queens County; New York,41629,6027
+36081052000,Census Tract 520; Queens County; New York,57589,15738
+36081052100,Census Tract 521; Queens County; New York,50692,13990
+36081052200,Census Tract 522; Queens County; New York,40833,8972
+36081052400,Census Tract 524; Queens County; New York,48188,2515
+36081052500,Census Tract 525; Queens County; New York,46689,5380
+36081052600,Census Tract 526; Queens County; New York,50547,12553
+36081052800,Census Tract 528; Queens County; New York,60781,13639
+36081053000,Census Tract 530; Queens County; New York,53287,11203
+36081053100,Census Tract 531; Queens County; New York,59938,15224
+36081053200,Census Tract 532; Queens County; New York,49500,12607
+36081053401,Census Tract 534.01; Queens County; New York,47226,12917
+36081053501,Census Tract 535.01; Queens County; New York,46852,16338
+36081053502,Census Tract 535.02; Queens County; New York,NA,NA
+36081053601,Census Tract 536.01; Queens County; New York,55221,26251
+36081053800,Census Tract 538; Queens County; New York,53327,13331
+36081053901,Census Tract 539.01; Queens County; New York,52908,6073
+36081053902,Census Tract 539.02; Queens County; New York,NA,NA
+36081054000,Census Tract 540; Queens County; New York,49940,12683
+36081054200,Census Tract 542; Queens County; New York,37901,6660
+36081054500,Census Tract 545; Queens County; New York,35136,6824
+36081054700,Census Tract 547; Queens County; New York,46389,7178
+36081054800,Census Tract 548; Queens County; New York,39107,11401
+36081054900,Census Tract 549; Queens County; New York,49331,3916
+36081055100,Census Tract 551; Queens County; New York,47468,3434
+36081055200,Census Tract 552; Queens County; New York,37969,8064
+36081055300,Census Tract 553; Queens County; New York,44135,10304
+36081055400,Census Tract 554; Queens County; New York,34350,5987
+36081055500,Census Tract 555; Queens County; New York,46273,6613
+36081055600,Census Tract 556; Queens County; New York,51198,13103
+36081055700,Census Tract 557; Queens County; New York,39634,14957
+36081055800,Census Tract 558; Queens County; New York,52451,18185
+36081055900,Census Tract 559; Queens County; New York,49048,24828
+36081056000,Census Tract 560; Queens County; New York,49185,9304
+36081056100,Census Tract 561; Queens County; New York,91250,639
+36081056200,Census Tract 562; Queens County; New York,37448,9565
+36081056400,Census Tract 564; Queens County; New York,59511,9662
+36081056500,Census Tract 565; Queens County; New York,61116,9790
+36081056600,Census Tract 566; Queens County; New York,46667,8519
+36081056700,Census Tract 567; Queens County; New York,44722,21948
+36081056800,Census Tract 568; Queens County; New York,51017,8164
+36081057700,Census Tract 577; Queens County; New York,39348,15498
+36081057900,Census Tract 579; Queens County; New York,39745,5003
+36081058000,Census Tract 580; Queens County; New York,39185,5178
+36081058100,Census Tract 581; Queens County; New York,56071,17919
+36081058200,Census Tract 582; Queens County; New York,48807,12362
+36081058300,Census Tract 583; Queens County; New York,59774,13161
+36081058500,Census Tract 585; Queens County; New York,52392,9467
+36081058700,Census Tract 587; Queens County; New York,58233,12703
+36081058900,Census Tract 589; Queens County; New York,47105,8291
+36081059000,Census Tract 590; Queens County; New York,44643,20716
+36081059100,Census Tract 591; Queens County; New York,35714,10108
+36081059200,Census Tract 592; Queens County; New York,37102,12974
+36081059300,Census Tract 593; Queens County; New York,61317,15366
+36081059400,Census Tract 594; Queens County; New York,56667,9887
+36081059501,Census Tract 595.01; Queens County; New York,55294,8778
+36081059502,Census Tract 595.02; Queens County; New York,50874,17674
+36081059600,Census Tract 596; Queens County; New York,32863,21436
+36081059800,Census Tract 598; Queens County; New York,47019,8935
+36081059900,Census Tract 599; Queens County; New York,46964,16848
+36081060000,Census Tract 600; Queens County; New York,56250,20204
+36081060100,Census Tract 601; Queens County; New York,70776,13489
+36081060300,Census Tract 603; Queens County; New York,76058,26809
+36081060600,Census Tract 606; Queens County; New York,60395,16965
+36081060701,Census Tract 607.01; Queens County; New York,NA,NA
+36081060800,Census Tract 608; Queens County; New York,45568,8598
+36081061000,Census Tract 610; Queens County; New York,48750,15941
+36081061200,Census Tract 612; Queens County; New York,55943,9296
+36081061301,Census Tract 613.01; Queens County; New York,45037,10694
+36081061302,Census Tract 613.02; Queens County; New York,NA,NA
+36081061400,Census Tract 614; Queens County; New York,51840,9658
+36081061601,Census Tract 616.01; Queens County; New York,51442,14675
+36081061602,Census Tract 616.02; Queens County; New York,74297,15553
+36081061800,Census Tract 618; Queens County; New York,51083,5827
+36081061900,Census Tract 619; Queens County; New York,43125,21329
+36081062000,Census Tract 620; Queens County; New York,62057,17968
+36081062100,Census Tract 621; Queens County; New York,47969,9299
+36081062200,Census Tract 622; Queens County; New York,52500,13231
+36081062300,Census Tract 623; Queens County; New York,59867,8435
+36081062400,Census Tract 624; Queens County; New York,NA,NA
+36081062500,Census Tract 625; Queens County; New York,49071,5630
+36081062600,Census Tract 626; Queens County; New York,55921,10514
+36081062700,Census Tract 627; Queens County; New York,42241,23166
+36081062900,Census Tract 629; Queens County; New York,52391,10230
+36081063000,Census Tract 630; Queens County; New York,51167,7751
+36081063200,Census Tract 632; Queens County; New York,47068,8910
+36081063301,Census Tract 633.01; Queens County; New York,69192,4751
+36081063302,Census Tract 633.02; Queens County; New York,65246,19722
+36081063500,Census Tract 635; Queens County; New York,55250,12084
+36081063700,Census Tract 637; Queens County; New York,61844,23441
+36081063800,Census Tract 638; Queens County; New York,68426,23525
+36081063900,Census Tract 639; Queens County; New York,57245,11035
+36081064101,Census Tract 641.01; Queens County; New York,66925,8426
+36081064102,Census Tract 641.02; Queens County; New York,NA,NA
+36081064500,Census Tract 645; Queens County; New York,60533,6386
+36081064600,Census Tract 646; Queens County; New York,51746,14162
+36081065000,Census Tract 650; Queens County; New York,70761,15754
+36081065401,Census Tract 654.01; Queens County; New York,52582,5938
+36081065402,Census Tract 654.02; Queens County; New York,NA,NA
+36081065501,Census Tract 655.01; Queens County; New York,NA,NA
+36081065600,Census Tract 656; Queens County; New York,45060,10038
+36081065702,Census Tract 657.02; Queens County; New York,63667,20191
+36081065703,Census Tract 657.03; Queens County; New York,51667,17824
+36081065900,Census Tract 659; Queens County; New York,44000,17659
+36081066000,Census Tract 660; Queens County; New York,53523,15765
+36081066100,Census Tract 661; Queens County; New York,65370,10185
+36081066301,Census Tract 663.01; Queens County; New York,54103,16445
+36081066302,Census Tract 663.02; Queens County; New York,NA,NA
+36081066401,Census Tract 664.01; Queens County; New York,47307,2317
+36081066402,Census Tract 664.02; Queens County; New York,44888,12513
+36081066403,Census Tract 664.03; Queens County; New York,59700,13018
+36081066404,Census Tract 664.04; Queens County; New York,NA,NA
+36081066501,Census Tract 665.01; Queens County; New York,70229,9219
+36081066701,Census Tract 667.01; Queens County; New York,54508,14442
+36081066900,Census Tract 669; Queens County; New York,60265,11669
+36081067100,Census Tract 671; Queens County; New York,85041,27759
+36081067700,Census Tract 677; Queens County; New York,70982,19562
+36081067900,Census Tract 679; Queens County; New York,45625,12162
+36081068000,Census Tract 680; Queens County; New York,57544,10067
+36081068200,Census Tract 682; Queens County; New York,48188,15000
+36081068300,Census Tract 683; Queens County; New York,51862,2605
+36081068700,Census Tract 687; Queens County; New York,54403,16134
+36081069000,Census Tract 690; Queens County; New York,53154,2870
+36081069300,Census Tract 693; Queens County; New York,48192,18625
+36081069400,Census Tract 694; Queens County; New York,60015,9545
+36081069500,Census Tract 695; Queens County; New York,59364,11570
+36081069701,Census Tract 697.01; Queens County; New York,67331,10352
+36081069702,Census Tract 697.02; Queens County; New York,42305,15130
+36081070300,Census Tract 703; Queens County; New York,54323,17130
+36081070700,Census Tract 707; Queens County; New York,94875,29314
+36081070900,Census Tract 709; Queens County; New York,84688,22573
+36081071100,Census Tract 711; Queens County; New York,84779,12492
+36081071303,Census Tract 713.03; Queens County; New York,72101,16080
+36081071304,Census Tract 713.04; Queens County; New York,88810,11866
+36081071305,Census Tract 713.05; Queens County; New York,81944,21394
+36081071306,Census Tract 713.06; Queens County; New York,51232,16834
+36081071600,Census Tract 716; Queens County; New York,NA,NA
+36081071701,Census Tract 717.01; Queens County; New York,76063,26463
+36081071702,Census Tract 717.02; Queens County; New York,66101,9708
+36081071900,Census Tract 719; Queens County; New York,37703,10297
+36081072100,Census Tract 721; Queens County; New York,68614,14665
+36081072300,Census Tract 723; Queens County; New York,120417,21903
+36081072900,Census Tract 729; Queens County; New York,72500,36174
+36081073100,Census Tract 731; Queens County; New York,74671,13160
+36081073700,Census Tract 737; Queens County; New York,97788,19090
+36081073900,Census Tract 739; Queens County; New York,86489,11603
+36081074100,Census Tract 741; Queens County; New York,80078,9717
+36081074300,Census Tract 743; Queens County; New York,38676,25516
+36081074500,Census Tract 745; Queens County; New York,52140,11002
+36081074700,Census Tract 747; Queens County; New York,41271,10146
+36081074900,Census Tract 749; Queens County; New York,121083,24470
+36081075701,Census Tract 757.01; Queens County; New York,86038,25869
+36081075702,Census Tract 757.02; Queens County; New York,84341,4445
+36081076901,Census Tract 769.01; Queens County; New York,79918,19440
+36081076902,Census Tract 769.02; Queens County; New York,86161,9297
+36081077300,Census Tract 773; Queens County; New York,73750,20264
+36081077500,Census Tract 775; Queens County; New York,65625,27327
+36081077902,Census Tract 779.02; Queens County; New York,55234,19057
+36081077903,Census Tract 779.03; Queens County; New York,60427,13721
+36081077904,Census Tract 779.04; Queens County; New York,70783,11677
+36081077905,Census Tract 779.05; Queens County; New York,50494,17403
+36081077906,Census Tract 779.06; Queens County; New York,39436,14064
+36081077907,Census Tract 779.07; Queens County; New York,39904,18643
+36081077908,Census Tract 779.08; Queens County; New York,40500,5541
+36081078800,Census Tract 788; Queens County; New York,52852,5253
+36081079000,Census Tract 790; Queens County; New York,52000,16107
+36081079200,Census Tract 792; Queens County; New York,44115,7330
+36081079300,Census Tract 793; Queens County; New York,NA,NA
+36081079701,Census Tract 797.01; Queens County; New York,32200,4355
+36081079702,Census Tract 797.02; Queens County; New York,28299,10524
+36081079900,Census Tract 799; Queens County; New York,29182,10941
+36081080301,Census Tract 803.01; Queens County; New York,35318,16189
+36081080302,Census Tract 803.02; Queens County; New York,36010,15934
+36081080900,Census Tract 809; Queens County; New York,26655,25303
+36081081400,Census Tract 814; Queens County; New York,45304,10686
+36081081800,Census Tract 818; Queens County; New York,42642,10691
+36081083700,Census Tract 837; Queens County; New York,40859,4553
+36081083800,Census Tract 838; Queens County; New York,49043,8500
+36081084000,Census Tract 840; Queens County; New York,48185,10570
+36081084500,Census Tract 845; Queens County; New York,29078,15116
+36081084601,Census Tract 846.01; Queens County; New York,53460,3093
+36081084602,Census Tract 846.02; Queens County; New York,23700,14721
+36081084901,Census Tract 849.01; Queens County; New York,28712,3020
+36081084902,Census Tract 849.02; Queens County; New York,26385,11845
+36081085300,Census Tract 853; Queens County; New York,42955,14678
+36081085500,Census Tract 855; Queens County; New York,28413,4628
+36081085700,Census Tract 857; Queens County; New York,31567,8092
+36081085900,Census Tract 859; Queens County; New York,32344,5527
+36081086100,Census Tract 861; Queens County; New York,27083,7773
+36081086300,Census Tract 863; Queens County; New York,27339,5268
+36081086400,Census Tract 864; Queens County; New York,45714,5255
+36081086500,Census Tract 865; Queens County; New York,33438,16989
+36081086900,Census Tract 869; Queens County; New York,46426,10808
+36081087100,Census Tract 871; Queens County; New York,46456,8630
+36081088400,Census Tract 884; Queens County; New York,57606,14541
+36081088902,Census Tract 889.02; Queens County; New York,42360,8934
+36081088903,Census Tract 889.03; Queens County; New York,30893,6513
+36081089201,Census Tract 892.01; Queens County; New York,100017,39618
+36081089202,Census Tract 892.02; Queens County; New York,NA,NA
+36081090700,Census Tract 907; Queens County; New York,42063,16622
+36081091602,Census Tract 916.02; Queens County; New York,78750,847
+36081091603,Census Tract 916.03; Queens County; New York,78283,7432
+36081091604,Census Tract 916.04; Queens County; New York,NA,NA
+36081091800,Census Tract 918; Queens County; New York,NA,NA
+36081091900,Census Tract 919; Queens County; New York,51401,3859
+36081092200,Census Tract 922; Queens County; New York,108333,15862
+36081092500,Census Tract 925; Queens County; New York,31912,8932
+36081092800,Census Tract 928; Queens County; New York,79500,35574
+36081092900,Census Tract 929; Queens County; New York,44534,10752
+36081093401,Census Tract 934.01; Queens County; New York,81080,10007
+36081093402,Census Tract 934.02; Queens County; New York,73601,14383
+36081093800,Census Tract 938; Queens County; New York,61759,12327
+36081093900,Census Tract 939; Queens County; New York,35466,2538
+36081094201,Census Tract 942.01; Queens County; New York,50288,4451
+36081094202,Census Tract 942.02; Queens County; New York,44026,8787
+36081094203,Census Tract 942.03; Queens County; New York,44722,20217
+36081094500,Census Tract 945; Queens County; New York,34786,12718
+36081094700,Census Tract 947; Queens County; New York,39348,6471
+36081095400,Census Tract 954; Queens County; New York,40063,5746
+36081096400,Census Tract 964; Queens County; New York,49647,15908
+36081097202,Census Tract 972.02; Queens County; New York,31949,4199
+36081097204,Census Tract 972.04; Queens County; New York,56972,18539
+36081097205,Census Tract 972.05; Queens County; New York,20244,5835
+36081097206,Census Tract 972.06; Queens County; New York,26261,1523
+36081097207,Census Tract 972.07; Queens County; New York,NA,NA
+36081097300,Census Tract 973; Queens County; New York,62656,22344
+36081098100,Census Tract 981; Queens County; New York,62150,7116
+36081098700,Census Tract 987; Queens County; New York,53860,6950
+36081099100,Census Tract 991; Queens County; New York,70824,21426
+36081099200,Census Tract 992; Queens County; New York,34490,18243
+36081099701,Census Tract 997.01; Queens County; New York,67755,11041
+36081099703,Census Tract 997.03; Queens County; New York,87891,16193
+36081099704,Census Tract 997.04; Queens County; New York,69561,21794
+36081099705,Census Tract 997.05; Queens County; New York,48179,26489
+36081099801,Census Tract 998.01; Queens County; New York,46437,7132
+36081099802,Census Tract 998.02; Queens County; New York,40887,11919
+36081099900,Census Tract 999; Queens County; New York,NA,NA
+36081100801,Census Tract 1008.01; Queens County; New York,56389,10535
+36081100803,Census Tract 1008.03; Queens County; New York,34260,13497
+36081100804,Census Tract 1008.04; Queens County; New York,42777,13978
+36081101002,Census Tract 1010.02; Queens County; New York,51293,31438
+36081101003,Census Tract 1010.03; Queens County; New York,43724,17132
+36081101004,Census Tract 1010.04; Queens County; New York,42486,8783
+36081101700,Census Tract 1017; Queens County; New York,62512,9034
+36081102900,Census Tract 1029; Queens County; New York,63163,20959
+36081103201,Census Tract 1032.01; Queens County; New York,24635,12264
+36081103202,Census Tract 1032.02; Queens County; New York,41231,5665
+36081103300,Census Tract 1033; Queens County; New York,56511,6352
+36081103900,Census Tract 1039; Queens County; New York,42472,13039
+36081104700,Census Tract 1047; Queens County; New York,45414,2667
+36081105900,Census Tract 1059; Queens County; New York,71375,19685
+36081107201,Census Tract 1072.01; Queens County; New York,65500,14636
+36081107202,Census Tract 1072.02; Queens County; New York,NA,NA
+36081108500,Census Tract 1085; Queens County; New York,49063,12431
+36081109300,Census Tract 1093; Queens County; New York,90938,27967
+36081109700,Census Tract 1097; Queens County; New York,56801,9639
+36081109900,Census Tract 1099; Queens County; New York,50000,16711
+36081111300,Census Tract 1113; Queens County; New York,52292,25077
+36081112300,Census Tract 1123; Queens County; New York,55045,9590
+36081112900,Census Tract 1129; Queens County; New York,90769,27547
+36081113300,Census Tract 1133; Queens County; New York,61740,10682
+36081113900,Census Tract 1139; Queens County; New York,52689,11459
+36081114100,Census Tract 1141; Queens County; New York,65972,19261
+36081114700,Census Tract 1147; Queens County; New York,48207,17050
+36081115100,Census Tract 1151; Queens County; New York,61212,3087
+36081115500,Census Tract 1155; Queens County; New York,52076,7181
+36081115700,Census Tract 1157; Queens County; New York,40000,13245
+36081115900,Census Tract 1159; Queens County; New York,34973,16600
+36081116100,Census Tract 1161; Queens County; New York,30964,5372
+36081116301,Census Tract 1163.01; Queens County; New York,41515,7042
+36081116302,Census Tract 1163.02; Queens County; New York,24628,5229
+36081116700,Census Tract 1167; Queens County; New York,27895,4228
+36081117100,Census Tract 1171; Queens County; New York,30633,6579
+36081117500,Census Tract 1175; Queens County; New York,55607,17225
+36081118100,Census Tract 1181; Queens County; New York,52625,14223
+36081118500,Census Tract 1185; Queens County; New York,33721,8627
+36081118700,Census Tract 1187; Queens County; New York,39365,8844
+36081118900,Census Tract 1189; Queens County; New York,55073,24451
+36081119100,Census Tract 1191; Queens County; New York,31901,23889
+36081119300,Census Tract 1193; Queens County; New York,36359,4153
+36081119500,Census Tract 1195; Queens County; New York,29583,4139
+36081119900,Census Tract 1199; Queens County; New York,31335,14782
+36081120100,Census Tract 1201; Queens County; New York,36481,20632
+36081120300,Census Tract 1203; Queens County; New York,35667,14299
+36081120500,Census Tract 1205; Queens County; New York,37238,21624
+36081120701,Census Tract 1207.01; Queens County; New York,36316,13544
+36081120702,Census Tract 1207.02; Queens County; New York,NA,NA
+36081121100,Census Tract 1211; Queens County; New York,NA,NA
+36081121500,Census Tract 1215; Queens County; New York,38500,11080
+36081122300,Census Tract 1223; Queens County; New York,38214,20811
+36081122702,Census Tract 1227.02; Queens County; New York,26592,15810
+36081122703,Census Tract 1227.03; Queens County; New York,47778,8057
+36081122704,Census Tract 1227.04; Queens County; New York,74135,24319
+36081124100,Census Tract 1241; Queens County; New York,70250,12980
+36081124700,Census Tract 1247; Queens County; New York,74296,25793
+36081125700,Census Tract 1257; Queens County; New York,57593,5325
+36081126500,Census Tract 1265; Queens County; New York,54100,19212
+36081126700,Census Tract 1267; Queens County; New York,10890,3232
+36081127700,Census Tract 1277; Queens County; New York,45117,25106
+36081128300,Census Tract 1283; Queens County; New York,NA,NA
+36081129102,Census Tract 1291.02; Queens County; New York,82305,12714
+36081129103,Census Tract 1291.03; Queens County; New York,62326,10311
+36081129104,Census Tract 1291.04; Queens County; New York,74145,10497
+36081130100,Census Tract 1301; Queens County; New York,73125,8580
+36081133300,Census Tract 1333; Queens County; New York,64000,13007
+36081133900,Census Tract 1339; Queens County; New York,82315,19858
+36081134100,Census Tract 1341; Queens County; New York,31901,16215
+36081134701,Census Tract 1347.01; Queens County; New York,54102,9493
+36081134702,Census Tract 1347.02; Queens County; New York,72134,21728
+36081136700,Census Tract 1367; Queens County; New York,50436,9133
+36081137700,Census Tract 1377; Queens County; New York,45456,5013
+36081138501,Census Tract 1385.01; Queens County; New York,56389,23605
+36081138502,Census Tract 1385.02; Queens County; New York,NA,NA
+36081139900,Census Tract 1399; Queens County; New York,66711,32645
+36081140300,Census Tract 1403; Queens County; New York,48942,17253
+36081140901,Census Tract 1409.01; Queens County; New York,67750,64652
+36081140902,Census Tract 1409.02; Queens County; New York,52841,19193
+36081141700,Census Tract 1417; Queens County; New York,35417,20328
+36081142900,Census Tract 1429; Queens County; New York,60171,16187
+36081143500,Census Tract 1435; Queens County; New York,53256,5692
+36081144100,Census Tract 1441; Queens County; New York,61824,21737
+36081144700,Census Tract 1447; Queens County; New York,42816,12142
+36081145101,Census Tract 1451.01; Queens County; New York,48286,18191
+36081145102,Census Tract 1451.02; Queens County; New York,51318,18644
+36081145900,Census Tract 1459; Queens County; New York,52361,19183
+36081146300,Census Tract 1463; Queens County; New York,50750,10260
+36081146700,Census Tract 1467; Queens County; New York,74682,16914
+36081147100,Census Tract 1471; Queens County; New York,56761,12499
+36081147900,Census Tract 1479; Queens County; New York,64388,12854
+36081148300,Census Tract 1483; Queens County; New York,79479,28806
+36081150701,Census Tract 1507.01; Queens County; New York,90184,9936
+36081150702,Census Tract 1507.02; Queens County; New York,69385,12645
+36081152901,Census Tract 1529.01; Queens County; New York,52036,15063
+36081152902,Census Tract 1529.02; Queens County; New York,65385,10773
+36081155101,Census Tract 1551.01; Queens County; New York,93333,44021
+36081155103,Census Tract 1551.03; Queens County; New York,81999,6573
+36081155104,Census Tract 1551.04; Queens County; New York,74421,29197
+36081156700,Census Tract 1567; Queens County; New York,46458,35972
+36081157101,Census Tract 1571.01; Queens County; New York,60088,11315
+36081157102,Census Tract 1571.02; Queens County; New York,54615,10573
+36081157901,Census Tract 1579.01; Queens County; New York,61191,2139
+36081157902,Census Tract 1579.02; Queens County; New York,45833,15916
+36081157903,Census Tract 1579.03; Queens County; New York,65144,24852
+36081161700,Census Tract 1617; Queens County; New York,43653,14173
+36081162100,Census Tract 1621; Queens County; New York,67089,10631
+36081990100,Census Tract 9901; Queens County; New York,NA,NA
+36085000300,Census Tract 3; Richmond County; New York,62146,9323
+36085000600,Census Tract 6; Richmond County; New York,70000,27325
+36085000700,Census Tract 7; Richmond County; New York,40079,11722
+36085000800,Census Tract 8; Richmond County; New York,59011,9154
+36085000900,Census Tract 9; Richmond County; New York,58155,8854
+36085001100,Census Tract 11; Richmond County; New York,32815,6204
+36085001700,Census Tract 17; Richmond County; New York,53092,15419
+36085001800,Census Tract 18; Richmond County; New York,61544,3860
+36085002001,Census Tract 20.01; Richmond County; New York,52619,19607
+36085002002,Census Tract 20.02; Richmond County; New York,63526,14245
+36085002100,Census Tract 21; Richmond County; New York,36928,10287
+36085002700,Census Tract 27; Richmond County; New York,32708,19610
+36085002900,Census Tract 29; Richmond County; New York,31791,6802
+36085003300,Census Tract 33; Richmond County; New York,54722,12619
+36085003600,Census Tract 36; Richmond County; New York,56700,21421
+36085003900,Census Tract 39; Richmond County; New York,67063,23746
+36085004001,Census Tract 40.01; Richmond County; New York,35284,8398
+36085004002,Census Tract 40.02; Richmond County; New York,37179,6781
+36085004003,Census Tract 40.03; Richmond County; New York,22083,8020
+36085004004,Census Tract 40.04; Richmond County; New York,43687,15172
+36085004700,Census Tract 47; Richmond County; New York,35842,10773
+36085005000,Census Tract 50; Richmond County; New York,45660,10810
+36085005901,Census Tract 59.01; Richmond County; New York,47237,12938
+36085005902,Census Tract 59.02; Richmond County; New York,NA,NA
+36085006400,Census Tract 64; Richmond County; New York,42917,18294
+36085006700,Census Tract 67; Richmond County; New York,50558,16276
+36085007001,Census Tract 70.01; Richmond County; New York,41318,25624
+36085007002,Census Tract 70.02; Richmond County; New York,42236,4868
+36085007400,Census Tract 74; Richmond County; New York,45769,18150
+36085007500,Census Tract 75; Richmond County; New York,50647,13383
+36085007700,Census Tract 77; Richmond County; New York,47524,9592
+36085008100,Census Tract 81; Richmond County; New York,67137,14863
+36085009601,Census Tract 96.01; Richmond County; New York,62803,19570
+36085009602,Census Tract 96.02; Richmond County; New York,50043,20188
+36085009701,Census Tract 97.01; Richmond County; New York,70000,16598
+36085009702,Census Tract 97.02; Richmond County; New York,NA,NA
+36085010500,Census Tract 105; Richmond County; New York,49811,7761
+36085011201,Census Tract 112.01; Richmond County; New York,56047,4893
+36085011203,Census Tract 112.03; Richmond County; New York,43793,9841
+36085011204,Census Tract 112.04; Richmond County; New York,30192,13952
+36085011401,Census Tract 114.01; Richmond County; New York,31205,11520
+36085011402,Census Tract 114.02; Richmond County; New York,48817,10490
+36085012100,Census Tract 121; Richmond County; New York,88229,23427
+36085012200,Census Tract 122; Richmond County; New York,64051,10919
+36085012500,Census Tract 125; Richmond County; New York,59375,29060
+36085012804,Census Tract 128.04; Richmond County; New York,50556,19503
+36085012805,Census Tract 128.05; Richmond County; New York,66680,9141
+36085012806,Census Tract 128.06; Richmond County; New York,43846,3606
+36085013201,Census Tract 132.01; Richmond County; New York,46490,15894
+36085013203,Census Tract 132.03; Richmond County; New York,60008,14141
+36085013204,Census Tract 132.04; Richmond County; New York,66154,12904
+36085013301,Census Tract 133.01; Richmond County; New York,44938,16887
+36085013302,Census Tract 133.02; Richmond County; New York,50769,11203
+36085013400,Census Tract 134; Richmond County; New York,58319,25138
+36085013800,Census Tract 138; Richmond County; New York,72979,16195
+36085014100,Census Tract 141; Richmond County; New York,54052,10499
+36085014604,Census Tract 146.04; Richmond County; New York,65845,21882
+36085014605,Census Tract 146.05; Richmond County; New York,64155,7643
+36085014606,Census Tract 146.06; Richmond County; New York,60665,13359
+36085014607,Census Tract 146.07; Richmond County; New York,77587,12658
+36085014608,Census Tract 146.08; Richmond County; New York,61339,7495
+36085014700,Census Tract 147; Richmond County; New York,54226,20708
+36085015100,Census Tract 151; Richmond County; New York,61572,10236
+36085015400,Census Tract 154; Richmond County; New York,NA,NA
+36085015601,Census Tract 156.01; Richmond County; New York,67303,26776
+36085015602,Census Tract 156.02; Richmond County; New York,74891,21172
+36085015603,Census Tract 156.03; Richmond County; New York,57579,10944
+36085016901,Census Tract 169.01; Richmond County; New York,62119,10847
+36085017005,Census Tract 170.05; Richmond County; New York,64943,16075
+36085017007,Census Tract 170.07; Richmond County; New York,61968,14964
+36085017009,Census Tract 170.09; Richmond County; New York,78544,11628
+36085017011,Census Tract 170.11; Richmond County; New York,66750,9923
+36085017012,Census Tract 170.12; Richmond County; New York,65438,10337
+36085017013,Census Tract 170.13; Richmond County; New York,59540,5476
+36085017014,Census Tract 170.14; Richmond County; New York,59655,14727
+36085017015,Census Tract 170.15; Richmond County; New York,58943,17519
+36085017016,Census Tract 170.16; Richmond County; New York,57008,9470
+36085017300,Census Tract 173; Richmond County; New York,50288,13932
+36085017600,Census Tract 176; Richmond County; New York,65000,15413
+36085017701,Census Tract 177.01; Richmond County; New York,68842,27416
+36085017702,Census Tract 177.02; Richmond County; New York,50914,7576
+36085018100,Census Tract 181; Richmond County; New York,77411,23449
+36085018701,Census Tract 187.01; Richmond County; New York,59352,9873
+36085018703,Census Tract 187.03; Richmond County; New York,73412,18939
+36085018704,Census Tract 187.04; Richmond County; New York,70660,12514
+36085018901,Census Tract 189.01; Richmond County; New York,83276,6929
+36085018902,Census Tract 189.02; Richmond County; New York,59029,9264
+36085019700,Census Tract 197; Richmond County; New York,51900,20705
+36085019800,Census Tract 198; Richmond County; New York,67773,10950
+36085020100,Census Tract 201; Richmond County; New York,70410,20925
+36085020701,Census Tract 207.01; Richmond County; New York,NA,NA
+36085020702,Census Tract 207.02; Richmond County; New York,46051,1591
+36085020803,Census Tract 208.03; Richmond County; New York,72356,7331
+36085020804,Census Tract 208.04; Richmond County; New York,70208,20057
+36085020805,Census Tract 208.05; Richmond County; New York,75690,19739
+36085020806,Census Tract 208.06; Richmond County; New York,70491,29141
+36085021300,Census Tract 213; Richmond County; New York,43389,7418
+36085022300,Census Tract 223; Richmond County; New York,47824,23291
+36085022601,Census Tract 226.01; Richmond County; New York,59199,10899
+36085022602,Census Tract 226.02; Richmond County; New York,NA,NA
+36085022801,Census Tract 228.01; Richmond County; New York,41250,11054
+36085022802,Census Tract 228.02; Richmond County; New York,NA,NA
+36085023100,Census Tract 231; Richmond County; New York,47462,8884
+36085023900,Census Tract 239; Richmond County; New York,40348,9773
+36085024401,Census Tract 244.01; Richmond County; New York,81322,11058
+36085024402,Census Tract 244.02; Richmond County; New York,71250,18153
+36085024700,Census Tract 247; Richmond County; New York,51111,8079
+36085024800,Census Tract 248; Richmond County; New York,80337,11124
+36085025100,Census Tract 251; Richmond County; New York,67766,7682
+36085027301,Census Tract 273.01; Richmond County; New York,53981,6060
+36085027302,Census Tract 273.02; Richmond County; New York,51884,7148
+36085027702,Census Tract 277.02; Richmond County; New York,61714,10445
+36085027704,Census Tract 277.04; Richmond County; New York,51396,6265
+36085027705,Census Tract 277.05; Richmond County; New York,47136,6510
+36085027706,Census Tract 277.06; Richmond County; New York,58714,13112
+36085027900,Census Tract 279; Richmond County; New York,75179,20494
+36085029102,Census Tract 291.02; Richmond County; New York,58726,7191
+36085029104,Census Tract 291.04; Richmond County; New York,45640,8197
+36085029105,Census Tract 291.05; Richmond County; New York,65996,22468
+36085029106,Census Tract 291.06; Richmond County; New York,60054,5798
+36085030301,Census Tract 303.01; Richmond County; New York,70159,16486
+36085030302,Census Tract 303.02; Richmond County; New York,55710,12678
+36085031901,Census Tract 319.01; Richmond County; New York,44845,18427
+36085031902,Census Tract 319.02; Richmond County; New York,61626,12549
+36085032300,Census Tract 323; Richmond County; New York,70000,26341
+36085990100,Census Tract 9901; Richmond County; New York,NA,NA

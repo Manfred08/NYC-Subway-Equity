@@ -1790,43 +1790,83 @@ acs_metadata %>%
 
 # 19. Obtain official census tract land-area data ------------
 
-# Retrieve official 2024 TIGER/Line census tract data
-# for the five counties of New York City.
+# Define the local census tract land-area file path.
 
-nyc_tiger_tracts <- tigris::tracts(
-  state = "NY",
-  county = c("Bronx",
-    "Kings",
-    "New York",
-    "Queens",
-    "Richmond"
-  ),
-  year = 2024,
-  cb = FALSE
-)
+land_area_path <-
+  "data_raw/nyc_census_tract_land_area_2024.csv"
 
-# Examine the geographic dataset.
+# Use the existing local dataset whenever available.
+# Download TIGER/Line data only if the file is missing.
 
-dim(nyc_tiger_tracts)
-
-names(nyc_tiger_tracts)
-
-glimpse(nyc_tiger_tracts)
-
-# Extract official land-area and water-area attributes.
-# Geometry is unnecessary because we already have
-# NYC census tract boundary data.
-
-tract_land_area <- nyc_tiger_tracts %>%
-  st_drop_geometry() %>%
-  select(GEOID,
-    ALAND,
-    AWATER
-  ) %>%
-  rename(geoid = GEOID,
-    land_area_m2 = ALAND,
-    water_area_m2 = AWATER
+if (file.exists(land_area_path)) {
+  
+  # Import previously extracted land-area data.
+  
+  tract_land_area <- read_csv(
+    land_area_path,
+    col_types = cols(
+      geoid = col_character(),
+      land_area_m2 = col_double(),
+      water_area_m2 = col_double()
+    )
   )
+  
+  message("Existing census tract land-area data loaded.")
+  
+} else {
+  
+  # Retrieve official 2024 TIGER/Line census tract data
+  # for the five counties of New York City.
+  
+  nyc_tiger_tracts <- tigris::tracts(
+    state = "NY",
+    county = c("Bronx",
+      "Kings",
+      "New York",
+      "Queens",
+      "Richmond"),
+    year = 2024,
+    cb = FALSE)
+  
+  # Examine the geographic dataset.
+  
+  dim(nyc_tiger_tracts)
+  
+  names(nyc_tiger_tracts)
+  
+  glimpse(nyc_tiger_tracts)
+  
+  # Extract official land-area and water-area attributes.
+  # Geometry is unnecessary because we already have
+  # NYC census tract boundary data.
+  
+  tract_land_area <- nyc_tiger_tracts %>%
+    st_drop_geometry() %>%
+    select(
+      GEOID,
+      ALAND,
+      AWATER
+    ) %>%
+    rename(
+      geoid = GEOID,
+      land_area_m2 = ALAND,
+      water_area_m2 = AWATER
+    )
+  
+  # Save extracted data for future reproducibility.
+  
+  write_csv(
+    tract_land_area,
+    land_area_path
+  )
+  
+  message("Census tract land-area data downloaded and saved.")
+  
+}
+
+# Confirm that the local source file exists.
+
+file.exists(land_area_path)
 
 # Examine the extracted land-area dataset.
 
@@ -1835,6 +1875,10 @@ dim(tract_land_area)
 glimpse(tract_land_area)
 
 summary(tract_land_area)
+
+# Confirm unique census tract identifiers.
+
+n_distinct(tract_land_area$geoid)
 
 # Check for duplicate census tract identifiers.
 
@@ -1856,8 +1900,7 @@ tract_land_area %>%
 
 acs_indicators %>%
   anti_join(tract_land_area,
-    by = "geoid"
-  ) %>%
+    by = "geoid") %>%
   select(geoid, tract_name, population)
 
 # Identify official land-area records outside
@@ -1865,8 +1908,7 @@ acs_indicators %>%
 
 tract_land_area %>%
   anti_join(acs_indicators,
-    by = "geoid"
-  )
+    by = "geoid")
 
 # Calculate the land-area matching rate.
 
@@ -1880,8 +1922,7 @@ acs_indicators %>%
       sum(!geoid %in% tract_land_area$geoid),
     
     matching_rate =
-      mean(geoid %in% tract_land_area$geoid) * 100
-  )
+      mean(geoid %in% tract_land_area$geoid) * 100)
 
 # 20. Calculate census tract population density ------------
 
@@ -2042,6 +2083,28 @@ file.exists("data_raw/nyc_census_tract_land_area_2024.csv")
 # Define standardized 2024 subway commuting assumptions.
 # These assumptions represent one full-fare commuter,
 # rather than actual household transportation spending.
+# Historical subway base fare applicable in October 2024.
+#
+# Source: Metropolitan Transportation Authority (MTA).
+# New Fare Information, effective August 20, 2023.
+# https://www.mta.info/document/118601
+#
+# Supporting source:
+# MTA Annual Disclosure Statement Update.
+# https://www.mta.info/document/116576
+#
+# The standardized commuting scenario assumes:
+# - One full-fare commuter per household.
+# - Two paid subway trips per workday.
+# - Twenty-two workdays per month.
+# - Twelve standardized commuting months per year.
+#
+# The calculation excludes discounted fares,
+# Fair Fares NYC, unlimited passes, OMNY fare caps,
+# and additional non-work trips.
+#
+# This indicator represents standardized fare burden,
+# not observed household transportation expenditure.
 
 subway_base_fare_2024 <- 2.90
 
@@ -2167,8 +2230,7 @@ acs_indicators %>%
 acs_indicators %>%
   filter(!is.na(fare_burden_pct)) %>%
   arrange(desc(fare_burden_pct)) %>%
-  select(
-    geoid,
+  select(geoid,
     tract_name,
     median_income,
     income_quartile,
@@ -3175,3 +3237,1681 @@ all.equal(st_coordinates(stations_equity),
 
 all.equal(st_coordinates(entrances_equity),
   st_coordinates(entrances_exported_sf))
+
+# 28. Integrate ACS personal earnings data ------------------
+
+# A. Import the additional raw personal earnings dataset.
+
+acs_earnings <- read_csv("data_raw/nyc_acs_personal_earnings_2024.csv",
+  col_types = cols(GEOID = col_character(),
+    NAME = col_character(),
+    median_earningsE = col_double(),
+    median_earningsM = col_double()))
+
+# B. Import the existing socioeconomic indicators.
+
+tracts_socioeconomic <- read_csv("data_processed/nyc_tract_socioeconomic_indicators.csv",
+  col_types = cols(.default = col_double(),
+    geoid = col_character(),
+    tract_name = col_character(),
+    income_quartile = col_character(),
+    income_group = col_character()))
+
+# C. Prepare personal earnings data for integration.
+
+earnings_clean <- acs_earnings %>%
+  select(GEOID,
+    median_earningsE,
+    median_earningsM
+  ) %>%
+  rename(geoid = GEOID)
+
+# D. Join personal earnings to socioeconomic indicators.
+
+tracts_earnings <- tracts_socioeconomic %>%
+  left_join(earnings_clean,
+    by = "geoid",
+    relationship = "one-to-one")
+
+
+# E. Create a simplified personal earnings variable.
+
+tracts_earnings <- tracts_earnings %>%
+  mutate(median_earnings = median_earningsE)
+
+
+# F. Validate the integrated dataset.
+
+dim(tracts_earnings)
+
+sum(duplicated(tracts_earnings$geoid))
+
+sum(is.na(tracts_earnings$median_earnings))
+
+sum(is.na(tracts_earnings$median_earningsM))
+
+sum(!is.na(tracts_earnings$median_earnings))
+
+summary(tracts_earnings$median_earnings)
+
+
+# G. Confirm that existing observations are preserved.
+
+identical(tracts_socioeconomic$geoid,
+  tracts_earnings$geoid)
+
+sum(tracts_socioeconomic$population)
+
+sum(tracts_earnings$population)
+
+sum(tracts_socioeconomic$households)
+
+sum(tracts_earnings$households)
+
+# 29. Calculate personal earnings quartiles -----------------
+
+# A. Calculate personal earnings quartile thresholds.
+
+earnings_thresholds <- quantile(tracts_earnings$median_earnings,
+  probs = c(0, 0.25, 0.50, 0.75, 1),
+  na.rm = TRUE)
+
+print(earnings_thresholds)
+
+# B. Classify census tracts into personal earnings quartiles.
+
+tracts_earnings <- tracts_earnings %>%
+  mutate(earnings_quartile = case_when(
+      is.na(median_earnings) ~ NA_character_,
+      
+      median_earnings <= earnings_thresholds[2] ~ "Q1",
+      
+      median_earnings <= earnings_thresholds[3] ~ "Q2",
+      
+      median_earnings <= earnings_thresholds[4] ~ "Q3",
+      
+      TRUE ~ "Q4"))
+
+# C. Assign descriptive names to each earnings quartile.
+
+tracts_earnings <- tracts_earnings %>%
+  mutate(earnings_group = case_when(
+      earnings_quartile == "Q1" ~ "Lowest earnings",
+      earnings_quartile == "Q2" ~ "Lower-middle earnings",
+      earnings_quartile == "Q3" ~ "Upper-middle earnings",
+      earnings_quartile == "Q4" ~ "Highest earnings",
+      TRUE ~ NA_character_))
+
+# D. Validate the earnings quartile classification.
+
+dim(tracts_earnings)
+
+table(tracts_earnings$earnings_quartile,
+  useNA = "ifany")
+
+table(tracts_earnings$earnings_group,
+  useNA = "ifany")
+
+sum(!is.na(tracts_earnings$earnings_quartile))
+
+sum(is.na(tracts_earnings$earnings_quartile))
+
+
+# E. Summarize the four personal earnings quartiles.
+
+earnings_quartile_summary <- tracts_earnings %>%
+  filter(!is.na(earnings_quartile)) %>%
+  group_by(earnings_quartile, earnings_group) %>%
+  summarize(number_of_tracts = n(),
+    total_population = sum(population),
+    total_households = sum(households),
+    min_earnings = min(median_earnings),
+    max_earnings = max(median_earnings),
+    mean_earnings = mean(median_earnings),
+    median_earnings = median(median_earnings),
+    .groups = "drop"
+  ) %>%
+  arrange(earnings_quartile)
+
+print(earnings_quartile_summary, width = Inf)
+
+# F. Calculate the population coverage.
+
+earnings_population_coverage <- (sum(earnings_quartile_summary$total_population) /
+    sum(tracts_earnings$population)) * 100
+
+print(earnings_population_coverage)
+
+# 30. Calculate modeled individual fare burden --------------
+
+# A. Define the standardized subway commuting scenario.
+# Maintain consistency with the household fare burden analysis.
+
+subway_base_fare_2024 <- 2.90
+
+daily_paid_trips <- 2
+
+monthly_workdays <- 22
+
+monthly_paid_trips <- daily_paid_trips * monthly_workdays
+
+monthly_subway_cost <- subway_base_fare_2024 * monthly_paid_trips
+
+annual_subway_cost <- monthly_subway_cost * 12
+
+
+# B. Verify the standardized fare assumptions.
+
+print(monthly_paid_trips)
+
+print(monthly_subway_cost)
+
+print(annual_subway_cost)
+
+
+# C. Calculate monthly personal earnings and individual
+# fare burden for each census tract.
+
+tracts_earnings <- tracts_earnings %>%
+  mutate(monthly_personal_earnings = median_earnings / 12,
+    
+    individual_fare_burden_pct = if_else(!is.na(median_earnings) & median_earnings > 0,
+      
+      (annual_subway_cost / median_earnings) * 100,
+      
+      NA_real_))
+
+# D. Validate the individual fare burden indicator.
+
+dim(tracts_earnings)
+
+summary(tracts_earnings$individual_fare_burden_pct)
+
+sum(is.na(tracts_earnings$individual_fare_burden_pct))
+
+sum(!is.na(tracts_earnings$individual_fare_burden_pct))
+
+
+# Check for invalid percentage values.
+
+sum(tracts_earnings$individual_fare_burden_pct < 0 |
+    tracts_earnings$individual_fare_burden_pct > 100,
+  na.rm = TRUE)
+
+# E. Summarize individual fare burden by earnings quartile.
+
+individual_fare_burden_summary <- tracts_earnings %>%
+  filter(!is.na(earnings_quartile),
+    !is.na(individual_fare_burden_pct)
+  ) %>%
+  group_by(earnings_quartile, earnings_group) %>%
+  summarize(number_of_tracts = n(),
+    total_population = sum(population),
+    total_households = sum(households),
+    min_earnings = min(median_earnings),
+    max_earnings = max(median_earnings),
+    mean_earnings = mean(median_earnings),
+    
+    mean_fare_burden = mean(individual_fare_burden_pct),
+    median_fare_burden = median(individual_fare_burden_pct),
+    min_fare_burden = min(individual_fare_burden_pct),
+    max_fare_burden = max(individual_fare_burden_pct),
+    
+    .groups = "drop"
+  ) %>%
+  arrange(earnings_quartile)
+
+print(individual_fare_burden_summary, width = Inf)
+
+# F. Calculate the fare burden ratio between the lowest
+# and highest personal earnings quartiles.
+
+individual_burden_ratio <-
+  individual_fare_burden_summary$mean_fare_burden[1] /
+  individual_fare_burden_summary$mean_fare_burden[4]
+
+print(individual_burden_ratio)
+
+# 31. Validate and export personal earnings indicators ------
+
+# A. Identify the ten highest individual fare burdens.
+
+highest_individual_burdens <- tracts_earnings %>%
+  filter(!is.na(individual_fare_burden_pct)) %>%
+  arrange(desc(individual_fare_burden_pct)) %>%
+  select(geoid,
+    tract_name,
+    population,
+    households,
+    median_earnings,
+    median_earningsM,
+    individual_fare_burden_pct) %>%
+  head(10)
+
+print(highest_individual_burdens, width = Inf)
+
+# B. Examine the reliability of ACS earnings estimates.
+
+earnings_reliability <- tracts_earnings %>%
+  filter(!is.na(median_earnings),
+    !is.na(median_earningsM),
+    median_earnings > 0) %>%
+  mutate(relative_moe_pct =
+      median_earningsM / median_earnings * 100)
+
+summary(earnings_reliability$relative_moe_pct)
+
+
+# Identify the ten estimates with the highest
+# relative margins of error.
+
+earnings_reliability %>%
+  arrange(desc(relative_moe_pct)) %>%
+  select(geoid,
+    tract_name,
+    median_earnings,
+    median_earningsM,
+    relative_moe_pct) %>%
+  head(10) %>%
+  print(width = Inf)
+
+
+# C. Export the supplementary personal earnings dataset.
+
+write_csv(tracts_earnings,
+  "data_processed/nyc_tract_personal_earnings_indicators.csv")
+
+# D. Verify that the exported file exists.
+
+file.exists("data_processed/nyc_tract_personal_earnings_indicators.csv")
+
+list.files("data_processed")
+
+# E. Reimport the exported dataset for validation.
+
+earnings_export_check <- read_csv(
+  "data_processed/nyc_tract_personal_earnings_indicators.csv",
+  
+  col_types = cols(geoid = col_character(),
+    tract_name = col_character(),
+    income_quartile = col_character(),
+    income_group = col_character(),
+    earnings_quartile = col_character(),
+    earnings_group = col_character(),
+    .default = col_double()))
+
+# F. Validate the exported dataset.
+
+dim(earnings_export_check)
+
+problems(earnings_export_check)
+
+all.equal(tracts_earnings,
+  earnings_export_check)
+
+# G. Validate data values independently of metadata.
+
+# Check that the dimensions are identical.
+
+identical(dim(tracts_earnings),
+  dim(earnings_export_check))
+
+# Check that all column names and their order are identical.
+
+identical(names(tracts_earnings),
+  names(earnings_export_check))
+
+# Check that census tract identifiers and row order match.
+
+identical(tracts_earnings$geoid,
+  earnings_export_check$geoid)
+
+# Compare all data values while ignoring metadata attributes.
+
+all.equal(tracts_earnings,
+  earnings_export_check,
+  check.attributes = FALSE)
+
+# Verify that population totals are preserved.
+
+sum(tracts_earnings$population)
+
+sum(earnings_export_check$population)
+
+# Verify that household totals are preserved.
+
+sum(tracts_earnings$households)
+
+sum(earnings_export_check$households)
+
+# Verify that missing earnings estimates are preserved.
+
+sum(is.na(tracts_earnings$median_earnings))
+
+sum(is.na(earnings_export_check$median_earnings))
+
+# 32. Integrate housing and personal earnings data ----------
+
+# Purpose:
+# Combine tract-level personal earnings with housing costs
+# for the supplementary residual income analysis.
+#
+# Housing source:
+# ACS 2020-2024 Five-Year Estimates
+# B25064_001: Median gross rent
+#
+# Gross rent includes applicable tenant-paid utilities.
+# Therefore, utilities will not be added separately.
+
+# A. Import the processed personal earnings indicators.
+
+tracts_earnings <- read_csv("data_processed/nyc_tract_personal_earnings_indicators.csv",
+  
+  col_types = cols(geoid = col_character(),
+    tract_name = col_character(),
+    income_quartile = col_character(),
+    income_group = col_character(),
+    earnings_quartile = col_character(),
+    earnings_group = col_character(),
+    .default = col_double()))
+
+# B. Import the original ACS housing data.
+
+acs_housing <- read_csv("data_raw/nyc_acs_housing_2024.csv",
+  
+  col_types = cols(GEOID = col_character(),
+    NAME = col_character(),
+    median_gross_rentE = col_double(),
+    median_gross_rentM = col_double()))
+
+# C. Inspect both datasets.
+
+dim(tracts_earnings)
+
+dim(acs_housing)
+
+glimpse(acs_housing)
+
+problems(tracts_earnings)
+
+problems(acs_housing)
+
+# D. Prepare the housing dataset for joining.
+
+housing_clean <- acs_housing %>%
+  select(GEOID,
+    median_gross_rentE,
+    median_gross_rentM
+  ) %>%
+  rename(geoid = GEOID)
+
+# E. Validate the housing identifiers.
+
+dim(housing_clean)
+
+sum(is.na(housing_clean$geoid))
+
+sum(duplicated(housing_clean$geoid))
+
+table(nchar(housing_clean$geoid))
+
+# F. Identify research tracts without housing records.
+
+tracts_without_housing <- tracts_earnings %>%
+  anti_join(housing_clean,
+    by = "geoid")
+
+nrow(tracts_without_housing)
+
+# G. Identify housing records outside the research geography.
+
+housing_outside_research <- housing_clean %>%
+  anti_join(tracts_earnings,
+    by = "geoid")
+
+print(housing_outside_research, width = Inf)
+
+# H. Join housing data to personal earnings indicators.
+
+tracts_affordability <- tracts_earnings %>%
+  left_join(housing_clean,
+    by = "geoid",
+    relationship = "one-to-one")
+
+# I. Validate the integrated dataset.
+
+dim(tracts_affordability)
+
+sum(duplicated(tracts_affordability$geoid))
+
+identical(tracts_earnings$geoid,
+  tracts_affordability$geoid)
+
+sum(tracts_affordability$population)
+
+sum(tracts_affordability$households)
+
+# J. Create housing indicators and data quality flags.
+
+tracts_affordability <- tracts_affordability %>%
+  mutate(
+    # Monthly median gross rent.
+    median_gross_rent = median_gross_rentE,
+    
+    # Annual median gross rent.
+    annual_gross_rent = median_gross_rent * 12,
+    
+    # Identify missing housing estimates.
+    rent_missing = is.na(median_gross_rent),
+    
+    # Flag potentially upper-censored rent estimates.
+    rent_upper_censored = (
+      !is.na(median_gross_rent) &
+        median_gross_rent == 3501 &
+        is.na(median_gross_rentM)),
+    
+    # Identify tracts without residential households.
+    no_residential_households = households == 0,
+    
+    # Identify tracts eligible for residential
+    # affordability modeling.
+    affordability_eligible = (
+      !is.na(median_earnings) &
+        median_earnings > 0 &
+        !is.na(median_gross_rent) &
+        median_gross_rent > 0 &
+        households > 0))
+
+# K. Inspect housing expenditure indicators.
+
+dim(tracts_affordability)
+
+summary(tracts_affordability$median_gross_rent)
+
+summary(tracts_affordability$annual_gross_rent)
+
+# L. Summarize data availability.
+
+affordability_data_coverage <- tracts_affordability %>%
+  summarize(total_tracts = n(),
+    
+    missing_earnings = sum(is.na(median_earnings)),
+    
+    missing_rent = sum(rent_missing),
+    
+    missing_rent_moe = sum(is.na(median_gross_rentM)),
+    
+    potentially_censored_rent = sum(rent_upper_censored),
+    
+    zero_household_tracts = sum(no_residential_households),
+    
+    eligible_tracts = sum(affordability_eligible),
+    
+    ineligible_tracts = sum(!affordability_eligible),
+    
+    eligible_population = sum(
+      population[affordability_eligible]),
+    
+    eligible_households = sum(
+      households[affordability_eligible]),
+    
+    tract_coverage_pct = mean(
+      affordability_eligible) * 100)
+
+print(affordability_data_coverage, width = Inf)
+
+# M. Examine data availability by earnings quartile.
+
+affordability_coverage_by_quartile <- tracts_affordability %>%
+  group_by(earnings_quartile,
+    earnings_group
+  ) %>%
+  summarize(total_tracts = n(),
+    
+    missing_rent = sum(rent_missing),
+    
+    potentially_censored_rent = sum(rent_upper_censored),
+    
+    eligible_tracts = sum(affordability_eligible),
+    
+    ineligible_tracts = sum(!affordability_eligible),
+    
+    coverage_pct = mean(affordability_eligible) * 100,
+    
+    .groups = "drop"
+  ) %>%
+  arrange(earnings_quartile)
+
+print(affordability_coverage_by_quartile, width = Inf)
+
+# 33. Calculate estimated individual taxes ------------------
+
+# Purpose:
+# Estimate federal, New York State, New York City
+# and employee payroll taxes using 2024 tax parameters.
+#
+# Standardized scenario:
+# - Single adult
+# - Full-year NYC resident
+# - No dependents
+# - All earnings treated as employee wages
+# - Standard deductions applied
+# - Tax credits excluded
+# These are modeled tax liabilities, not observed taxes.
+
+# A. Import the income tax bracket dataset.
+
+income_tax_brackets <- read_csv("data_raw/income_tax_brackets_2024.csv",
+  
+  col_types = cols(jurisdiction = col_character(),
+    tax_year = col_double(),
+    filing_status = col_character(),
+    lower_bound = col_double(),
+    upper_bound = col_double(),
+    marginal_rate = col_double(),
+    standard_deduction = col_double()))
+
+# B. Import the payroll tax parameter dataset.
+
+payroll_tax_parameters <- read_csv("data_raw/payroll_tax_parameters_2024.csv",
+  
+  col_types = cols(tax_type = col_character(),
+    tax_year = col_double(),
+    lower_bound = col_double(),
+    upper_bound = col_double(),
+    tax_rate = col_double()))
+
+# C. Validate the imported tax parameters.
+
+dim(income_tax_brackets)
+
+dim(payroll_tax_parameters)
+
+problems(income_tax_brackets)
+
+problems(payroll_tax_parameters)
+
+# Confirm that unlimited upper boundaries
+# were preserved during CSV export and import.
+
+sum(is.infinite(income_tax_brackets$upper_bound))
+
+sum(is.infinite(payroll_tax_parameters$upper_bound))
+
+# Confirm the tax reference year.
+
+unique(income_tax_brackets$tax_year)
+
+unique(payroll_tax_parameters$tax_year)
+
+# Inspect the imported datasets.
+
+print(income_tax_brackets, width = Inf, n = Inf)
+
+print(payroll_tax_parameters, width = Inf)
+
+# D. Verify the exact New York City marginal tax rates.
+
+income_tax_brackets %>%
+  filter(jurisdiction == "New York City") %>%
+  mutate(exact_rate_pct = sprintf("%.3f%%",
+      marginal_rate * 100)
+  ) %>%
+  select(lower_bound,
+    upper_bound,
+    exact_rate_pct
+  ) %>%
+  print(width = Inf)
+
+# E. Separate income tax brackets by jurisdiction.
+
+federal_brackets <- income_tax_brackets %>%
+  filter(jurisdiction == "Federal")
+
+nys_brackets <- income_tax_brackets %>%
+  filter(jurisdiction == "New York State")
+
+nyc_brackets <- income_tax_brackets %>%
+  filter(jurisdiction == "New York City")
+
+# Verify the number of brackets.
+
+nrow(federal_brackets)
+
+nrow(nys_brackets)
+
+nrow(nyc_brackets)
+
+# F. Create a reusable progressive income tax function.
+
+calculate_income_tax <- function(
+    gross_earnings,
+    brackets
+) {
+  
+  # Return a missing value if earnings are unavailable.
+  
+  if (is.na(gross_earnings)) {
+    return(NA_real_)}
+  
+  # Identify the applicable standard deduction.
+  
+  deduction <- unique(brackets$standard_deduction)
+  
+  # Calculate taxable income.
+  # Taxable income cannot fall below zero.
+  
+  taxable_income <- max(0,
+    gross_earnings - deduction)
+  
+  # Calculate the portion of taxable income
+  # falling within each tax bracket.
+  
+  taxable_amount <- pmax(0,
+    pmin(taxable_income,
+      brackets$upper_bound
+    ) - brackets$lower_bound)
+  
+  # Multiply the taxable amount in each bracket
+  # by its corresponding marginal tax rate.
+  
+  tax_by_bracket <- taxable_amount *
+    brackets$marginal_rate
+  
+  # Sum all bracket-level tax liabilities.
+  
+  total_tax <- sum(tax_by_bracket)
+  
+  return(total_tax)}
+
+# G. Test the progressive income tax function.
+
+# Test 1: Zero earnings.
+
+calculate_income_tax(0,
+  federal_brackets)
+
+# Test 2: Earnings below the standard deduction.
+
+calculate_income_tax(10000,
+  federal_brackets)
+
+# Test 3: Earnings equal to the standard deduction.
+
+calculate_income_tax(14600,
+  federal_brackets)
+
+# Test 4: Earnings of $26,200.
+# Taxable income = $11,600.
+
+calculate_income_tax(26200,
+  federal_brackets)
+
+# Test 5: Q1 mean tract median earnings.
+
+calculate_income_tax(31453,
+  federal_brackets)
+
+# Test 6: New York State income tax.
+
+calculate_income_tax(31453,
+  nys_brackets)
+
+
+# Test 7: New York City income tax.
+
+calculate_income_tax(31453,
+  nyc_brackets)
+
+# Test 8: Missing earnings.
+
+calculate_income_tax(NA_real_,
+  federal_brackets)
+
+# H. Create a reusable employee payroll tax function.
+
+calculate_payroll_tax <- function(gross_earnings,
+    parameters) {
+  
+  # Return a missing value if earnings are unavailable.
+  
+  if (is.na(gross_earnings)) {return(NA_real_)}
+  
+  # Calculate the earnings subject to each
+  # payroll tax component.
+  #
+  # Unlike income taxes, no standard deduction
+  # is applied to employee payroll taxes.
+  
+  taxable_wages <- pmax(0,
+    pmin(gross_earnings,
+      parameters$upper_bound
+    ) - parameters$lower_bound)
+  
+  # Calculate each payroll tax component.
+  
+  tax_by_component <- taxable_wages *
+    parameters$tax_rate
+  
+  # Sum Social Security, Medicare and
+  # Additional Medicare taxes.
+  
+  total_payroll_tax <- sum(tax_by_component)
+  
+  return(total_payroll_tax)}
+
+# I. Test the employee payroll tax function.
+
+# Test 1: Zero earnings.
+
+calculate_payroll_tax(0,
+  payroll_tax_parameters)
+
+# Test 2: Earnings of $10,000.
+
+calculate_payroll_tax(10000,
+  payroll_tax_parameters)
+
+# Test 3: Q1 mean tract median earnings.
+
+calculate_payroll_tax(31453,
+  payroll_tax_parameters)
+
+# Test 4: Social Security wage ceiling.
+
+calculate_payroll_tax(168600,
+  payroll_tax_parameters)
+
+# Test 5: Additional Medicare threshold.
+
+calculate_payroll_tax(200000,
+  payroll_tax_parameters)
+
+# Test 6: Earnings above both thresholds.
+
+calculate_payroll_tax(221806,
+  payroll_tax_parameters)
+
+# Test 7: Missing earnings.
+
+calculate_payroll_tax(NA_real_,
+  payroll_tax_parameters)
+
+# J. Test all four taxation components together.
+
+# Use the previously calculated Q1 mean
+# tract median earnings as an illustrative example.
+
+test_earnings <- 31453
+
+test_tax_summary <- tibble(annual_gross_earnings = test_earnings,
+  
+  federal_income_tax = calculate_income_tax(test_earnings,
+    federal_brackets),
+  
+  nys_income_tax = calculate_income_tax(
+    test_earnings,
+    nys_brackets),
+  
+  nyc_income_tax = calculate_income_tax(
+    test_earnings,
+    nyc_brackets),
+  
+  payroll_tax = calculate_payroll_tax(
+    test_earnings,
+    payroll_tax_parameters)
+  
+) %>%
+  mutate(total_annual_tax =
+      federal_income_tax +
+      nys_income_tax +
+      nyc_income_tax +
+      payroll_tax,
+    
+    annual_net_earnings =
+      annual_gross_earnings - total_annual_tax,
+    
+    monthly_gross_earnings =
+      annual_gross_earnings / 12,
+    
+    monthly_tax =
+      total_annual_tax / 12,
+    
+    monthly_net_earnings =
+      annual_net_earnings / 12,
+    
+    effective_tax_rate_pct =
+      total_annual_tax / annual_gross_earnings * 100)
+
+print(test_tax_summary, width = Inf)
+
+# K. Apply the tax functions across all census tracts.
+# map_dbl() applies a function separately to each
+# earnings estimate and returns numeric results.
+# Missing earnings estimates remain NA.
+
+tracts_affordability <- tracts_affordability %>%
+  mutate(
+     # Calculate annual federal income tax.
+    
+    federal_income_tax = purrr::map_dbl(median_earnings,
+      calculate_income_tax,
+      brackets = federal_brackets),
+    
+    # Calculate annual New York State income tax.
+    
+    nys_income_tax = purrr::map_dbl(median_earnings,
+      calculate_income_tax,
+      brackets = nys_brackets),
+    
+    # Calculate annual New York City income tax.
+    
+    nyc_income_tax = purrr::map_dbl(median_earnings,
+      calculate_income_tax,
+      brackets = nyc_brackets),
+    
+    # Calculate annual employee payroll taxes.
+    
+    payroll_tax = purrr::map_dbl(median_earnings,
+      calculate_payroll_tax,
+      parameters = payroll_tax_parameters),
+    
+    # Calculate total annual estimated taxes.
+    
+    total_annual_tax =
+      federal_income_tax +
+      nys_income_tax +
+      nyc_income_tax +
+      payroll_tax,
+    
+    # Calculate annual take-home earnings.
+    
+    annual_net_earnings =
+      median_earnings - total_annual_tax,
+    
+    # Calculate monthly tax expenditure.
+    
+    monthly_tax = total_annual_tax / 12,
+    
+    # Calculate monthly take-home earnings.
+    
+    monthly_net_earnings =
+      annual_net_earnings / 12,
+    
+    # Calculate the effective combined tax rate.
+    
+    effective_tax_rate_pct = if_else(
+      !is.na(median_earnings) &
+        median_earnings > 0,
+      
+      total_annual_tax / median_earnings * 100,
+      
+      NA_real_),
+    
+    # Flag earnings potentially subject to NYS
+    # high-income tax benefit recapture.
+    # The current model does not include recapture.
+    
+    nys_recapture_flag = if_else(
+      is.na(median_earnings),
+      NA,
+      median_earnings > 107650),
+    
+    # Calculate subway fare burden using
+    # estimated after-tax personal earnings.
+    
+    after_tax_fare_burden_pct = if_else(
+      !is.na(annual_net_earnings) &
+        annual_net_earnings > 0,
+      
+      annual_subway_cost /
+        annual_net_earnings * 100,
+      NA_real_))
+
+# L. Inspect the updated affordability dataset.
+
+dim(tracts_affordability)
+
+summary(tracts_affordability$total_annual_tax)
+
+summary(tracts_affordability$monthly_tax)
+
+summary(tracts_affordability$annual_net_earnings)
+
+summary(tracts_affordability$monthly_net_earnings)
+
+summary(tracts_affordability$effective_tax_rate_pct)
+
+summary(tracts_affordability$after_tax_fare_burden_pct)
+
+
+# M. Validate the calculated taxation indicators.
+
+tax_validation <- tracts_affordability %>%
+  summarize(total_tracts = n(),
+    
+    valid_earnings = sum(!is.na(median_earnings)),
+    
+    valid_tax_estimates = sum(!is.na(total_annual_tax)),
+    
+    missing_tax_estimates = sum(is.na(total_annual_tax)),
+    
+    negative_tax = sum(total_annual_tax < 0,
+      na.rm = TRUE),
+    
+    tax_exceeds_earnings = sum(total_annual_tax > median_earnings,
+      na.rm = TRUE),
+    
+    nonpositive_net_earnings = sum(annual_net_earnings <= 0,
+      na.rm = TRUE),
+    
+    invalid_effective_tax_rate = sum(effective_tax_rate_pct < 0 |
+        effective_tax_rate_pct > 100,
+      na.rm = TRUE),
+    
+    inconsistent_fare_burden = sum(after_tax_fare_burden_pct <
+        individual_fare_burden_pct,
+      na.rm = TRUE),
+    
+    potential_nys_recapture = sum(nys_recapture_flag,
+      na.rm = TRUE))
+
+print(tax_validation, width = Inf)
+
+# N. Summarize taxation and fare burden
+# by personal earnings quartile.
+
+tax_summary_by_quartile <- tracts_affordability %>%
+  filter(!is.na(earnings_quartile)) %>%
+  group_by(earnings_quartile,
+    earnings_group
+  ) %>%
+  summarize(number_of_tracts = n(),
+    
+    mean_annual_gross_earnings =
+      mean(median_earnings),
+    
+    mean_annual_tax =
+      mean(total_annual_tax),
+    
+    mean_annual_net_earnings =
+      mean(annual_net_earnings),
+    
+    mean_monthly_gross_earnings =
+      mean(monthly_personal_earnings),
+    
+    mean_monthly_tax =
+      mean(monthly_tax),
+    
+    mean_monthly_net_earnings =
+      mean(monthly_net_earnings),
+    
+    mean_effective_tax_rate =
+      mean(effective_tax_rate_pct),
+    
+    mean_gross_fare_burden =
+      mean(individual_fare_burden_pct),
+    
+    mean_after_tax_fare_burden =
+      mean(after_tax_fare_burden_pct),
+    
+    potential_nys_recapture = sum(nys_recapture_flag),
+    
+    .groups = "drop"
+  ) %>%
+  mutate(fare_burden_increase_pp =
+      mean_after_tax_fare_burden -
+      mean_gross_fare_burden,
+    
+    fare_burden_increase_pct =
+      (mean_after_tax_fare_burden /
+          mean_gross_fare_burden - 1) * 100
+  ) %>%
+  arrange(earnings_quartile)
+
+print(tax_summary_by_quartile, width = Inf)
+
+# O. Verify that the original research geography
+# and population totals remain unchanged.
+
+sum(duplicated(tracts_affordability$geoid))
+
+sum(tracts_affordability$population)
+
+sum(tracts_affordability$households)
+
+sum(tracts_affordability$affordability_eligible)
+
+identical(tracts_earnings$geoid,
+  tracts_affordability$geoid)
+
+# 34. Model essential individual expenditures --------------
+
+# Purpose:
+# Estimate essential monthly expenditures for a
+# standardized single adult living in New York City.
+#
+# Data sources:
+# - ACS 2020-2024 median gross rent
+# - 2026 New York State ALICE Report
+#   (2024 Household Survival Budget)
+# - 2024 MTA subway fare scenario
+# - Modeled 2024 individual taxes
+#
+# The resulting budget is a hypothetical scenario,
+# not an observed individual expenditure record.
+
+# A. Import the ALICE expenditure reference dataset.
+
+alice_budget <- read_csv("data_raw/alice_ny_single_adult_budget_2024.csv",
+  
+  col_types = cols(expenditure_category = col_character(),
+    monthly_cost = col_double(),
+    reference_year = col_double(),
+    publication_year = col_double(),
+    geography = col_character(),
+    household_type = col_character(),
+    annual_cost = col_double()))
+
+# B. Validate the imported ALICE dataset.
+
+dim(alice_budget)
+
+problems(alice_budget)
+
+print(alice_budget, width = Inf, n = Inf)
+
+sum(alice_budget$monthly_cost)
+
+sum(alice_budget$annual_cost)
+
+unique(alice_budget$reference_year)
+
+unique(alice_budget$publication_year)
+
+unique(alice_budget$geography)
+
+unique(alice_budget$household_type)
+
+sum(duplicated(alice_budget$expenditure_category))
+
+
+# C. Extract the applicable monthly expenditure
+# benchmarks from the ALICE dataset.
+
+monthly_food_cost <- alice_budget %>%
+  filter(expenditure_category == "Food") %>%
+  pull(monthly_cost)
+
+
+monthly_healthcare_cost <- alice_budget %>%
+  filter(expenditure_category == "Healthcare") %>%
+  pull(monthly_cost)
+
+
+monthly_technology_cost <- alice_budget %>%
+  filter(expenditure_category == "Technology") %>%
+  pull(monthly_cost)
+
+
+monthly_childcare_cost <- alice_budget %>%
+  filter(expenditure_category == "Childcare") %>%
+  pull(monthly_cost)
+
+
+# Define the miscellaneous expenditure allowance.
+#
+# Adapt the ALICE 10% allowance to our modeled
+# expenditure categories.
+
+miscellaneous_rate <- 0.10
+
+
+# D. Inspect the selected expenditure parameters.
+
+essential_cost_parameters <- tibble(
+  
+  expenditure_category = c("Food",
+    "Healthcare",
+    "Technology",
+    "Childcare",
+    "Subway commuting"),
+  
+  monthly_cost = c(monthly_food_cost,
+    monthly_healthcare_cost,
+    monthly_technology_cost,
+    monthly_childcare_cost,
+    monthly_subway_cost)
+) %>%
+  mutate(annual_cost = monthly_cost * 12)
+
+print(essential_cost_parameters, width = Inf)
+
+miscellaneous_rate
+
+# Calculate the fixed monthly non-housing,
+# non-transportation expenditure subtotal.
+#
+# Excludes miscellaneous expenses for now.
+
+fixed_nonhousing_cost <-
+  monthly_food_cost +
+  monthly_healthcare_cost +
+  monthly_technology_cost +
+  monthly_childcare_cost
+
+fixed_nonhousing_cost
+
+# Calculate the fixed monthly expenditure subtotal
+# including subway commuting.
+
+fixed_nonhousing_cost + monthly_subway_cost
+
+# E. Establish housing expenditure scenarios.
+
+# Scenario A:
+# One adult pays the entire tract median gross rent.
+
+solo_housing_share <- 1.00
+
+# Scenario B:
+# Two adults share housing costs equally.
+
+shared_housing_share <- 0.50
+
+# F. Calculate essential expenditures across census tracts.
+#
+# Only eligible residential tracts receive complete
+# expenditure estimates.
+#
+# Ineligible tracts remain in the dataset with NA
+# expenditure values.
+
+tracts_affordability <- tracts_affordability %>%
+  mutate(
+    # Fixed monthly expenditure benchmarks.
+    
+    monthly_food = monthly_food_cost,
+    
+    monthly_healthcare = monthly_healthcare_cost,
+    
+    monthly_technology = monthly_technology_cost,
+    
+    monthly_childcare = monthly_childcare_cost,
+    
+    monthly_subway_fare = monthly_subway_cost,
+    
+    # Scenario A: Living alone.
+    #
+    # One adult pays the entire median gross rent.
+    
+    monthly_housing_solo = if_else(affordability_eligible,
+      
+      median_gross_rent * solo_housing_share,
+      
+      NA_real_),
+    
+    # Calculate miscellaneous expenditures.
+    #
+    # Exclude transportation from the miscellaneous
+    # allowance to isolate the effect of subway fares.
+    
+    monthly_miscellaneous_solo =
+      (monthly_housing_solo +
+          fixed_nonhousing_cost
+      ) * miscellaneous_rate,
+    
+    # Calculate essential expenditures before
+    # subway commuting.
+    
+    monthly_essential_before_transit_solo =
+      monthly_housing_solo +
+      fixed_nonhousing_cost +
+      monthly_miscellaneous_solo,
+    
+    # Calculate essential expenditures including
+    # subway commuting.
+    
+    monthly_essential_total_solo =
+      monthly_essential_before_transit_solo +
+      monthly_subway_fare,
+    
+    # Calculate annual essential expenditures.
+    
+    annual_essential_total_solo =
+      monthly_essential_total_solo * 12,
+    
+    # Scenario B: Shared housing.
+    #
+    # One adult pays half of the tract median
+    # gross rent.
+    
+    monthly_housing_shared = if_else(affordability_eligible,
+      
+      median_gross_rent * shared_housing_share,
+      
+      NA_real_),
+    
+    # Recalculate miscellaneous expenditures
+    # using the lower individual housing cost.
+    
+    monthly_miscellaneous_shared =
+      (monthly_housing_shared +
+          fixed_nonhousing_cost
+      ) * miscellaneous_rate,
+    
+    # Calculate essential expenditures before
+    # subway commuting.
+    
+    monthly_essential_before_transit_shared =
+      monthly_housing_shared +
+      fixed_nonhousing_cost +
+      monthly_miscellaneous_shared,
+    
+    # Calculate essential expenditures including
+    # subway commuting.
+    
+    monthly_essential_total_shared =
+      monthly_essential_before_transit_shared +
+      monthly_subway_fare,
+    
+    # Calculate annual essential expenditures.
+    
+    annual_essential_total_shared =
+      monthly_essential_total_shared * 12)
+
+
+# G. Inspect the calculated expenditure indicators.
+
+dim(tracts_affordability)
+
+# Scenario A: Living alone.
+
+summary(tracts_affordability$monthly_housing_solo)
+
+summary(tracts_affordability$monthly_miscellaneous_solo)
+
+summary(tracts_affordability$monthly_essential_before_transit_solo)
+
+summary(tracts_affordability$monthly_essential_total_solo)
+
+# Scenario B: Shared housing.
+
+summary(tracts_affordability$monthly_housing_shared)
+
+summary(tracts_affordability$monthly_miscellaneous_shared)
+
+summary(tracts_affordability$monthly_essential_before_transit_shared)
+
+summary(tracts_affordability$monthly_essential_total_shared)
+
+# H. Validate the essential expenditure calculations.
+
+expenditure_validation <- tracts_affordability %>%
+  summarize(total_tracts = n(),
+    
+    eligible_tracts = sum(affordability_eligible),
+    
+    valid_solo_budgets = sum(!is.na(monthly_essential_total_solo)),
+    
+    valid_shared_budgets = sum(!is.na(monthly_essential_total_shared)),
+    
+    missing_solo_budgets = sum(is.na(monthly_essential_total_solo)),
+    
+    missing_shared_budgets = sum(is.na(monthly_essential_total_shared)),
+    
+    negative_solo_expenditures = sum(monthly_essential_total_solo < 0,
+      na.rm = TRUE),
+    
+    negative_shared_expenditures = sum(
+      monthly_essential_total_shared < 0,
+      na.rm = TRUE),
+    
+    incorrect_housing_split = sum(
+      abs(monthly_housing_shared -
+          monthly_housing_solo * 0.50
+      ) > 0.000001,
+      na.rm = TRUE),
+    
+    shared_cost_exceeds_solo = sum(
+      monthly_essential_total_shared >
+        monthly_essential_total_solo,
+      na.rm = TRUE),
+    
+    incorrect_solo_fare_increment = sum(
+      abs(monthly_essential_total_solo -
+          monthly_essential_before_transit_solo -
+          monthly_subway_fare
+      ) > 0.000001,
+      na.rm = TRUE),
+    
+    incorrect_shared_fare_increment = sum(
+      abs(monthly_essential_total_shared -
+          monthly_essential_before_transit_shared -
+          monthly_subway_fare
+      ) > 0.000001,
+      na.rm = TRUE))
+
+print(expenditure_validation, width = Inf)
+
+# I. Summarize essential expenditures by
+# personal earnings quartile.
+# Restrict the analysis to eligible residential
+# census tracts.
+
+expenditure_summary_by_quartile <-
+  tracts_affordability %>%
+  
+  filter(affordability_eligible) %>%
+  
+  group_by(earnings_quartile,
+    earnings_group
+  ) %>%
+  
+  summarize(
+    number_of_tracts = n(),
+    
+    mean_monthly_net_earnings =
+      mean(monthly_net_earnings),
+    
+    mean_monthly_housing_solo =
+      mean(monthly_housing_solo),
+    
+    mean_monthly_housing_shared =
+      mean(monthly_housing_shared),
+    
+    mean_monthly_miscellaneous_solo =
+      mean(monthly_miscellaneous_solo),
+    
+    mean_monthly_miscellaneous_shared =
+      mean(monthly_miscellaneous_shared),
+    
+    mean_essential_before_transit_solo =
+      mean(monthly_essential_before_transit_solo),
+    
+    mean_essential_before_transit_shared =
+      mean(monthly_essential_before_transit_shared),
+    
+    mean_essential_total_solo =
+      mean(monthly_essential_total_solo),
+    
+    mean_essential_total_shared =
+      mean(monthly_essential_total_shared),
+    
+    .groups = "drop"
+    
+  ) %>%
+  
+  arrange(earnings_quartile)
+
+print(expenditure_summary_by_quartile,
+  width = Inf)
+
+# 35. Calculate residual income and budget deficits --------
+
+# Calculate residual income before and after subway fares
+
+tracts_affordability <- tracts_affordability %>%
+  mutate(monthly_residual_before_transit_solo = monthly_net_earnings - monthly_essential_before_transit_solo,
+    monthly_residual_after_transit_solo = monthly_net_earnings - monthly_essential_total_solo,
+    annual_residual_after_transit_solo = monthly_residual_after_transit_solo * 12,
+    monthly_residual_before_transit_shared = monthly_net_earnings - monthly_essential_before_transit_shared,
+    monthly_residual_after_transit_shared = monthly_net_earnings - monthly_essential_total_shared,
+    annual_residual_after_transit_shared = monthly_residual_after_transit_shared * 12)
+
+# Calculate residual fare burden
+
+tracts_affordability <- tracts_affordability %>%
+  mutate(residual_fare_burden_solo_pct = if_else(
+      monthly_residual_before_transit_solo > 0,
+      monthly_subway_fare / monthly_residual_before_transit_solo * 100,
+      NA_real_),
+    residual_fare_burden_shared_pct = if_else(
+      monthly_residual_before_transit_shared > 0,
+      monthly_subway_fare / monthly_residual_before_transit_shared * 100,
+      NA_real_))
+
+# Classify budget outcomes
+
+tracts_affordability <- tracts_affordability %>%
+  mutate(budget_status_solo = case_when(
+      is.na(monthly_residual_before_transit_solo) ~ NA_character_,
+      monthly_residual_before_transit_solo < 0 ~ "Existing deficit",
+      monthly_residual_after_transit_solo < 0 ~ "Transit-induced deficit",
+      TRUE ~ "Balanced or surplus"),
+    budget_status_shared = case_when(
+      is.na(monthly_residual_before_transit_shared) ~ NA_character_,
+      monthly_residual_before_transit_shared < 0 ~ "Existing deficit",
+      monthly_residual_after_transit_shared < 0 ~ "Transit-induced deficit",
+      TRUE ~ "Balanced or surplus"))
+
+# Inspect residual income
+
+summary(tracts_affordability$monthly_residual_before_transit_solo)
+summary(tracts_affordability$monthly_residual_after_transit_solo)
+
+summary(tracts_affordability$monthly_residual_before_transit_shared)
+summary(tracts_affordability$monthly_residual_after_transit_shared)
+
+# Inspect residual fare burden
+
+summary(tracts_affordability$residual_fare_burden_solo_pct)
+summary(tracts_affordability$residual_fare_burden_shared_pct)
+
+# Count budget outcomes
+
+tracts_affordability %>%
+  count(budget_status_solo)
+
+tracts_affordability %>%
+  count(budget_status_shared)
+
+# Compare housing scenarios
+
+tracts_affordability %>%
+  filter(affordability_eligible) %>%
+  count(budget_status_solo, budget_status_shared)
+
+# Check dimensions
+
+dim(tracts_affordability)
+
+# 36. Summarize financial accessibility --------
+
+# Summarize residual income by earnings quartile
+
+residual_income_summary <- tracts_affordability %>%
+  filter(affordability_eligible) %>%
+  group_by(earnings_quartile, earnings_group) %>%
+  summarize(
+    number_of_tracts = n(),
+    mean_net_earnings = mean(monthly_net_earnings),
+    mean_residual_solo = mean(monthly_residual_after_transit_solo),
+    median_residual_solo = median(monthly_residual_after_transit_solo),
+    mean_residual_shared = mean(monthly_residual_after_transit_shared),
+    median_residual_shared = median(monthly_residual_after_transit_shared),
+    median_fare_burden_solo = median(residual_fare_burden_solo_pct, na.rm = TRUE),
+    median_fare_burden_shared = median(residual_fare_burden_shared_pct, na.rm = TRUE),
+    valid_burden_solo = sum(!is.na(residual_fare_burden_solo_pct)),
+    valid_burden_shared = sum(!is.na(residual_fare_burden_shared_pct)),
+    .groups = "drop"
+  ) %>%
+  arrange(earnings_quartile)
+
+print(residual_income_summary, width = Inf)
+
+# Compare budget outcomes by earnings quartile
+
+budget_outcome_summary <- tracts_affordability %>%
+  filter(affordability_eligible) %>%
+  select(geoid, earnings_quartile, earnings_group,
+         budget_status_solo, budget_status_shared) %>%
+  pivot_longer(cols = c(budget_status_solo, budget_status_shared),
+    names_to = "housing_scenario",
+    values_to = "budget_status"
+  ) %>%
+  mutate(housing_scenario = case_when(
+    housing_scenario == "budget_status_solo" ~ "Living alone",
+    housing_scenario == "budget_status_shared" ~ "Shared housing"
+  )) %>%
+  count(earnings_quartile, earnings_group,
+        housing_scenario, budget_status) %>%
+  group_by(earnings_quartile, housing_scenario) %>%
+  mutate(percentage = n / sum(n) * 100) %>%
+  ungroup()
+
+print(budget_outcome_summary, n = Inf, width = Inf)
+
+# 37. Conduct affordability sensitivity analysis --------
+
+# Create alternative analytical samples
+
+affordability_sensitivity <- bind_rows(
+  tracts_affordability %>%
+    filter(affordability_eligible) %>%
+    mutate(analysis_sample = "Full eligible sample"),
+  
+  tracts_affordability %>%
+    filter(affordability_eligible, !rent_upper_censored) %>%
+    mutate(analysis_sample = "Exclude potentially censored rents"),
+  
+  tracts_affordability %>%
+    filter(affordability_eligible, !nys_recapture_flag) %>%
+    mutate(analysis_sample = "Exclude tax recapture cases"),
+  
+  tracts_affordability %>%
+    filter(affordability_eligible,
+           !rent_upper_censored,
+           !nys_recapture_flag) %>%
+    mutate(analysis_sample = "Exclude both"))
+
+# Compare affordability results across samples
+
+sensitivity_summary <- affordability_sensitivity %>%
+  group_by(analysis_sample) %>%
+  summarize(
+    number_of_tracts = n(),
+    median_residual_solo = median(monthly_residual_after_transit_solo),
+    median_residual_shared = median(monthly_residual_after_transit_shared),
+    deficit_solo_pct = mean(monthly_residual_after_transit_solo < 0) * 100,
+    deficit_shared_pct = mean(monthly_residual_after_transit_shared < 0) * 100,
+    .groups = "drop")
+
+print(sensitivity_summary, width = Inf)
+
+# Compare sensitivity results by earnings quartile
+
+sensitivity_by_quartile <- affordability_sensitivity %>%
+  group_by(analysis_sample, earnings_quartile) %>%
+  summarize(
+    number_of_tracts = n(),
+    median_residual_solo = median(monthly_residual_after_transit_solo),
+    median_residual_shared = median(monthly_residual_after_transit_shared),
+    deficit_solo_pct = mean(monthly_residual_after_transit_solo < 0) * 100,
+    deficit_shared_pct = mean(monthly_residual_after_transit_shared < 0) * 100,
+    .groups = "drop")
+
+print(sensitivity_by_quartile, n = Inf, width = Inf)
+
+# 38. Export financial accessibility datasets --------
+
+# Export tract-level affordability indicators
+
+write_csv(tracts_affordability,
+  "data_processed/nyc_tract_affordability_indicators.csv")
+
+# Export financial accessibility summaries
+
+write_csv(individual_fare_burden_summary,
+  "data_processed/nyc_individual_fare_burden_summary.csv")
+
+write_csv(expenditure_summary_by_quartile,
+  "data_processed/nyc_expenditure_summary.csv")
+
+write_csv(residual_income_summary,
+  "data_processed/nyc_residual_income_summary.csv")
+
+write_csv(budget_outcome_summary,
+  "data_processed/nyc_budget_outcome_summary.csv")
+
+write_csv(sensitivity_summary,
+  "data_processed/nyc_affordability_sensitivity_summary.csv")
+
+write_csv(sensitivity_by_quartile,
+  "data_processed/nyc_affordability_sensitivity_by_quartile.csv")
+
+# Verify exported datasets
+
+list.files("data_processed")
+
+file.exists("data_processed/nyc_tract_affordability_indicators.csv")
+
+dim(tracts_affordability)
+
+dim(individual_fare_burden_summary)
+
+dim(expenditure_summary_by_quartile)
+
+dim(residual_income_summary)
+
+dim(budget_outcome_summary)
+
+dim(sensitivity_summary)
+
+dim(sensitivity_by_quartile)
+
+# 39. Verify exported financial accessibility data --------
+
+# Reimport affordability indicators
+
+affordability_check <- read_csv("data_processed/nyc_tract_affordability_indicators.csv",
+  col_types = cols(.default = col_double(),
+    geoid = col_character(),
+    tract_name = col_character(),
+    income_quartile = col_character(),
+    income_group = col_character(),
+    earnings_quartile = col_character(),
+    earnings_group = col_character(),
+    budget_status_solo = col_character(),
+    budget_status_shared = col_character(),
+    rent_missing = col_logical(),
+    rent_upper_censored = col_logical(),
+    no_residential_households = col_logical(),
+    affordability_eligible = col_logical(),
+    nys_recapture_flag = col_logical()))
+
+dim(affordability_check)
+
+problems(affordability_check)
+
+# Compare original and exported data
+
+identical(dim(tracts_affordability),
+  dim(affordability_check))
+
+identical(names(tracts_affordability),
+  names(affordability_check))
+
+identical(tracts_affordability$geoid,
+  affordability_check$geoid)
+
+all.equal(tracts_affordability,
+  affordability_check,
+  check.attributes = FALSE)
+
+# Verify key affordability indicators
+
+affordability_check %>%
+  summarize(total_tracts = n(),
+    unique_tracts = n_distinct(geoid),
+    total_population = sum(population),
+    total_households = sum(households),
+    eligible_tracts = sum(affordability_eligible),
+    missing_solo_status = sum(is.na(budget_status_solo)),
+    missing_shared_status = sum(is.na(budget_status_shared)),
+    solo_deficits = sum(monthly_residual_after_transit_solo < 0,
+                        na.rm = TRUE),
+    shared_deficits = sum(monthly_residual_after_transit_shared < 0,
+                          na.rm = TRUE)
+  ) %>%
+  print(width = Inf)

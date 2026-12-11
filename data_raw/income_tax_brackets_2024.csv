@@ -1,0 +1,21 @@
+jurisdiction,tax_year,filing_status,lower_bound,upper_bound,marginal_rate,standard_deduction
+Federal,2024,Single,0,11600,0.1,14600
+Federal,2024,Single,11600,47150,0.12,14600
+Federal,2024,Single,47150,100525,0.22,14600
+Federal,2024,Single,100525,191950,0.24,14600
+Federal,2024,Single,191950,243725,0.32,14600
+Federal,2024,Single,243725,609350,0.35,14600
+Federal,2024,Single,609350,Inf,0.37,14600
+New York State,2024,Single,0,8500,0.04,8000
+New York State,2024,Single,8500,11700,0.045,8000
+New York State,2024,Single,11700,13900,0.0525,8000
+New York State,2024,Single,13900,80650,0.055,8000
+New York State,2024,Single,80650,215400,0.06,8000
+New York State,2024,Single,215400,1077550,0.0685,8000
+New York State,2024,Single,1077550,5000000,0.0965,8000
+New York State,2024,Single,5000000,25000000,0.103,8000
+New York State,2024,Single,25000000,Inf,0.109,8000
+New York City,2024,Single,0,12000,0.03078,8000
+New York City,2024,Single,12000,25000,0.03762,8000
+New York City,2024,Single,25000,50000,0.03819,8000
+New York City,2024,Single,50000,Inf,0.03876,8000

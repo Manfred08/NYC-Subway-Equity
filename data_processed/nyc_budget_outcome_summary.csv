@@ -1,0 +1,20 @@
+earnings_quartile,earnings_group,housing_scenario,budget_status,n,percentage
+Q1,Lowest earnings,Living alone,Balanced or surplus,64,11.851851851851853
+Q1,Lowest earnings,Living alone,Existing deficit,460,85.18518518518519
+Q1,Lowest earnings,Living alone,Transit-induced deficit,16,2.9629629629629632
+Q1,Lowest earnings,Shared housing,Balanced or surplus,416,77.03703703703704
+Q1,Lowest earnings,Shared housing,Existing deficit,74,13.703703703703704
+Q1,Lowest earnings,Shared housing,Transit-induced deficit,50,9.25925925925926
+Q2,Lower-middle earnings,Living alone,Balanced or surplus,164,29.87249544626594
+Q2,Lower-middle earnings,Living alone,Existing deficit,318,57.92349726775956
+Q2,Lower-middle earnings,Living alone,Transit-induced deficit,67,12.2040072859745
+Q2,Lower-middle earnings,Shared housing,Balanced or surplus,548,99.81785063752277
+Q2,Lower-middle earnings,Shared housing,Existing deficit,1,0.18214936247723132
+Q3,Upper-middle earnings,Living alone,Balanced or surplus,426,78.1651376146789
+Q3,Upper-middle earnings,Living alone,Existing deficit,78,14.311926605504588
+Q3,Upper-middle earnings,Living alone,Transit-induced deficit,41,7.522935779816514
+Q3,Upper-middle earnings,Shared housing,Balanced or surplus,545,100
+Q4,Highest earnings,Living alone,Balanced or surplus,528,97.59704251386322
+Q4,Highest earnings,Living alone,Existing deficit,9,1.6635859519408502
+Q4,Highest earnings,Living alone,Transit-induced deficit,4,0.7393715341959335
+Q4,Highest earnings,Shared housing,Balanced or surplus,541,100

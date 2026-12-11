@@ -1,0 +1,9 @@
+expenditure_category,monthly_cost,reference_year,publication_year,geography,household_type,annual_cost
+Housing,1210,2024,2026,New York State,"Single adult, age 18-64",14520
+Childcare,0,2024,2026,New York State,"Single adult, age 18-64",0
+Food,518,2024,2026,New York State,"Single adult, age 18-64",6216
+Transportation,385,2024,2026,New York State,"Single adult, age 18-64",4620
+Healthcare,204,2024,2026,New York State,"Single adult, age 18-64",2448
+Technology,129,2024,2026,New York State,"Single adult, age 18-64",1548
+Miscellaneous,245,2024,2026,New York State,"Single adult, age 18-64",2940
+Taxes,472,2024,2026,New York State,"Single adult, age 18-64",5664
