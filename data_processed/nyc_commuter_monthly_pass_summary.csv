@@ -1,0 +1,4 @@
+boroname,nearest_commuter_mode,nearest_commuter_zone,destination_zone,monthly_pass_fare,monthly_pass_with_subway,discount_status,census_tracts,population,available_financial_budgets
+Bronx,Metro-North Railroad,2,1,180,307.6,NYC discounted monthly pass,14,46861,14
+Queens,Long Island Rail Road,3,1,198,325.6,NYC discounted monthly pass,62,180663,61
+Queens,Long Island Rail Road,4,1,253,380.6,Standard monthly pass,1,4843,1

@@ -1,0 +1,26 @@
+parameter,definition
+Original cumulative disadvantage,"Sum of environmental, original geographic and original financial disadvantage"
+Expanded cumulative disadvantage,"Sum of environmental, expanded geographic and original financial disadvantage"
+Fare-adjusted cumulative disadvantage,"Sum of environmental, expanded geographic and scenario-adjusted financial disadvantage"
+Environmental disadvantage,Reliable HVI assignment with a score of four or five
+Original geographic disadvantage,Representative point more than half a mile from a subway or Staten Island Railway entrance
+Expanded geographic disadvantage,Representative point more than half a mile from the expanded rail access network
+Financial disadvantage,Negative modeled monthly residual after essential expenditure and transportation costs
+Fare adjustment population,77 census tracts newly covered by commuter rail
+Other census tracts,Original financial indicators retained
+Housing scenarios,Single adult living alone and single adult sharing housing costs
+Transportation scenarios,Seven transportation fare scenarios based on 2024 fare assumptions
+Subway baseline,Expanded geographic network with original subway transportation expenditure retained as a counterfactual
+Geographic score improvement,Original cumulative score minus expanded cumulative score
+Financial score penalty,Fare-adjusted cumulative score minus expanded cumulative score
+Net score improvement,Original cumulative score minus fare-adjusted cumulative score
+Geographic benefit offset,A geographic score improvement counterbalanced by a newly created financial disadvantage
+Financial resilience,Separate supplementary indicator based on potential savings after modeled essential expenditures
+Savings thresholds,"Researcher-defined thresholds of 5%, 10% and 20% of modeled net income"
+Missing data,Missing disadvantage components propagate to the cumulative score
+Population interpretation,"Population residing in classified census tracts, not individuals experiencing the modeled outcome"
+Accessibility interpretation,"Straight-line proximity from representative points, not actual walking distance or observed travel behavior"
+Commuter rail interpretation,"Illustrative fare scenarios, not observed fare purchases or verified individual commuting patterns"
+Income requirements,Additional after-tax income required while modeled expenditures remain constant
+Original indicators,All original supplementary indicators preserved without modification
+Fare source limitation,Historical fare assumptions require independent verification before publication

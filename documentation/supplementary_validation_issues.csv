@@ -1,0 +1,15 @@
+dataset,issue,planned_action
+Commuter rail stations,Regular passenger service eligibility unconfirmed,Verify eligible stations before accessibility analysis
+Commuter rail stations,Station coordinates are not entrance coordinates,Document geographic accessibility limitation
+Outdoor heat index,Standalone and comprehensive index values differ,Retain separately and avoid interchangeable use
+NTA environmental boundaries,Older NTA identifiers differ from 2020 NTA identifiers,Use spatial matching
+NTA environmental boundaries,QN98 Airport has no matching environmental CSV record,Retain geometry with missing environmental attributes
+Surface temperature,Raster measurement units not embedded,Cross-validate against published NTA temperatures
+Air temperature,Different grid from surface temperature raster,Extract using native raster projection
+Air temperature,Missing cells across rectangular raster extent,Assess coverage within census tracts
+Air heat index,Different extent from air temperature raster,Verify grid alignment before pixel comparison
+Air heat index,Low values and estimation methodology require review,Cross-validate against published NTA values
+Cool roof,Binary class meanings and denominator unconfirmed,Prioritize published NTA rooftop percentages
+Tree canopy,Raster contains over six billion cells,Avoid full-raster processing during validation
+Tree canopy,Classification and observation year unconfirmed,Verify source documentation before raster extraction
+Tree canopy,Original file exceeds GitHub file size limit,Exclude raw raster from Git and document source

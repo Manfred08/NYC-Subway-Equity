@@ -1,0 +1,4 @@
+temperature_type,minimum,median,mean,maximum,valid_observations,missing_observations
+Air Heat Index,55.01,74.94,73.8468270744322,87.38,4447,15
+Air temperature,65.11,80.38,80.59171955885662,91.48,4443,19
+Surface temperature,72.65,98.33,98.40682259887005,122.09,4425,37

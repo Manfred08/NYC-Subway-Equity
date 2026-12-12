@@ -1,0 +1,43 @@
+housing,scenario_id,scenario,scenario_budget_status,census_tracts,percentage
+Shared housing,S0,Subway baseline,Balanced budget,68,89.47368421052632
+Shared housing,S0,Subway baseline,Existing deficit,4,5.263157894736842
+Shared housing,S0,Subway baseline,Transportation-induced deficit,4,5.263157894736842
+Shared housing,S1,Off-peak tickets,Balanced budget,68,89.47368421052632
+Shared housing,S1,Off-peak tickets,Existing deficit,4,5.263157894736842
+Shared housing,S1,Off-peak tickets,Transportation-induced deficit,4,5.263157894736842
+Shared housing,S2,Peak tickets,Balanced budget,63,82.89473684210526
+Shared housing,S2,Peak tickets,Existing deficit,4,5.263157894736842
+Shared housing,S2,Peak tickets,Transportation-induced deficit,9,11.842105263157894
+Shared housing,S3,Monthly pass,Balanced budget,68,89.47368421052632
+Shared housing,S3,Monthly pass,Existing deficit,4,5.263157894736842
+Shared housing,S3,Monthly pass,Transportation-induced deficit,4,5.263157894736842
+Shared housing,S4,Off-peak tickets and subway,Balanced budget,63,82.89473684210526
+Shared housing,S4,Off-peak tickets and subway,Existing deficit,4,5.263157894736842
+Shared housing,S4,Off-peak tickets and subway,Transportation-induced deficit,9,11.842105263157894
+Shared housing,S5,Peak tickets and subway,Balanced budget,61,80.26315789473685
+Shared housing,S5,Peak tickets and subway,Existing deficit,4,5.263157894736842
+Shared housing,S5,Peak tickets and subway,Transportation-induced deficit,11,14.473684210526317
+Shared housing,S6,Monthly pass and subway,Balanced budget,63,82.89473684210526
+Shared housing,S6,Monthly pass and subway,Existing deficit,4,5.263157894736842
+Shared housing,S6,Monthly pass and subway,Transportation-induced deficit,9,11.842105263157894
+Solo housing,S0,Subway baseline,Balanced budget,40,52.63157894736842
+Solo housing,S0,Subway baseline,Existing deficit,33,43.42105263157895
+Solo housing,S0,Subway baseline,Transportation-induced deficit,3,3.9473684210526314
+Solo housing,S1,Off-peak tickets,Balanced budget,31,40.78947368421053
+Solo housing,S1,Off-peak tickets,Existing deficit,33,43.42105263157895
+Solo housing,S1,Off-peak tickets,Transportation-induced deficit,12,15.789473684210526
+Solo housing,S2,Peak tickets,Balanced budget,29,38.15789473684211
+Solo housing,S2,Peak tickets,Existing deficit,33,43.42105263157895
+Solo housing,S2,Peak tickets,Transportation-induced deficit,14,18.421052631578945
+Solo housing,S3,Monthly pass,Balanced budget,33,43.42105263157895
+Solo housing,S3,Monthly pass,Existing deficit,33,43.42105263157895
+Solo housing,S3,Monthly pass,Transportation-induced deficit,10,13.157894736842104
+Solo housing,S4,Off-peak tickets and subway,Balanced budget,26,34.21052631578947
+Solo housing,S4,Off-peak tickets and subway,Existing deficit,33,43.42105263157895
+Solo housing,S4,Off-peak tickets and subway,Transportation-induced deficit,17,22.36842105263158
+Solo housing,S5,Peak tickets and subway,Balanced budget,22,28.947368421052634
+Solo housing,S5,Peak tickets and subway,Existing deficit,33,43.42105263157895
+Solo housing,S5,Peak tickets and subway,Transportation-induced deficit,21,27.631578947368425
+Solo housing,S6,Monthly pass and subway,Balanced budget,28,36.84210526315789
+Solo housing,S6,Monthly pass and subway,Existing deficit,33,43.42105263157895
+Solo housing,S6,Monthly pass and subway,Transportation-induced deficit,15,19.736842105263158

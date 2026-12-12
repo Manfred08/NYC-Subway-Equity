@@ -1,0 +1,17 @@
+parameter,value
+Observation date,2023-09-02
+Comparison scale 1,Census tract raster mean versus assigned environmental NTA mean
+Comparison scale 2,Direct NTA raster mean versus published environmental NTA mean
+Raster extraction,Exact raster cell overlap extraction
+Area weighting,Native projected overlap area; Web Mercator is not true ground area
+Minimum raster coverage,50 percent
+Mean bias,Mean raster value minus published value
+Mean absolute error,Mean absolute numerical difference
+Root mean squared error,Square root of mean squared numerical difference
+Pearson correlation,Linear association
+Spearman correlation,Rank association
+Missing data,Exclude unavailable pairs without imputation
+Temperature units,Presumed Fahrenheit; source confirmation required
+Air Heat Index interpretation,Source-defined indicator; conventional heat index interpretation unverified
+Validation interpretation,"Internal numerical consistency assessment, not independent ground-truth validation"
+Cumulative disadvantage treatment,Supplementary environmental indicators; original score unchanged

@@ -1,0 +1,160 @@
+topic,indicator,housing,scenario_id,value,unit
+Citywide financial resilience,below_10pct,Shared housing,S0,13.057471264367814,Percent
+Citywide financial resilience,below_10pct,Solo housing,S0,60.41379310344828,Percent
+Citywide financial resilience,below_20pct,Shared housing,S0,25.01149425287356,Percent
+Citywide financial resilience,below_20pct,Solo housing,S0,74.62068965517241,Percent
+Citywide financial resilience,below_5pct,Shared housing,S0,8.873563218390805,Percent
+Citywide financial resilience,below_5pct,Solo housing,S0,52.87356321839081,Percent
+Citywide financial resilience,census_tracts,Shared housing,S0,2175,Census tracts
+Citywide financial resilience,census_tracts,Solo housing,S0,2175,Census tracts
+Citywide financial resilience,financial_deficit_pct,Shared housing,S0,5.747126436781609,Percent
+Citywide financial resilience,financial_deficit_pct,Solo housing,S0,45.6551724137931,Percent
+Citywide financial resilience,financial_deficit_tracts,Shared housing,S0,125,Census tracts
+Citywide financial resilience,financial_deficit_tracts,Solo housing,S0,993,Census tracts
+Citywide financial resilience,median_income_10pct,Shared housing,S0,0,2024 USD per month
+Citywide financial resilience,median_income_10pct,Solo housing,S0,231.98877833333356,2024 USD per month
+Citywide financial resilience,median_monthly_residual,Shared housing,S0,1029.9675125,2024 USD per month
+Citywide financial resilience,median_monthly_residual,Solo housing,S0,95.41132500000003,2024 USD per month
+Citywide financial resilience,median_monthly_savings,Shared housing,S0,1029.9675125,2024 USD per month
+Citywide financial resilience,median_monthly_savings,Solo housing,S0,95.41132500000003,2024 USD per month
+Citywide financial resilience,median_savings_rate_pct,Shared housing,S0,33.914655497957355,Percent
+Citywide financial resilience,median_savings_rate_pct,Solo housing,S0,3.2304505122040283,Percent
+Commuter rail affordability,below_10pct,Shared housing,S0,18.421052631578945,Percent
+Commuter rail affordability,below_10pct,Shared housing,S3,19.736842105263158,Percent
+Commuter rail affordability,below_10pct,Shared housing,S5,30.263157894736842,Percent
+Commuter rail affordability,below_10pct,Shared housing,S6,26.31578947368421,Percent
+Commuter rail affordability,below_10pct,Solo housing,S0,69.73684210526315,Percent
+Commuter rail affordability,below_10pct,Solo housing,S3,77.63157894736842,Percent
+Commuter rail affordability,below_10pct,Solo housing,S5,80.26315789473685,Percent
+Commuter rail affordability,below_10pct,Solo housing,S6,80.26315789473685,Percent
+Commuter rail affordability,financial_deficit_pct,Shared housing,S0,10.526315789473683,Percent
+Commuter rail affordability,financial_deficit_pct,Shared housing,S3,10.526315789473683,Percent
+Commuter rail affordability,financial_deficit_pct,Shared housing,S5,19.736842105263158,Percent
+Commuter rail affordability,financial_deficit_pct,Shared housing,S6,17.105263157894736,Percent
+Commuter rail affordability,financial_deficit_pct,Solo housing,S0,47.368421052631575,Percent
+Commuter rail affordability,financial_deficit_pct,Solo housing,S3,56.57894736842105,Percent
+Commuter rail affordability,financial_deficit_pct,Solo housing,S5,71.05263157894737,Percent
+Commuter rail affordability,financial_deficit_pct,Solo housing,S6,63.1578947368421,Percent
+Commuter rail affordability,financial_deficit_tracts,Shared housing,S0,8,Census tracts
+Commuter rail affordability,financial_deficit_tracts,Shared housing,S3,8,Census tracts
+Commuter rail affordability,financial_deficit_tracts,Shared housing,S5,15,Census tracts
+Commuter rail affordability,financial_deficit_tracts,Shared housing,S6,13,Census tracts
+Commuter rail affordability,financial_deficit_tracts,Solo housing,S0,36,Census tracts
+Commuter rail affordability,financial_deficit_tracts,Solo housing,S3,43,Census tracts
+Commuter rail affordability,financial_deficit_tracts,Solo housing,S5,54,Census tracts
+Commuter rail affordability,financial_deficit_tracts,Solo housing,S6,48,Census tracts
+Commuter rail affordability,geographic_benefits_offset,Shared housing,S0,0,Census tracts
+Commuter rail affordability,geographic_benefits_offset,Shared housing,S3,0,Census tracts
+Commuter rail affordability,geographic_benefits_offset,Shared housing,S5,7,Census tracts
+Commuter rail affordability,geographic_benefits_offset,Shared housing,S6,5,Census tracts
+Commuter rail affordability,geographic_benefits_offset,Solo housing,S0,0,Census tracts
+Commuter rail affordability,geographic_benefits_offset,Solo housing,S3,7,Census tracts
+Commuter rail affordability,geographic_benefits_offset,Solo housing,S5,18,Census tracts
+Commuter rail affordability,geographic_benefits_offset,Solo housing,S6,12,Census tracts
+Commuter rail affordability,geographic_benefits_offset_pct,Shared housing,S0,0,Percent
+Commuter rail affordability,geographic_benefits_offset_pct,Shared housing,S3,0,Percent
+Commuter rail affordability,geographic_benefits_offset_pct,Shared housing,S5,9.210526315789473,Percent
+Commuter rail affordability,geographic_benefits_offset_pct,Shared housing,S6,6.578947368421052,Percent
+Commuter rail affordability,geographic_benefits_offset_pct,Solo housing,S0,0,Percent
+Commuter rail affordability,geographic_benefits_offset_pct,Solo housing,S3,9.210526315789473,Percent
+Commuter rail affordability,geographic_benefits_offset_pct,Solo housing,S5,23.684210526315788,Percent
+Commuter rail affordability,geographic_benefits_offset_pct,Solo housing,S6,15.789473684210526,Percent
+Commuter rail affordability,median_annual_savings,Shared housing,S0,12453.675795000006,Annualized 2024 USD
+Commuter rail affordability,median_annual_savings,Shared housing,S3,11608.875795000007,Annualized 2024 USD
+Commuter rail affordability,median_annual_savings,Shared housing,S5,8757.675795000006,Annualized 2024 USD
+Commuter rail affordability,median_annual_savings,Shared housing,S6,10077.675795000006,Annualized 2024 USD
+Commuter rail affordability,median_annual_savings,Solo housing,S0,226.65616500000306,Annualized 2024 USD
+Commuter rail affordability,median_annual_savings,Solo housing,S3,0,Annualized 2024 USD
+Commuter rail affordability,median_annual_savings,Solo housing,S5,0,Annualized 2024 USD
+Commuter rail affordability,median_annual_savings,Solo housing,S6,0,Annualized 2024 USD
+Commuter rail affordability,median_income_10pct,Shared housing,S0,0,2024 USD per month
+Commuter rail affordability,median_income_10pct,Shared housing,S3,0,2024 USD per month
+Commuter rail affordability,median_income_10pct,Shared housing,S5,0,2024 USD per month
+Commuter rail affordability,median_income_10pct,Shared housing,S6,0,2024 USD per month
+Commuter rail affordability,median_income_10pct,Solo housing,S0,337.69671402777726,2024 USD per month
+Commuter rail affordability,median_income_10pct,Solo housing,S3,415.9189362499996,2024 USD per month
+Commuter rail affordability,median_income_10pct,Solo housing,S5,679.9189362499994,2024 USD per month
+Commuter rail affordability,median_income_10pct,Solo housing,S6,557.6967140277773,2024 USD per month
+Commuter rail affordability,median_monthly_residual,Shared housing,S0,1037.8063162500005,2024 USD per month
+Commuter rail affordability,median_monthly_residual,Shared housing,S3,967.4063162500006,2024 USD per month
+Commuter rail affordability,median_monthly_residual,Shared housing,S5,729.8063162500005,2024 USD per month
+Commuter rail affordability,median_monthly_residual,Shared housing,S6,839.8063162500005,2024 USD per month
+Commuter rail affordability,median_monthly_residual,Solo housing,S0,18.888013750000255,2024 USD per month
+Commuter rail affordability,median_monthly_residual,Solo housing,S3,-51.511986249999836,2024 USD per month
+Commuter rail affordability,median_monthly_residual,Solo housing,S5,-289.11198624999975,2024 USD per month
+Commuter rail affordability,median_monthly_residual,Solo housing,S6,-179.11198624999975,2024 USD per month
+Commuter rail affordability,median_savings_rate_pct,Shared housing,S0,33.30799077378418,Percent
+Commuter rail affordability,median_savings_rate_pct,Shared housing,S3,31.02305271180372,Percent
+Commuter rail affordability,median_savings_rate_pct,Shared housing,S5,23.311386752619672,Percent
+Commuter rail affordability,median_savings_rate_pct,Shared housing,S6,26.881602474464138,Percent
+Commuter rail affordability,median_savings_rate_pct,Solo housing,S0,0.5393911910265813,Percent
+Commuter rail affordability,median_savings_rate_pct,Solo housing,S3,0,Percent
+Commuter rail affordability,median_savings_rate_pct,Solo housing,S5,0,Percent
+Commuter rail affordability,median_savings_rate_pct,Solo housing,S6,0,Percent
+Commuter rail affordability,newly_deficit_tracts,Shared housing,S0,0,Census tracts
+Commuter rail affordability,newly_deficit_tracts,Shared housing,S3,0,Census tracts
+Commuter rail affordability,newly_deficit_tracts,Shared housing,S5,7,Census tracts
+Commuter rail affordability,newly_deficit_tracts,Shared housing,S6,5,Census tracts
+Commuter rail affordability,newly_deficit_tracts,Solo housing,S0,0,Census tracts
+Commuter rail affordability,newly_deficit_tracts,Solo housing,S3,7,Census tracts
+Commuter rail affordability,newly_deficit_tracts,Solo housing,S5,18,Census tracts
+Commuter rail affordability,newly_deficit_tracts,Solo housing,S6,12,Census tracts
+Commuter rail affordability,population_benefits_offset,Shared housing,S0,0,Residents in classified tracts
+Commuter rail affordability,population_benefits_offset,Shared housing,S3,0,Residents in classified tracts
+Commuter rail affordability,population_benefits_offset,Shared housing,S5,24001,Residents in classified tracts
+Commuter rail affordability,population_benefits_offset,Shared housing,S6,17997,Residents in classified tracts
+Commuter rail affordability,population_benefits_offset,Solo housing,S0,0,Residents in classified tracts
+Commuter rail affordability,population_benefits_offset,Solo housing,S3,19722,Residents in classified tracts
+Commuter rail affordability,population_benefits_offset,Solo housing,S5,62783,Residents in classified tracts
+Commuter rail affordability,population_benefits_offset,Solo housing,S6,42084,Residents in classified tracts
+Commuter rail affordability,population_benefits_offset_pct,Shared housing,S0,0,Percent
+Commuter rail affordability,population_benefits_offset_pct,Shared housing,S3,0,Percent
+Commuter rail affordability,population_benefits_offset_pct,Shared housing,S5,10.348737937754935,Percent
+Commuter rail affordability,population_benefits_offset_pct,Shared housing,S6,7.7599365303852155,Percent
+Commuter rail affordability,population_benefits_offset_pct,Solo housing,S0,0,Percent
+Commuter rail affordability,population_benefits_offset_pct,Solo housing,S3,8.503721078638508,Percent
+Commuter rail affordability,population_benefits_offset_pct,Solo housing,S5,27.070739300281993,Percent
+Commuter rail affordability,population_benefits_offset_pct,Solo housing,S6,18.145755900690748,Percent
+Commuter rail affordability,valid_budget_tracts,Shared housing,S0,76,Census tracts
+Commuter rail affordability,valid_budget_tracts,Shared housing,S3,76,Census tracts
+Commuter rail affordability,valid_budget_tracts,Shared housing,S5,76,Census tracts
+Commuter rail affordability,valid_budget_tracts,Shared housing,S6,76,Census tracts
+Commuter rail affordability,valid_budget_tracts,Solo housing,S0,76,Census tracts
+Commuter rail affordability,valid_budget_tracts,Solo housing,S3,76,Census tracts
+Commuter rail affordability,valid_budget_tracts,Solo housing,S5,76,Census tracts
+Commuter rail affordability,valid_budget_tracts,Solo housing,S6,76,Census tracts
+Cumulative disadvantage,Expanded rail network: at_least_two,Shared housing,S0,339,Census tracts
+Cumulative disadvantage,Expanded rail network: at_least_two,Solo housing,S0,888,Census tracts
+Cumulative disadvantage,Expanded rail network: at_least_two_pct,Shared housing,S0,15.73816155988858,Percent
+Cumulative disadvantage,Expanded rail network: at_least_two_pct,Solo housing,S0,41.22562674094708,Percent
+Cumulative disadvantage,Expanded rail network: complete_tracts,Shared housing,S0,2154,Census tracts
+Cumulative disadvantage,Expanded rail network: complete_tracts,Solo housing,S0,2154,Census tracts
+Cumulative disadvantage,Expanded rail network: population_score_3,Shared housing,S0,30698,Residents in classified tracts
+Cumulative disadvantage,Expanded rail network: population_score_3,Solo housing,S0,432982,Residents in classified tracts
+Cumulative disadvantage,Expanded rail network: score_3,Shared housing,S0,9,Census tracts
+Cumulative disadvantage,Expanded rail network: score_3,Solo housing,S0,132,Census tracts
+Cumulative disadvantage,Expanded rail network: score_3_pct,Shared housing,S0,0.4178272980501393,Percent
+Cumulative disadvantage,Expanded rail network: score_3_pct,Solo housing,S0,6.128133704735376,Percent
+Cumulative disadvantage,Original rail network: at_least_two,Shared housing,S0,387,Census tracts
+Cumulative disadvantage,Original rail network: at_least_two,Solo housing,S0,926,Census tracts
+Cumulative disadvantage,Original rail network: at_least_two_pct,Shared housing,S0,17.96657381615599,Percent
+Cumulative disadvantage,Original rail network: at_least_two_pct,Solo housing,S0,42.98978644382544,Percent
+Cumulative disadvantage,Original rail network: complete_tracts,Shared housing,S0,2154,Census tracts
+Cumulative disadvantage,Original rail network: complete_tracts,Solo housing,S0,2154,Census tracts
+Cumulative disadvantage,Original rail network: population_score_3,Shared housing,S0,47323,Residents in classified tracts
+Cumulative disadvantage,Original rail network: population_score_3,Solo housing,S0,509727,Residents in classified tracts
+Cumulative disadvantage,Original rail network: score_3,Shared housing,S0,14,Census tracts
+Cumulative disadvantage,Original rail network: score_3,Solo housing,S0,156,Census tracts
+Cumulative disadvantage,Original rail network: score_3_pct,Shared housing,S0,0.6499535747446611,Percent
+Cumulative disadvantage,Original rail network: score_3_pct,Solo housing,S0,7.242339832869081,Percent
+Geographic accessibility,coverage_improvement_pp,Not applicable,Not applicable,3.3118279569892337,Percentage points
+Geographic accessibility,expanded_coverage_pct,Not applicable,Not applicable,69.84946236559139,Percent
+Geographic accessibility,expanded_covered_tracts,Not applicable,Not applicable,1624,Census tracts
+Geographic accessibility,expanded_uncovered_tracts,Not applicable,Not applicable,701,Census tracts
+Geographic accessibility,newly_covered_population,Not applicable,Not applicable,232367,Residents in classified tracts
+Geographic accessibility,newly_covered_tracts,Not applicable,Not applicable,77,Census tracts
+Geographic accessibility,original_coverage_pct,Not applicable,Not applicable,66.53763440860216,Percent
+Geographic accessibility,original_covered_tracts,Not applicable,Not applicable,1547,Census tracts
+Geographic accessibility,original_uncovered_tracts,Not applicable,Not applicable,778,Census tracts
+Geographic accessibility,total_tracts,Not applicable,Not applicable,2325,Census tracts
+Geographic accessibility,uncovered_tract_reduction_pct,Not applicable,Not applicable,9.897172236503856,Percent

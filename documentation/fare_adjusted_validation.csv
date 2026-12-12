@@ -1,0 +1,2 @@
+citywide_scenario_records,newly_covered_scenario_records,unique_tracts,housing_scenarios,transportation_scenarios,duplicate_records,complete_score_records,missing_score_records,invalid_scores,missing_score_changes,invalid_financial_penalties,invalid_net_improvements,maximum_score_identity_difference,maximum_residual_cost_difference,integrated_tracts,integrated_population,original_fields_changed
+32550,1078,2325,2,7,0,30156,2394,0,0,0,0,0,8.242295734817162e-13,2325,8483844,0

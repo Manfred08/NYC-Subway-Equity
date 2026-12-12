@@ -1,0 +1,4 @@
+threshold,savings_rate,savings_rate_pct,threshold_type
+Minimum financial cushion,0.05,5,Researcher-defined sensitivity threshold
+Intermediate financial cushion,0.1,10,Researcher-defined sensitivity threshold
+Higher financial cushion,0.2,20,Researcher-defined sensitivity threshold

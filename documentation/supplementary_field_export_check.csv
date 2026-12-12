@@ -1,0 +1,15 @@
+field,csv_matches,gpkg_matches
+population,TRUE,TRUE
+nearest_rail_entrance_miles,TRUE,TRUE
+nearest_commuter_station_miles,TRUE,TRUE
+nearest_expanded_rail_miles,TRUE,TRUE
+combined_accessibility_category,TRUE,TRUE
+cumulative_disadvantage_score,TRUE,TRUE
+cumulative_disadvantage_shared,TRUE,TRUE
+cumulative_disadvantage_expanded_solo,TRUE,TRUE
+cumulative_disadvantage_expanded_shared,TRUE,TRUE
+monthly_residual_after_transit_solo,TRUE,TRUE
+monthly_residual_after_transit_shared,TRUE,TRUE
+tract_surface_temp_mean_f,TRUE,TRUE
+tract_air_temp_mean_f,TRUE,TRUE
+tract_air_heat_index_mean_f,TRUE,TRUE

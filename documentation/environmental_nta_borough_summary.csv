@@ -1,0 +1,6 @@
+borough,total_tracts,assigned_tracts,reliable_assignments,usable_assignments,unavailable_assignments,usable_pct,total_population,population_in_usable_tracts,population_coverage_pct
+Bronx,361,361,361,361,0,100,1404779,1404779,100
+Brooklyn,804,804,804,804,0,100,2631580,2631580,100
+Manhattan,310,310,310,310,0,100,1629477,1629477,100
+Queens,724,724,724,722,2,99.72375690607734,2323052,2323052,100
+Staten Island,126,126,126,126,0,100,494956,494956,100

@@ -1,0 +1,2 @@
+total_tracts,unique_tracts,reliable_tracts,unavailable_tracts,missing_mean_temperature,duplicate_geoids,minimum_coverage_pct,maximum_coverage_pct
+2325,2325,2325,0,0,0,99.9999634320482,100

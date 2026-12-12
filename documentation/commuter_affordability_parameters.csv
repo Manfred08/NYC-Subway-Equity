@@ -1,0 +1,22 @@
+parameter,value
+Financial reference year,2024
+Commuting days per month,22
+One-way journeys per commuting day,2
+Monthly one-way journeys,44
+Housing scenarios,Solo and shared housing
+Miscellaneous expenditure rate,10% of modeled non-transportation essential expenses
+Citywide financial resilience,Original subway fare scenario
+Commuter rail substitution,Newly covered commuter-only census tracts
+CityTicket eligibility,Verified for stations serving newly covered tracts
+Monthly commuter rail passes,July-December 2024 fare parameters
+Potential savings definition,Non-negative residual income after modeled expenses
+Financial resilience denominator,Monthly after-tax personal earnings
+Savings thresholds,"5%, 10%, and 20%"
+Threshold interpretation,Researcher-defined sensitivity assumptions
+Original cumulative disadvantage score,Preserved without modification
+Savings interpretation,Potential savings capacity rather than observed savings
+Financial model interpretation,Illustrative single-adult budget rather than individual financial records
+Fare miscellaneous adjustment,None; original miscellaneous allowance preserved
+Transportation scenarios,Seven tract-specific fare scenarios
+Monthly pass destination,Assumed Zone 1 destination
+Annualized transportation costs,Monthly scenario cost multiplied by 12

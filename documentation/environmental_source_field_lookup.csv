@@ -1,0 +1,4 @@
+indicator,csv_field,candidate_count,gpkg_field
+Surface temperature,st_20230902,1,all_columns_nta_level_data2_st_20230902
+Air temperature,at_20230902,1,all_columns_nta_level_data2_at_20230902
+Air Heat Index,ahi_20230902,1,all_columns_nta_level_data2_ahi_20230902

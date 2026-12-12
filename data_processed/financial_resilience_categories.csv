@@ -1,0 +1,6 @@
+category,lower_bound,upper_bound,lower_bound_inclusive,upper_bound_inclusive
+Financial deficit,-Inf,0,TRUE,FALSE
+Severe financial vulnerability,0,0.05,TRUE,FALSE
+Limited financial resilience,0.05,0.1,TRUE,FALSE
+Moderate financial resilience,0.1,0.2,TRUE,FALSE
+Greater financial resilience,0.2,Inf,TRUE,FALSE

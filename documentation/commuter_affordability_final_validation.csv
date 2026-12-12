@@ -1,0 +1,24 @@
+validation,expected,actual,passed,status
+Citywide census tracts,2325,2325,TRUE,Passed
+Unique citywide GEOIDs,2325,2325,TRUE,Passed
+Citywide population,8483844,8483844,TRUE,Passed
+Citywide scenario records,32550,32550,TRUE,Passed
+Commuter-only census tracts,77,77,TRUE,Passed
+Commuter scenario records,1078,1078,TRUE,Passed
+Commuter tracts with financial data,76,76,TRUE,Passed
+Original indicators changed,0,0,TRUE,Passed
+Unexpected budgets outside analysis scope,0,0,TRUE,Passed
+Original solo score 3,156,156,TRUE,Passed
+Expanded solo score 3,132,132,TRUE,Passed
+Monthly pass solo benefit offsets,7,7,TRUE,Passed
+Pass and subway solo benefit offsets,12,12,TRUE,Passed
+Pass and subway shared benefit offsets,5,5,TRUE,Passed
+CSV datasets exported,6,6,TRUE,Passed
+GeoPackage layers exported,11,11,TRUE,Passed
+CSV parsing problems,0,0,TRUE,Passed
+CSV field mismatches,0,0,TRUE,Passed
+Spatial attribute mismatches,0,0,TRUE,Passed
+Invalid spatial geometries,0,0,TRUE,Passed
+Empty spatial geometries,0,0,TRUE,Passed
+Datawrapper unique identifiers,2325,2325,TRUE,Passed
+Datawrapper below 2 MB,1,1,TRUE,Passed

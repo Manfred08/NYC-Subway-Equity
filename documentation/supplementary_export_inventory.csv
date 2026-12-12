@@ -1,0 +1,11 @@
+file,exists,size_mb
+data_processed/nyc_tract_supplementary_indicators.csv,TRUE,6.860544
+data_processed/nyc_commuter_rail_stations_clean.csv,TRUE,0.040019
+data_processed/nyc_supplementary_accessibility_summary.csv,TRUE,3.23e-4
+data_processed/nyc_supplementary_network_summary.csv,TRUE,3.44e-4
+data_processed/nyc_supplementary_disadvantage_summary.csv,TRUE,0.001672
+data_processed/nyc_supplementary_environmental_summary.csv,TRUE,8.23e-4
+data_processed/nyc_environmental_accessibility_summary.csv,TRUE,6.48e-4
+data_processed/nyc_environmental_disadvantage_summary.csv,TRUE,5.97e-4
+data_processed/nyc_supplementary_case_studies.csv,TRUE,0.001879
+data_processed/nyc_subway_equity_supplementary.gpkg,TRUE,14.4384

@@ -1,0 +1,2 @@
+total_records,unique_geoids,housing_arrangements,transportation_scenarios,duplicate_records,available_budgets,missing_budgets,maximum_calculation_difference,unexpected_residual_increases,baseline_missingness_mismatches
+1078,77,2,7,0,1064,14,9.094947017729282e-13,0,0

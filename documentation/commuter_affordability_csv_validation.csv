@@ -1,0 +1,7 @@
+dataset,expected_rows,actual_rows,expected_columns,actual_columns,column_names_match,geoid_matches,parsing_problems
+nyc_tract_affordability_final,2325,2325,544,544,TRUE,TRUE,0
+nyc_commuter_affordability_wide,77,77,239,239,TRUE,TRUE,0
+nyc_commuter_affordability_final_long,1078,1078,69,69,TRUE,TRUE,0
+nyc_fare_adjusted_scores_wide,2325,2325,15,15,TRUE,TRUE,0
+nyc_fare_adjusted_citywide_final,32550,32550,69,69,TRUE,TRUE,0
+nyc_commuter_affordability_map,2325,2325,56,56,TRUE,TRUE,0

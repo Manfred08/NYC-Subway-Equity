@@ -1,0 +1,4 @@
+indicator,possible_observations,valid_observations,missing_observations,completeness_pct
+Surface temperature,4462,4425,37,99.17077543702376
+Air temperature,4462,4443,19,99.57418198117436
+Air Heat Index,4462,4447,15,99.6638278798745

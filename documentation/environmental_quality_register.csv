@@ -1,0 +1,17 @@
+indicator,source,status,reason
+Heat Vulnerability Index,NYC DOHMH,Retain,Independent source used in original disadvantage analysis
+Surface temperature,"September 2, 2023 raster",Retain,Independent and batch raster extractions agree
+Air temperature,"September 2, 2023 raster",Retain,Independent and batch raster extractions agree
+Air Heat Index,"September 2, 2023 raster",Retain with qualification,Source-defined indicator requiring methodological qualification
+Published NTA surface temperature,NTA environmental dataset,Exclude,Systematic geographic alignment discrepancy
+Published NTA air temperature,NTA environmental dataset,Exclude,Systematic geographic alignment discrepancy
+Published NTA Air Heat Index,NTA environmental dataset,Exclude,Systematic geographic alignment discrepancy
+Historical maximum surface temperature,NTA environmental dataset,Withhold,Historical geographic attribution not independently verified
+Historical maximum air temperature,NTA environmental dataset,Withhold,Historical geographic attribution not independently verified
+Historical maximum Air Heat Index,NTA environmental dataset,Withhold,Historical geographic attribution not independently verified
+Tree canopy coverage,NTA environmental dataset,Withhold,Geographic attribution not independently verified
+Impervious surface coverage,NTA environmental dataset,Withhold,Geographic attribution not independently verified
+Permeable surface coverage,NTA environmental dataset,Withhold,Geographic attribution not independently verified
+Cool roof coverage,NTA environmental dataset,Withhold,Geographic attribution and denominator require verification
+Mean radiant temperature,NTA environmental dataset,Withhold,Geographic attribution not independently verified
+Outdoor Heat Exposure Index,NTA environmental dataset,Withhold,Source inconsistency and geographic attribution concerns

@@ -1,0 +1,2 @@
+total_records,unique_geoids,unique_scenarios,duplicate_tract_scenarios,tracts_with_seven_scenarios,missing_transportation_costs,negative_transportation_costs,baseline_cost_matches,miscellaneous_adjustment_records
+539,77,7,0,77,0,0,77,0

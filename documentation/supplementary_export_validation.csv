@@ -1,0 +1,2 @@
+csv_records,csv_columns,gpkg_records,gpkg_columns,csv_unique_geoids,gpkg_unique_geoids,csv_parsing_problems,csv_population,gpkg_population,gpkg_epsg,csv_fields_matching,gpkg_fields_matching,spatial_layers_matching
+2325,284,2325,285,2325,2325,0,8483844,8483844,2263,14,14,7

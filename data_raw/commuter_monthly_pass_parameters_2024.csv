@@ -1,0 +1,4 @@
+railroad,origin_zone,destination_zone,monthly_pass_fare,discount_status,fare_year,fare_reference_period,monthly_subway_baseline,monthly_pass_with_subway,annual_pass_expenditure,additional_monthly_pass_fare,additional_pass_with_subway,monthly_pass_fare_ratio,monthly_pass_fare_increase_pct
+Metro-North Railroad,2,1,180,NYC discounted monthly pass,2024,July-December 2024,127.6,307.6,2160,52.400000000000006,180.00000000000003,1.4106583072100314,41.06583072100314
+Long Island Rail Road,3,1,198,NYC discounted monthly pass,2024,July-December 2024,127.6,325.6,2376,70.4,198.00000000000003,1.5517241379310345,55.172413793103445
+Long Island Rail Road,4,1,253,Standard monthly pass,2024,July-December 2024,127.6,380.6,3036,125.4,253.00000000000003,1.9827586206896552,98.27586206896552

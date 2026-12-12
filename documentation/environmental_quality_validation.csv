@@ -1,0 +1,2 @@
+expected_tracts,retained_tracts,unique_tracts,duplicate_tracts,missing_surface_temperature,missing_air_temperature,verified_alignment_indicators,maximum_independent_batch_difference
+2325,2325,2325,0,0,0,3,3.8387781842175173e-10

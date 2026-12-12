@@ -1,0 +1,6 @@
+cumulative_disadvantage_score,cumulative_disadvantage_category,n_tracts,population,pct_tracts,pct_city_population
+0,No identified disadvantages,467,2038655,20.086021505376344,24.02985014811682
+1,One disadvantage,761,2913385,32.73118279569893,34.34038862572202
+2,Two overlapping disadvantages,770,2842298,33.11827956989247,33.502478357687856
+3,Three overlapping disadvantages,156,509727,6.709677419354839,6.008208071718434
+,Insufficient data,171,179779,7.354838709677419,2.1190747967548673

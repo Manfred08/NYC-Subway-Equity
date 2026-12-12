@@ -1,0 +1,15 @@
+parameter,value
+Integration identifier,2020 census tract GEOID
+Original indicators,Preserved without modification
+Original rail network,NYC Subway and Staten Island Railway entrances
+Expanded rail network,Original network plus eligible LIRR and Metro-North station points
+Geographic accessibility threshold,Half-mile straight-line distance
+Commuter rail affordability,Not incorporated into geographic-only expanded disadvantage scenario
+Environmental observation date,2023-09-02
+Environmental temperature source,Direct raster extraction
+Temperature units,Presumed Fahrenheit pending definitive source confirmation
+Air Heat Index,Source-defined supplementary indicator
+Environmental aggregation,Unweighted census tract means in summary tables
+Published NTA environmental attributes,Withheld or excluded following geographic alignment investigation
+Primary cumulative disadvantage score,Unchanged
+Population interpretation,"Population residing in classified census tracts, not individual exposure or accessibility"

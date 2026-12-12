@@ -1,0 +1,8 @@
+layer,expected_records,exported_records,matching_records,matching_crs,invalid_geometries,empty_geometries
+census_tracts_supplementary,2325,2325,TRUE,TRUE,0,0
+rail_entrances,2072,2072,TRUE,TRUE,0,0
+commuter_rail_stations,238,238,TRUE,TRUE,0,0
+commuter_rail_eligible_stations,233,233,TRUE,TRUE,0,0
+commuter_rail_branches,20,20,TRUE,TRUE,0,0
+expanded_rail_access_points,2305,2305,TRUE,TRUE,0,0
+tract_representative_points,2325,2325,TRUE,TRUE,0,0

@@ -1,0 +1,71 @@
+housing,scenario_id,scenario,financial_resilience_category,census_tracts,percentage
+Shared housing,S0,Subway baseline,Financial deficit,8,10.526315789473683
+Shared housing,S0,Subway baseline,Severe financial vulnerability,0,0
+Shared housing,S0,Subway baseline,Limited financial resilience,6,7.894736842105263
+Shared housing,S0,Subway baseline,Moderate financial resilience,7,9.210526315789473
+Shared housing,S0,Subway baseline,Greater financial resilience,55,72.36842105263158
+Shared housing,S1,Off-peak tickets,Financial deficit,8,10.526315789473683
+Shared housing,S1,Off-peak tickets,Severe financial vulnerability,6,7.894736842105263
+Shared housing,S1,Off-peak tickets,Limited financial resilience,1,1.3157894736842104
+Shared housing,S1,Off-peak tickets,Moderate financial resilience,11,14.473684210526317
+Shared housing,S1,Off-peak tickets,Greater financial resilience,50,65.78947368421053
+Shared housing,S2,Peak tickets,Financial deficit,13,17.105263157894736
+Shared housing,S2,Peak tickets,Severe financial vulnerability,2,2.631578947368421
+Shared housing,S2,Peak tickets,Limited financial resilience,5,6.578947368421052
+Shared housing,S2,Peak tickets,Moderate financial resilience,8,10.526315789473683
+Shared housing,S2,Peak tickets,Greater financial resilience,48,63.1578947368421
+Shared housing,S3,Monthly pass,Financial deficit,8,10.526315789473683
+Shared housing,S3,Monthly pass,Severe financial vulnerability,4,5.263157894736842
+Shared housing,S3,Monthly pass,Limited financial resilience,3,3.9473684210526314
+Shared housing,S3,Monthly pass,Moderate financial resilience,9,11.842105263157894
+Shared housing,S3,Monthly pass,Greater financial resilience,52,68.42105263157895
+Shared housing,S4,Off-peak tickets and subway,Financial deficit,13,17.105263157894736
+Shared housing,S4,Off-peak tickets and subway,Severe financial vulnerability,2,2.631578947368421
+Shared housing,S4,Off-peak tickets and subway,Limited financial resilience,6,7.894736842105263
+Shared housing,S4,Off-peak tickets and subway,Moderate financial resilience,7,9.210526315789473
+Shared housing,S4,Off-peak tickets and subway,Greater financial resilience,48,63.1578947368421
+Shared housing,S5,Peak tickets and subway,Financial deficit,15,19.736842105263158
+Shared housing,S5,Peak tickets and subway,Severe financial vulnerability,5,6.578947368421052
+Shared housing,S5,Peak tickets and subway,Limited financial resilience,3,3.9473684210526314
+Shared housing,S5,Peak tickets and subway,Moderate financial resilience,7,9.210526315789473
+Shared housing,S5,Peak tickets and subway,Greater financial resilience,46,60.526315789473685
+Shared housing,S6,Monthly pass and subway,Financial deficit,13,17.105263157894736
+Shared housing,S6,Monthly pass and subway,Severe financial vulnerability,2,2.631578947368421
+Shared housing,S6,Monthly pass and subway,Limited financial resilience,5,6.578947368421052
+Shared housing,S6,Monthly pass and subway,Moderate financial resilience,8,10.526315789473683
+Shared housing,S6,Monthly pass and subway,Greater financial resilience,48,63.1578947368421
+Solo housing,S0,Subway baseline,Financial deficit,36,47.368421052631575
+Solo housing,S0,Subway baseline,Severe financial vulnerability,11,14.473684210526317
+Solo housing,S0,Subway baseline,Limited financial resilience,6,7.894736842105263
+Solo housing,S0,Subway baseline,Moderate financial resilience,8,10.526315789473683
+Solo housing,S0,Subway baseline,Greater financial resilience,15,19.736842105263158
+Solo housing,S1,Off-peak tickets,Financial deficit,45,59.210526315789465
+Solo housing,S1,Off-peak tickets,Severe financial vulnerability,7,9.210526315789473
+Solo housing,S1,Off-peak tickets,Limited financial resilience,8,10.526315789473683
+Solo housing,S1,Off-peak tickets,Moderate financial resilience,2,2.631578947368421
+Solo housing,S1,Off-peak tickets,Greater financial resilience,14,18.421052631578945
+Solo housing,S2,Peak tickets,Financial deficit,47,61.8421052631579
+Solo housing,S2,Peak tickets,Severe financial vulnerability,8,10.526315789473683
+Solo housing,S2,Peak tickets,Limited financial resilience,6,7.894736842105263
+Solo housing,S2,Peak tickets,Moderate financial resilience,4,5.263157894736842
+Solo housing,S2,Peak tickets,Greater financial resilience,11,14.473684210526317
+Solo housing,S3,Monthly pass,Financial deficit,43,56.57894736842105
+Solo housing,S3,Monthly pass,Severe financial vulnerability,7,9.210526315789473
+Solo housing,S3,Monthly pass,Limited financial resilience,9,11.842105263157894
+Solo housing,S3,Monthly pass,Moderate financial resilience,3,3.9473684210526314
+Solo housing,S3,Monthly pass,Greater financial resilience,14,18.421052631578945
+Solo housing,S4,Off-peak tickets and subway,Financial deficit,50,65.78947368421053
+Solo housing,S4,Off-peak tickets and subway,Severe financial vulnerability,7,9.210526315789473
+Solo housing,S4,Off-peak tickets and subway,Limited financial resilience,4,5.263157894736842
+Solo housing,S4,Off-peak tickets and subway,Moderate financial resilience,5,6.578947368421052
+Solo housing,S4,Off-peak tickets and subway,Greater financial resilience,10,13.157894736842104
+Solo housing,S5,Peak tickets and subway,Financial deficit,54,71.05263157894737
+Solo housing,S5,Peak tickets and subway,Severe financial vulnerability,6,7.894736842105263
+Solo housing,S5,Peak tickets and subway,Limited financial resilience,1,1.3157894736842104
+Solo housing,S5,Peak tickets and subway,Moderate financial resilience,5,6.578947368421052
+Solo housing,S5,Peak tickets and subway,Greater financial resilience,10,13.157894736842104
+Solo housing,S6,Monthly pass and subway,Financial deficit,48,63.1578947368421
+Solo housing,S6,Monthly pass and subway,Severe financial vulnerability,8,10.526315789473683
+Solo housing,S6,Monthly pass and subway,Limited financial resilience,5,6.578947368421052
+Solo housing,S6,Monthly pass and subway,Moderate financial resilience,5,6.578947368421052
+Solo housing,S6,Monthly pass and subway,Greater financial resilience,10,13.157894736842104

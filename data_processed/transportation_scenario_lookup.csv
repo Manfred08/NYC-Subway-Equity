@@ -1,0 +1,8 @@
+scenario_id,scenario,fare_product,subway_connection
+S0,Subway baseline,Subway,FALSE
+S1,Off-peak tickets,Off-peak tickets,FALSE
+S2,Peak tickets,Peak tickets,FALSE
+S3,Monthly pass,Monthly pass,FALSE
+S4,Off-peak tickets and subway,Off-peak tickets,TRUE
+S5,Peak tickets and subway,Peak tickets,TRUE
+S6,Monthly pass and subway,Monthly pass,TRUE

@@ -1,0 +1,15 @@
+housing,scenario_id,scenario,census_tracts,available_budgets,missing_budgets,population,population_with_budget_data,population_without_budget_data
+Shared housing,S0,Subway baseline,77,76,1,232367,231922,445
+Shared housing,S1,Off-peak tickets,77,76,1,232367,231922,445
+Shared housing,S2,Peak tickets,77,76,1,232367,231922,445
+Shared housing,S3,Monthly pass,77,76,1,232367,231922,445
+Shared housing,S4,Off-peak tickets and subway,77,76,1,232367,231922,445
+Shared housing,S5,Peak tickets and subway,77,76,1,232367,231922,445
+Shared housing,S6,Monthly pass and subway,77,76,1,232367,231922,445
+Solo housing,S0,Subway baseline,77,76,1,232367,231922,445
+Solo housing,S1,Off-peak tickets,77,76,1,232367,231922,445
+Solo housing,S2,Peak tickets,77,76,1,232367,231922,445
+Solo housing,S3,Monthly pass,77,76,1,232367,231922,445
+Solo housing,S4,Off-peak tickets and subway,77,76,1,232367,231922,445
+Solo housing,S5,Peak tickets and subway,77,76,1,232367,231922,445
+Solo housing,S6,Monthly pass and subway,77,76,1,232367,231922,445

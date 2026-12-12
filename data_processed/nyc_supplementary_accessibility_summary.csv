@@ -1,0 +1,2 @@
+total_tracts,original_covered,expanded_covered,newly_covered,original_coverage_pct,expanded_coverage_pct,coverage_change_pp,original_mean_distance,expanded_mean_distance,population_in_newly_covered_tracts
+2325,1547,1624,77,66.53763440860216,69.84946236559139,3.3118279569892337,0.6208995279774289,0.4819198637806438,232367

@@ -1,0 +1,3 @@
+housing,census_tracts,population,requires_income_balance,requires_income_5pct,requires_income_10pct,requires_income_20pct,median_income_balance,median_income_5pct,median_income_10pct,median_income_20pct
+Shared housing,2175,8389212,125,193,284,544,0,0,0,0
+Solo housing,2175,8389212,993,1150,1314,1623,0,58.55926578947396,231.98877833333356,652.8105924999998

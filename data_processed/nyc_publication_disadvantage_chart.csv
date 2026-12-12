@@ -1,0 +1,65 @@
+housing,model,comparison_label,display_order,complete_tracts,score,census_tracts,disadvantage_score,census_tract_pct,comparison_order
+Shared housing,Original rail network,Original network,1,2154,score_0,649,0,30.129990714948935,1
+Shared housing,Original rail network,Original network,1,2154,score_1,1118,1,51.903435468895076,1
+Shared housing,Original rail network,Original network,1,2154,score_2,373,2,17.31662024141133,1
+Shared housing,Original rail network,Original network,1,2154,score_3,14,3,0.6499535747446611,1
+Shared housing,Expanded rail network,Expanded network,1,2154,score_0,672,0,31.197771587743734,2
+Shared housing,Expanded rail network,Expanded network,1,2154,score_1,1143,1,53.06406685236769,2
+Shared housing,Expanded rail network,Expanded network,1,2154,score_2,330,2,15.32033426183844,2
+Shared housing,Expanded rail network,Expanded network,1,2154,score_3,9,3,0.4178272980501393,2
+Shared housing,Fare-adjusted network,Monthly rail pass,2,2154,score_0,672,0,31.197771587743734,3
+Shared housing,Fare-adjusted network,Monthly rail pass,2,2154,score_1,1143,1,53.06406685236769,3
+Shared housing,Fare-adjusted network,Monthly rail pass,2,2154,score_2,330,2,15.32033426183844,3
+Shared housing,Fare-adjusted network,Monthly rail pass,2,2154,score_3,9,3,0.4178272980501393,3
+Shared housing,Fare-adjusted network,Off-peak rail tickets,3,2154,score_0,672,0,31.197771587743734,4
+Shared housing,Fare-adjusted network,Off-peak rail tickets,3,2154,score_1,1143,1,53.06406685236769,4
+Shared housing,Fare-adjusted network,Off-peak rail tickets,3,2154,score_2,330,2,15.32033426183844,4
+Shared housing,Fare-adjusted network,Off-peak rail tickets,3,2154,score_3,9,3,0.4178272980501393,4
+Shared housing,Fare-adjusted network,Peak rail tickets,4,2154,score_0,671,0,31.151346332404827,5
+Shared housing,Fare-adjusted network,Peak rail tickets,4,2154,score_1,1140,1,52.92479108635098,5
+Shared housing,Fare-adjusted network,Peak rail tickets,4,2154,score_2,334,2,15.506035283194059,5
+Shared housing,Fare-adjusted network,Peak rail tickets,4,2154,score_3,9,3,0.4178272980501393,5
+Shared housing,Fare-adjusted network,Monthly rail pass + subway,5,2154,score_0,671,0,31.151346332404827,6
+Shared housing,Fare-adjusted network,Monthly rail pass + subway,5,2154,score_1,1140,1,52.92479108635098,6
+Shared housing,Fare-adjusted network,Monthly rail pass + subway,5,2154,score_2,334,2,15.506035283194059,6
+Shared housing,Fare-adjusted network,Monthly rail pass + subway,5,2154,score_3,9,3,0.4178272980501393,6
+Shared housing,Fare-adjusted network,Off-peak rail tickets + subway,6,2154,score_0,671,0,31.151346332404827,7
+Shared housing,Fare-adjusted network,Off-peak rail tickets + subway,6,2154,score_1,1140,1,52.92479108635098,7
+Shared housing,Fare-adjusted network,Off-peak rail tickets + subway,6,2154,score_2,334,2,15.506035283194059,7
+Shared housing,Fare-adjusted network,Off-peak rail tickets + subway,6,2154,score_3,9,3,0.4178272980501393,7
+Shared housing,Fare-adjusted network,Peak rail tickets + subway,7,2154,score_0,669,0,31.058495821727018,8
+Shared housing,Fare-adjusted network,Peak rail tickets + subway,7,2154,score_1,1142,1,53.017641597028785,8
+Shared housing,Fare-adjusted network,Peak rail tickets + subway,7,2154,score_2,334,2,15.506035283194059,8
+Shared housing,Fare-adjusted network,Peak rail tickets + subway,7,2154,score_3,9,3,0.4178272980501393,8
+Solo housing,Original rail network,Original network,1,2154,score_0,467,0,21.680594243268338,1
+Solo housing,Original rail network,Original network,1,2154,score_1,761,1,35.32961931290622,1
+Solo housing,Original rail network,Original network,1,2154,score_2,770,2,35.74744661095636,1
+Solo housing,Original rail network,Original network,1,2154,score_3,156,3,7.242339832869081,1
+Solo housing,Expanded rail network,Expanded network,1,2154,score_0,481,0,22.330547818013,2
+Solo housing,Expanded rail network,Expanded network,1,2154,score_1,785,1,36.44382544103992,2
+Solo housing,Expanded rail network,Expanded network,1,2154,score_2,756,2,35.097493036211695,2
+Solo housing,Expanded rail network,Expanded network,1,2154,score_3,132,3,6.128133704735376,2
+Solo housing,Fare-adjusted network,Monthly rail pass,2,2154,score_0,479,0,22.237697307335193,3
+Solo housing,Fare-adjusted network,Monthly rail pass,2,2154,score_1,782,1,36.30454967502321,3
+Solo housing,Fare-adjusted network,Monthly rail pass,2,2154,score_2,761,2,35.32961931290622,3
+Solo housing,Fare-adjusted network,Monthly rail pass,2,2154,score_3,132,3,6.128133704735376,3
+Solo housing,Fare-adjusted network,Off-peak rail tickets,3,2154,score_0,479,0,22.237697307335193,4
+Solo housing,Fare-adjusted network,Off-peak rail tickets,3,2154,score_1,780,1,36.211699164345404,4
+Solo housing,Fare-adjusted network,Off-peak rail tickets,3,2154,score_2,763,2,35.42246982358403,4
+Solo housing,Fare-adjusted network,Off-peak rail tickets,3,2154,score_3,132,3,6.128133704735376,4
+Solo housing,Fare-adjusted network,Peak rail tickets,4,2154,score_0,477,0,22.14484679665738,5
+Solo housing,Fare-adjusted network,Peak rail tickets,4,2154,score_1,782,1,36.30454967502321,5
+Solo housing,Fare-adjusted network,Peak rail tickets,4,2154,score_2,763,2,35.42246982358403,5
+Solo housing,Fare-adjusted network,Peak rail tickets,4,2154,score_3,132,3,6.128133704735376,5
+Solo housing,Fare-adjusted network,Monthly rail pass + subway,5,2154,score_0,477,0,22.14484679665738,6
+Solo housing,Fare-adjusted network,Monthly rail pass + subway,5,2154,score_1,781,1,36.25812441968431,6
+Solo housing,Fare-adjusted network,Monthly rail pass + subway,5,2154,score_2,764,2,35.468895078922934,6
+Solo housing,Fare-adjusted network,Monthly rail pass + subway,5,2154,score_3,132,3,6.128133704735376,6
+Solo housing,Fare-adjusted network,Off-peak rail tickets + subway,6,2154,score_0,477,0,22.14484679665738,7
+Solo housing,Fare-adjusted network,Off-peak rail tickets + subway,6,2154,score_1,779,1,36.1652739090065,7
+Solo housing,Fare-adjusted network,Off-peak rail tickets + subway,6,2154,score_2,766,2,35.56174558960074,7
+Solo housing,Fare-adjusted network,Off-peak rail tickets + subway,6,2154,score_3,132,3,6.128133704735376,7
+Solo housing,Fare-adjusted network,Peak rail tickets + subway,7,2154,score_0,477,0,22.14484679665738,8
+Solo housing,Fare-adjusted network,Peak rail tickets + subway,7,2154,score_1,775,1,35.97957288765088,8
+Solo housing,Fare-adjusted network,Peak rail tickets + subway,7,2154,score_2,770,2,35.74744661095636,8
+Solo housing,Fare-adjusted network,Peak rail tickets + subway,7,2154,score_3,132,3,6.128133704735376,8

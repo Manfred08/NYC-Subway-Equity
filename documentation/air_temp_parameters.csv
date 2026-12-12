@@ -1,0 +1,14 @@
+parameter,value
+Observation date,2023-09-02
+Raster coordinate system,EPSG:3857
+Raster resolution,38.2185 x 38.2185
+Temperature unit,Presumed Fahrenheit; pending cross-validation
+Extraction method,Exact projected cell overlap-weighted extraction
+Area interpretation,"Web Mercator projected area, not true ground area"
+Coverage denominator,Total projected census tract polygon area
+Minimum valid raster coverage,50 percent
+Temperature screening bounds,-50 to 200 degrees Fahrenheit
+Standard deviation method,Overlap-weighted population standard deviation
+Missing measurement treatment,Preserve NA for unavailable indicators
+Borough summary method,Unweighted average of census tract means
+Surface-air temperature comparison,Descriptive comparison; observation timing pending verification

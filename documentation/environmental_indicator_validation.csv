@@ -1,0 +1,2 @@
+indicator_records,unique_nta_codes,boundary_records,matched_boundaries,unmatched_boundaries,invalid_source_values,affected_neighborhoods,additional_missing_values,remaining_infinite_values,remaining_implausible_temperatures,valid_geometries,empty_geometries,epsg
+194,194,195,194,1,34,22,34,0,0,195,0,2263

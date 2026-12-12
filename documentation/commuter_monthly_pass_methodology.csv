@@ -1,0 +1,13 @@
+parameter,value
+Fare reference period,July-December 2024
+Destination,Assumed Zone 1 destination on the same railroad
+Metro-North monthly pass,Zone 2 to Zone 1 discounted fare of $180
+LIRR NYC monthly pass,Zone 3 to Zone 1 discounted fare of $198
+LIRR suburban monthly pass,Zone 4 to Zone 1 standard fare of $253
+Monthly pass discount,Already incorporated into published fares
+Additional discount adjustment,None
+Subway connection,44 additional subway journeys per month
+Conventional ticket fares,Applied to Bellerose instead of CityTicket
+Break-even calculation,Monthly pass divided by individual fare rounded upward
+Travel behavior,"Illustrative commuting scenarios, not observed journeys"
+Financial resilience,To be calculated in subsequent sections

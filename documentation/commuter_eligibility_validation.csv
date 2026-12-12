@@ -1,0 +1,2 @@
+station_inventory,commuter_only_tracts,unique_geoids,duplicate_geoids,unmatched_station_records,standard_cityticket_tracts,outside_cityticket_tracts,unconfirmed_tracts,eligible_tracts_with_financial_data,population_in_eligible_tracts,total_population
+238,77,77,0,0,76,1,0,75,227524,232367

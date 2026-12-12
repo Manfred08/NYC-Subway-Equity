@@ -1,0 +1,8 @@
+dataset,records,columns,validation_status
+Commuter rail stations,238,13,Validated - service eligibility pending
+Commuter rail branches CSV,20,6,Validated
+Commuter rail branches KML,20,3,Validated
+Outdoor heat index,195,3,Validated - index discrepancy
+NTA environmental indicators,194,90,Validated
+NTA environmental boundaries,195,98,Validated - one unmatched NTA
+Environmental data dictionary,90,3,Validated

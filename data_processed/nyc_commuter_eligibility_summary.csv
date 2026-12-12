@@ -1,0 +1,4 @@
+boroname,cityticket_status,census_tracts,population,available_financial_budgets
+Bronx,Standard CityTicket,14,46861,14
+Queens,Outside CityTicket coverage,1,4843,1
+Queens,Standard CityTicket,62,180663,61

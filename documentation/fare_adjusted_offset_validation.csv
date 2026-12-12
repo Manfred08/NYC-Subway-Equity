@@ -1,0 +1,15 @@
+housing,scenario_id,geographic_improvement_tracts,geographic_benefits_offset,net_improvement_tracts,expected_net_improvements,improvement_count_match
+Shared housing,S0,76,0,76,76,TRUE
+Shared housing,S1,76,0,76,76,TRUE
+Shared housing,S2,76,5,71,71,TRUE
+Shared housing,S3,76,0,76,76,TRUE
+Shared housing,S4,76,5,71,71,TRUE
+Shared housing,S5,76,7,69,69,TRUE
+Shared housing,S6,76,5,71,71,TRUE
+Solo housing,S0,76,0,76,76,TRUE
+Solo housing,S1,76,9,67,67,TRUE
+Solo housing,S2,76,11,65,65,TRUE
+Solo housing,S3,76,7,69,69,TRUE
+Solo housing,S4,76,14,62,62,TRUE
+Solo housing,S5,76,18,58,58,TRUE
+Solo housing,S6,76,12,64,64,TRUE

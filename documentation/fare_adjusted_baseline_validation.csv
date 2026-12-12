@@ -1,0 +1,3 @@
+housing,census_tracts,score_mismatches,missing_score_mismatches,financial_flag_mismatches,missing_financial_flag_mismatches,maximum_residual_difference
+Shared housing,2325,0,0,0,0,4.547473508864641e-13
+Solo housing,2325,0,0,0,0,4.547473508864641e-13

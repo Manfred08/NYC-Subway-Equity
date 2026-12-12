@@ -1,0 +1,2 @@
+census_tracts,unique_geoids,duplicate_geoids,missing_monthly_passes,missing_offpeak_fares,missing_peak_fares,discounted_monthly_pass_tracts,standard_monthly_pass_tracts,monthly_pass_cheaper_than_peak,monthly_pass_cheaper_than_offpeak,population
+77,77,0,0,0,0,76,1,77,77,232367

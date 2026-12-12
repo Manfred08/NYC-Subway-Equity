@@ -1,0 +1,71 @@
+boroname,housing,scenario_id,scenario,total_tracts,complete_tracts,incomplete_tracts,score_0,score_1,score_2,score_3,original_score_3,expanded_score_3,improved_tracts,offset_tracts,population_score_3,score_3_pct
+Bronx,Shared housing,S0,Subway baseline,361,336,25,20,237,76,3,4,3,14,0,14255,0.8928571428571428
+Bronx,Shared housing,S1,Off-peak tickets,361,336,25,20,237,76,3,4,3,14,0,14255,0.8928571428571428
+Bronx,Shared housing,S2,Peak tickets,361,336,25,20,234,79,3,4,3,11,3,14255,0.8928571428571428
+Bronx,Shared housing,S3,Monthly pass,361,336,25,20,237,76,3,4,3,14,0,14255,0.8928571428571428
+Bronx,Shared housing,S4,Off-peak tickets and subway,361,336,25,20,234,79,3,4,3,11,3,14255,0.8928571428571428
+Bronx,Shared housing,S5,Peak tickets and subway,361,336,25,20,234,79,3,4,3,11,3,14255,0.8928571428571428
+Bronx,Shared housing,S6,Monthly pass and subway,361,336,25,20,234,79,3,4,3,11,3,14255,0.8928571428571428
+Bronx,Solo housing,S0,Subway baseline,361,336,25,13,92,209,22,30,22,14,0,93525,6.547619047619048
+Bronx,Solo housing,S1,Off-peak tickets,361,336,25,13,92,209,22,30,22,14,0,93525,6.547619047619048
+Bronx,Solo housing,S2,Peak tickets,361,336,25,13,92,209,22,30,22,14,0,93525,6.547619047619048
+Bronx,Solo housing,S3,Monthly pass,361,336,25,13,92,209,22,30,22,14,0,93525,6.547619047619048
+Bronx,Solo housing,S4,Off-peak tickets and subway,361,336,25,13,92,209,22,30,22,14,0,93525,6.547619047619048
+Bronx,Solo housing,S5,Peak tickets and subway,361,336,25,13,92,209,22,30,22,14,0,93525,6.547619047619048
+Bronx,Solo housing,S6,Monthly pass and subway,361,336,25,13,92,209,22,30,22,14,0,93525,6.547619047619048
+Brooklyn,Shared housing,S0,Subway baseline,804,757,47,199,465,93,0,0,0,0,0,0,0
+Brooklyn,Shared housing,S1,Off-peak tickets,804,757,47,199,465,93,0,0,0,0,0,0,0
+Brooklyn,Shared housing,S2,Peak tickets,804,757,47,199,465,93,0,0,0,0,0,0,0
+Brooklyn,Shared housing,S3,Monthly pass,804,757,47,199,465,93,0,0,0,0,0,0,0
+Brooklyn,Shared housing,S4,Off-peak tickets and subway,804,757,47,199,465,93,0,0,0,0,0,0,0
+Brooklyn,Shared housing,S5,Peak tickets and subway,804,757,47,199,465,93,0,0,0,0,0,0,0
+Brooklyn,Shared housing,S6,Monthly pass and subway,804,757,47,199,465,93,0,0,0,0,0,0,0
+Brooklyn,Solo housing,S0,Subway baseline,804,757,47,147,292,299,19,19,19,0,0,48619,2.509907529722589
+Brooklyn,Solo housing,S1,Off-peak tickets,804,757,47,147,292,299,19,19,19,0,0,48619,2.509907529722589
+Brooklyn,Solo housing,S2,Peak tickets,804,757,47,147,292,299,19,19,19,0,0,48619,2.509907529722589
+Brooklyn,Solo housing,S3,Monthly pass,804,757,47,147,292,299,19,19,19,0,0,48619,2.509907529722589
+Brooklyn,Solo housing,S4,Off-peak tickets and subway,804,757,47,147,292,299,19,19,19,0,0,48619,2.509907529722589
+Brooklyn,Solo housing,S5,Peak tickets and subway,804,757,47,147,292,299,19,19,19,0,0,48619,2.509907529722589
+Brooklyn,Solo housing,S6,Monthly pass and subway,804,757,47,147,292,299,19,19,19,0,0,48619,2.509907529722589
+Manhattan,Shared housing,S0,Subway baseline,310,292,18,212,76,4,0,0,0,0,0,0,0
+Manhattan,Shared housing,S1,Off-peak tickets,310,292,18,212,76,4,0,0,0,0,0,0,0
+Manhattan,Shared housing,S2,Peak tickets,310,292,18,212,76,4,0,0,0,0,0,0,0
+Manhattan,Shared housing,S3,Monthly pass,310,292,18,212,76,4,0,0,0,0,0,0,0
+Manhattan,Shared housing,S4,Off-peak tickets and subway,310,292,18,212,76,4,0,0,0,0,0,0,0
+Manhattan,Shared housing,S5,Peak tickets and subway,310,292,18,212,76,4,0,0,0,0,0,0,0
+Manhattan,Shared housing,S6,Monthly pass and subway,310,292,18,212,76,4,0,0,0,0,0,0,0
+Manhattan,Solo housing,S0,Subway baseline,310,292,18,193,72,27,0,0,0,0,0,0,0
+Manhattan,Solo housing,S1,Off-peak tickets,310,292,18,193,72,27,0,0,0,0,0,0,0
+Manhattan,Solo housing,S2,Peak tickets,310,292,18,193,72,27,0,0,0,0,0,0,0
+Manhattan,Solo housing,S3,Monthly pass,310,292,18,193,72,27,0,0,0,0,0,0,0
+Manhattan,Solo housing,S4,Off-peak tickets and subway,310,292,18,193,72,27,0,0,0,0,0,0,0
+Manhattan,Solo housing,S5,Peak tickets and subway,310,292,18,193,72,27,0,0,0,0,0,0,0
+Manhattan,Solo housing,S6,Monthly pass and subway,310,292,18,193,72,27,0,0,0,0,0,0,0
+Queens,Shared housing,S0,Subway baseline,724,657,67,213,285,153,6,10,6,62,0,16443,0.91324200913242
+Queens,Shared housing,S1,Off-peak tickets,724,657,67,213,285,153,6,10,6,62,0,16443,0.91324200913242
+Queens,Shared housing,S2,Peak tickets,724,657,67,212,285,154,6,10,6,60,2,16443,0.91324200913242
+Queens,Shared housing,S3,Monthly pass,724,657,67,213,285,153,6,10,6,62,0,16443,0.91324200913242
+Queens,Shared housing,S4,Off-peak tickets and subway,724,657,67,212,285,154,6,10,6,60,2,16443,0.91324200913242
+Queens,Shared housing,S5,Peak tickets and subway,724,657,67,210,287,154,6,10,6,58,4,16443,0.91324200913242
+Queens,Shared housing,S6,Monthly pass and subway,724,657,67,212,285,154,6,10,6,60,2,16443,0.91324200913242
+Queens,Solo housing,S0,Subway baseline,724,657,67,107,259,202,89,105,89,62,0,282230,13.54642313546423
+Queens,Solo housing,S1,Off-peak tickets,724,657,67,105,254,209,89,105,89,53,9,282230,13.54642313546423
+Queens,Solo housing,S2,Peak tickets,724,657,67,103,256,209,89,105,89,51,11,282230,13.54642313546423
+Queens,Solo housing,S3,Monthly pass,724,657,67,105,256,207,89,105,89,55,7,282230,13.54642313546423
+Queens,Solo housing,S4,Off-peak tickets and subway,724,657,67,103,253,212,89,105,89,48,14,282230,13.54642313546423
+Queens,Solo housing,S5,Peak tickets and subway,724,657,67,103,249,216,89,105,89,44,18,282230,13.54642313546423
+Queens,Solo housing,S6,Monthly pass and subway,724,657,67,103,255,210,89,105,89,50,12,282230,13.54642313546423
+Staten Island,Shared housing,S0,Subway baseline,126,112,14,28,80,4,0,0,0,0,0,0,0
+Staten Island,Shared housing,S1,Off-peak tickets,126,112,14,28,80,4,0,0,0,0,0,0,0
+Staten Island,Shared housing,S2,Peak tickets,126,112,14,28,80,4,0,0,0,0,0,0,0
+Staten Island,Shared housing,S3,Monthly pass,126,112,14,28,80,4,0,0,0,0,0,0,0
+Staten Island,Shared housing,S4,Off-peak tickets and subway,126,112,14,28,80,4,0,0,0,0,0,0,0
+Staten Island,Shared housing,S5,Peak tickets and subway,126,112,14,28,80,4,0,0,0,0,0,0,0
+Staten Island,Shared housing,S6,Monthly pass and subway,126,112,14,28,80,4,0,0,0,0,0,0,0
+Staten Island,Solo housing,S0,Subway baseline,126,112,14,21,70,19,2,2,2,0,0,8608,1.7857142857142856
+Staten Island,Solo housing,S1,Off-peak tickets,126,112,14,21,70,19,2,2,2,0,0,8608,1.7857142857142856
+Staten Island,Solo housing,S2,Peak tickets,126,112,14,21,70,19,2,2,2,0,0,8608,1.7857142857142856
+Staten Island,Solo housing,S3,Monthly pass,126,112,14,21,70,19,2,2,2,0,0,8608,1.7857142857142856
+Staten Island,Solo housing,S4,Off-peak tickets and subway,126,112,14,21,70,19,2,2,2,0,0,8608,1.7857142857142856
+Staten Island,Solo housing,S5,Peak tickets and subway,126,112,14,21,70,19,2,2,2,0,0,8608,1.7857142857142856
+Staten Island,Solo housing,S6,Monthly pass and subway,126,112,14,21,70,19,2,2,2,0,0,8608,1.7857142857142856

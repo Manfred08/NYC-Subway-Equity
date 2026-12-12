@@ -1,0 +1,43 @@
+housing,scenario_id,model,score_count_match,total_count_match,population_match
+Shared housing,S0,Expanded rail network,TRUE,TRUE,TRUE
+Shared housing,S0,Fare-adjusted network,TRUE,TRUE,TRUE
+Shared housing,S0,Original rail network,TRUE,TRUE,TRUE
+Shared housing,S3,Expanded rail network,TRUE,TRUE,TRUE
+Shared housing,S3,Fare-adjusted network,TRUE,TRUE,TRUE
+Shared housing,S3,Original rail network,TRUE,TRUE,TRUE
+Shared housing,S1,Expanded rail network,TRUE,TRUE,TRUE
+Shared housing,S1,Fare-adjusted network,TRUE,TRUE,TRUE
+Shared housing,S1,Original rail network,TRUE,TRUE,TRUE
+Shared housing,S2,Expanded rail network,TRUE,TRUE,TRUE
+Shared housing,S2,Fare-adjusted network,TRUE,TRUE,TRUE
+Shared housing,S2,Original rail network,TRUE,TRUE,TRUE
+Shared housing,S6,Expanded rail network,TRUE,TRUE,TRUE
+Shared housing,S6,Fare-adjusted network,TRUE,TRUE,TRUE
+Shared housing,S6,Original rail network,TRUE,TRUE,TRUE
+Shared housing,S4,Expanded rail network,TRUE,TRUE,TRUE
+Shared housing,S4,Fare-adjusted network,TRUE,TRUE,TRUE
+Shared housing,S4,Original rail network,TRUE,TRUE,TRUE
+Shared housing,S5,Expanded rail network,TRUE,TRUE,TRUE
+Shared housing,S5,Fare-adjusted network,TRUE,TRUE,TRUE
+Shared housing,S5,Original rail network,TRUE,TRUE,TRUE
+Solo housing,S0,Expanded rail network,TRUE,TRUE,TRUE
+Solo housing,S0,Fare-adjusted network,TRUE,TRUE,TRUE
+Solo housing,S0,Original rail network,TRUE,TRUE,TRUE
+Solo housing,S3,Expanded rail network,TRUE,TRUE,TRUE
+Solo housing,S3,Fare-adjusted network,TRUE,TRUE,TRUE
+Solo housing,S3,Original rail network,TRUE,TRUE,TRUE
+Solo housing,S1,Expanded rail network,TRUE,TRUE,TRUE
+Solo housing,S1,Fare-adjusted network,TRUE,TRUE,TRUE
+Solo housing,S1,Original rail network,TRUE,TRUE,TRUE
+Solo housing,S2,Expanded rail network,TRUE,TRUE,TRUE
+Solo housing,S2,Fare-adjusted network,TRUE,TRUE,TRUE
+Solo housing,S2,Original rail network,TRUE,TRUE,TRUE
+Solo housing,S6,Expanded rail network,TRUE,TRUE,TRUE
+Solo housing,S6,Fare-adjusted network,TRUE,TRUE,TRUE
+Solo housing,S6,Original rail network,TRUE,TRUE,TRUE
+Solo housing,S4,Expanded rail network,TRUE,TRUE,TRUE
+Solo housing,S4,Fare-adjusted network,TRUE,TRUE,TRUE
+Solo housing,S4,Original rail network,TRUE,TRUE,TRUE
+Solo housing,S5,Expanded rail network,TRUE,TRUE,TRUE
+Solo housing,S5,Fare-adjusted network,TRUE,TRUE,TRUE
+Solo housing,S5,Original rail network,TRUE,TRUE,TRUE

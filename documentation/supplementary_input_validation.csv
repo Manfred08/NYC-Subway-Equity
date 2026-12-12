@@ -1,0 +1,5 @@
+dataset,records,columns,unique_geoids,missing_geoids,duplicate_geoids,matching_geoids
+original,2325,214,2325,0,0,TRUE
+accessibility,2325,42,2325,0,0,TRUE
+disadvantage,2325,22,2325,0,0,TRUE
+environmental,2325,33,2325,0,0,TRUE

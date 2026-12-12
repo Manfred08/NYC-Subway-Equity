@@ -1,0 +1,4 @@
+indicator,total_ntas,reliable_ntas,published_values,comparable_ntas,minimum_coverage_pct,mean_coverage_pct
+Air Heat Index,195,195,194,194,99.99999954028453,99.99999995230388
+Air temperature,195,195,194,194,99.99999954028374,99.99999995238215
+Surface temperature,195,195,194,194,99.99999996578866,99.99999999774987

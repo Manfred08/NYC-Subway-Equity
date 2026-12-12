@@ -1,0 +1,57 @@
+housing,scenario_id,publication_label,display_order,valid_budget_tracts,financial_target,census_tracts,census_tract_pct
+Shared housing,S0,Subway baseline,1,76,Unable to balance budget,8,10.526315789473683
+Shared housing,S0,Subway baseline,1,76,Unable to save 5%,8,10.526315789473683
+Shared housing,S0,Subway baseline,1,76,Unable to save 10%,14,18.421052631578945
+Shared housing,S0,Subway baseline,1,76,Unable to save 20%,21,27.631578947368425
+Shared housing,S3,Monthly rail pass,2,76,Unable to balance budget,8,10.526315789473683
+Shared housing,S3,Monthly rail pass,2,76,Unable to save 5%,12,15.789473684210526
+Shared housing,S3,Monthly rail pass,2,76,Unable to save 10%,15,19.736842105263158
+Shared housing,S3,Monthly rail pass,2,76,Unable to save 20%,24,31.57894736842105
+Shared housing,S1,Off-peak rail tickets,3,76,Unable to balance budget,8,10.526315789473683
+Shared housing,S1,Off-peak rail tickets,3,76,Unable to save 5%,14,18.421052631578945
+Shared housing,S1,Off-peak rail tickets,3,76,Unable to save 10%,15,19.736842105263158
+Shared housing,S1,Off-peak rail tickets,3,76,Unable to save 20%,26,34.21052631578947
+Shared housing,S2,Peak rail tickets,4,76,Unable to balance budget,13,17.105263157894736
+Shared housing,S2,Peak rail tickets,4,76,Unable to save 5%,15,19.736842105263158
+Shared housing,S2,Peak rail tickets,4,76,Unable to save 10%,20,26.31578947368421
+Shared housing,S2,Peak rail tickets,4,76,Unable to save 20%,28,36.84210526315789
+Shared housing,S6,Monthly rail pass + subway,5,76,Unable to balance budget,13,17.105263157894736
+Shared housing,S6,Monthly rail pass + subway,5,76,Unable to save 5%,15,19.736842105263158
+Shared housing,S6,Monthly rail pass + subway,5,76,Unable to save 10%,20,26.31578947368421
+Shared housing,S6,Monthly rail pass + subway,5,76,Unable to save 20%,28,36.84210526315789
+Shared housing,S4,Off-peak rail tickets + subway,6,76,Unable to balance budget,13,17.105263157894736
+Shared housing,S4,Off-peak rail tickets + subway,6,76,Unable to save 5%,15,19.736842105263158
+Shared housing,S4,Off-peak rail tickets + subway,6,76,Unable to save 10%,21,27.631578947368425
+Shared housing,S4,Off-peak rail tickets + subway,6,76,Unable to save 20%,28,36.84210526315789
+Shared housing,S5,Peak rail tickets + subway,7,76,Unable to balance budget,15,19.736842105263158
+Shared housing,S5,Peak rail tickets + subway,7,76,Unable to save 5%,20,26.31578947368421
+Shared housing,S5,Peak rail tickets + subway,7,76,Unable to save 10%,23,30.263157894736842
+Shared housing,S5,Peak rail tickets + subway,7,76,Unable to save 20%,30,39.473684210526315
+Solo housing,S0,Subway baseline,1,76,Unable to balance budget,36,47.368421052631575
+Solo housing,S0,Subway baseline,1,76,Unable to save 5%,47,61.8421052631579
+Solo housing,S0,Subway baseline,1,76,Unable to save 10%,53,69.73684210526315
+Solo housing,S0,Subway baseline,1,76,Unable to save 20%,61,80.26315789473685
+Solo housing,S3,Monthly rail pass,2,76,Unable to balance budget,43,56.57894736842105
+Solo housing,S3,Monthly rail pass,2,76,Unable to save 5%,50,65.78947368421053
+Solo housing,S3,Monthly rail pass,2,76,Unable to save 10%,59,77.63157894736842
+Solo housing,S3,Monthly rail pass,2,76,Unable to save 20%,62,81.57894736842105
+Solo housing,S1,Off-peak rail tickets,3,76,Unable to balance budget,45,59.210526315789465
+Solo housing,S1,Off-peak rail tickets,3,76,Unable to save 5%,52,68.42105263157895
+Solo housing,S1,Off-peak rail tickets,3,76,Unable to save 10%,60,78.94736842105263
+Solo housing,S1,Off-peak rail tickets,3,76,Unable to save 20%,62,81.57894736842105
+Solo housing,S2,Peak rail tickets,4,76,Unable to balance budget,47,61.8421052631579
+Solo housing,S2,Peak rail tickets,4,76,Unable to save 5%,55,72.36842105263158
+Solo housing,S2,Peak rail tickets,4,76,Unable to save 10%,61,80.26315789473685
+Solo housing,S2,Peak rail tickets,4,76,Unable to save 20%,65,85.52631578947368
+Solo housing,S6,Monthly rail pass + subway,5,76,Unable to balance budget,48,63.1578947368421
+Solo housing,S6,Monthly rail pass + subway,5,76,Unable to save 5%,56,73.68421052631578
+Solo housing,S6,Monthly rail pass + subway,5,76,Unable to save 10%,61,80.26315789473685
+Solo housing,S6,Monthly rail pass + subway,5,76,Unable to save 20%,66,86.8421052631579
+Solo housing,S4,Off-peak rail tickets + subway,6,76,Unable to balance budget,50,65.78947368421053
+Solo housing,S4,Off-peak rail tickets + subway,6,76,Unable to save 5%,57,75
+Solo housing,S4,Off-peak rail tickets + subway,6,76,Unable to save 10%,61,80.26315789473685
+Solo housing,S4,Off-peak rail tickets + subway,6,76,Unable to save 20%,66,86.8421052631579
+Solo housing,S5,Peak rail tickets + subway,7,76,Unable to balance budget,54,71.05263157894737
+Solo housing,S5,Peak rail tickets + subway,7,76,Unable to save 5%,60,78.94736842105263
+Solo housing,S5,Peak rail tickets + subway,7,76,Unable to save 10%,61,80.26315789473685
+Solo housing,S5,Peak rail tickets + subway,7,76,Unable to save 20%,66,86.8421052631579

@@ -1,0 +1,21 @@
+boroname,nearest_commuter_mode,nearest_commuter_station_id,nearest_commuter_station,nearest_commuter_zone,cityticket_status,census_tracts,population,mean_station_distance,available_financial_budgets
+Bronx,Metro-North Railroad,MNR_1TR,Tremont,2,Standard CityTicket,4,10149,0.4179798222237279,4
+Bronx,Metro-North Railroad,MNR_1ML,Melrose,2,Standard CityTicket,3,13278,0.2415581112731904,3
+Bronx,Metro-North Railroad,MNR_0DV,Spuyten Duyvil,2,Standard CityTicket,2,3444,0.3383773177394104,2
+Bronx,Metro-North Railroad,MNR_0RV,Riverdale,2,Standard CityTicket,2,8793,0.3556757847268178,2
+Bronx,Metro-North Railroad,MNR_1FO,Fordham,2,Standard CityTicket,2,9022,0.3835374992277625,2
+Bronx,Metro-North Railroad,MNR_1WN,Woodlawn,2,Standard CityTicket,1,2175,0.4243940206296312,1
+Queens,Long Island Rail Road,LIRR_BDY,Broadway,3,Standard CityTicket,7,17961,0.3366843467201139,7
+Queens,Long Island Rail Road,LIRR_HOL,Hollis,3,Standard CityTicket,7,15409,0.32588452448724414,7
+Queens,Long Island Rail Road,LIRR_MHL,Murray Hill,3,Standard CityTicket,7,17518,0.2966938337770494,7
+Queens,Long Island Rail Road,LIRR_SAB,St. Albans,3,Standard CityTicket,7,14255,0.3700457162329922,6
+Queens,Long Island Rail Road,LIRR_BSD,Bayside,3,Standard CityTicket,6,17301,0.362936393391169,6
+Queens,Long Island Rail Road,LIRR_ADL,Auburndale,3,Standard CityTicket,5,13763,0.36267931607282194,5
+Queens,Long Island Rail Road,LIRR_LMR,Locust Manor,3,Standard CityTicket,5,23438,0.3198408758519584,5
+Queens,Long Island Rail Road,LIRR_LTN,Laurelton,3,Standard CityTicket,5,16976,0.3063901471569211,5
+Queens,Long Island Rail Road,LIRR_QVG,Queens Village,3,Standard CityTicket,5,13473,0.29516408660455234,5
+Queens,Long Island Rail Road,LIRR_ROS,Rosedale,3,Standard CityTicket,3,10555,0.36195578745440776,3
+Queens,Long Island Rail Road,LIRR_FLS,Flushing Main Street,3,Standard CityTicket,2,10192,0.49012348265225475,2
+Queens,Long Island Rail Road,LIRR_LNK,Little Neck,3,Standard CityTicket,2,7223,0.3586225181828562,2
+Queens,Long Island Rail Road,LIRR_BRS,Bellerose,4,Outside CityTicket coverage,1,4843,0.43280783526160166,1
+Queens,Long Island Rail Road,LIRR_JAM,Jamaica,3,Standard CityTicket,1,2599,0.470334067936011,1

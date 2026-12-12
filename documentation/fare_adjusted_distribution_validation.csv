@@ -1,0 +1,15 @@
+housing,scenario_id,score_count_match,total_count_match,transition_count_match
+Shared housing,S0,TRUE,TRUE,TRUE
+Shared housing,S1,TRUE,TRUE,TRUE
+Shared housing,S2,TRUE,TRUE,TRUE
+Shared housing,S3,TRUE,TRUE,TRUE
+Shared housing,S4,TRUE,TRUE,TRUE
+Shared housing,S5,TRUE,TRUE,TRUE
+Shared housing,S6,TRUE,TRUE,TRUE
+Solo housing,S0,TRUE,TRUE,TRUE
+Solo housing,S1,TRUE,TRUE,TRUE
+Solo housing,S2,TRUE,TRUE,TRUE
+Solo housing,S3,TRUE,TRUE,TRUE
+Solo housing,S4,TRUE,TRUE,TRUE
+Solo housing,S5,TRUE,TRUE,TRUE
+Solo housing,S6,TRUE,TRUE,TRUE

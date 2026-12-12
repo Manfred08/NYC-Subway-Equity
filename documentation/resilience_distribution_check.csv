@@ -1,0 +1,15 @@
+housing,scenario_id,census_tracts,total_percentage
+Shared housing,S0,76,100
+Shared housing,S1,76,100.00000000000001
+Shared housing,S2,76,100
+Shared housing,S3,76,100
+Shared housing,S4,76,100
+Shared housing,S5,76,100
+Shared housing,S6,76,100
+Solo housing,S0,76,100
+Solo housing,S1,76,99.99999999999999
+Solo housing,S2,76,100
+Solo housing,S3,76,99.99999999999999
+Solo housing,S4,76,100
+Solo housing,S5,76,100
+Solo housing,S6,76,100

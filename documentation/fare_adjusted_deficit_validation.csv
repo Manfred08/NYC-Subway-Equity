@@ -1,0 +1,15 @@
+housing,scenario_id,calculated_deficit_tracts,calculated_new_deficit_tracts,scenario_deficit_tracts,newly_deficit_tracts,deficit_count_match,new_deficit_count_match
+Shared housing,S0,8,0,8,0,TRUE,TRUE
+Shared housing,S1,8,0,8,0,TRUE,TRUE
+Shared housing,S2,13,5,13,5,TRUE,TRUE
+Shared housing,S3,8,0,8,0,TRUE,TRUE
+Shared housing,S4,13,5,13,5,TRUE,TRUE
+Shared housing,S5,15,7,15,7,TRUE,TRUE
+Shared housing,S6,13,5,13,5,TRUE,TRUE
+Solo housing,S0,36,0,36,0,TRUE,TRUE
+Solo housing,S1,45,9,45,9,TRUE,TRUE
+Solo housing,S2,47,11,47,11,TRUE,TRUE
+Solo housing,S3,43,7,43,7,TRUE,TRUE
+Solo housing,S4,50,14,50,14,TRUE,TRUE
+Solo housing,S5,54,18,54,18,TRUE,TRUE
+Solo housing,S6,48,12,48,12,TRUE,TRUE

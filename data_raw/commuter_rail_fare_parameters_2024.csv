@@ -1,0 +1,6 @@
+scenario,commuter_rail_fare,subway_fare,fare_year,commuting_days,monthly_trips,one_way_fare,monthly_fare,annual_fare,additional_monthly_fare,additional_miscellaneous,additional_monthly_expenditure,fare_ratio,fare_increase_pct
+Subway only,0,2.9,2024,22,44,2.9,127.6,1531.1999999999998,0,0,0,1,0
+CityTicket off-peak,5,0,2024,22,44,5,220,2640,92.4,0,92.4,1.7241379310344829,72.41379310344828
+CityTicket peak,7,0,2024,22,44,7,308,3696,180.4,0,180.4,2.413793103448276,141.3793103448276
+CityTicket off-peak and subway,5,2.9,2024,22,44,7.9,347.6,4171.200000000001,220.00000000000003,0,220.00000000000003,2.724137931034483,172.4137931034483
+CityTicket peak and subway,7,2.9,2024,22,44,9.9,435.6,5227.200000000001,308,0,308,3.4137931034482762,241.37931034482762

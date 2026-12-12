@@ -1,0 +1,19 @@
+geoid,case_label,housing,scenario_records,applied_fare_scenarios,newly_covered,baseline_residual_difference,scenario_count_match,fare_application_match,baseline_match
+36005038700,Belmont - Tract 387,Shared housing,7,6,TRUE,0,TRUE,TRUE,TRUE
+36005038700,Belmont - Tract 387,Solo housing,7,6,TRUE,0,TRUE,TRUE,TRUE
+36005038900,Belmont - Tract 389,Shared housing,7,6,TRUE,0,TRUE,TRUE,TRUE
+36005038900,Belmont - Tract 389,Solo housing,7,6,TRUE,0,TRUE,TRUE,TRUE
+36081015200,South Richmond Hill - Tract 152,Shared housing,7,6,TRUE,4.547473508864641e-13,TRUE,TRUE,TRUE
+36081015200,South Richmond Hill - Tract 152,Solo housing,7,6,TRUE,4.547473508864641e-13,TRUE,TRUE,TRUE
+36081029400,Springfield Gardens - Tract 294,Shared housing,7,0,FALSE,0,TRUE,TRUE,TRUE
+36081029400,Springfield Gardens - Tract 294,Solo housing,7,0,FALSE,0,TRUE,TRUE,TRUE
+36081063800,Rosedale - Tract 638,Shared housing,7,6,TRUE,0,TRUE,TRUE,TRUE
+36081063800,Rosedale - Tract 638,Solo housing,7,6,TRUE,0,TRUE,TRUE,TRUE
+36081065401,Rosedale - Tract 654.01,Shared housing,7,6,TRUE,0,TRUE,TRUE,TRUE
+36081065401,Rosedale - Tract 654.01,Solo housing,7,6,TRUE,0,TRUE,TRUE,TRUE
+36081066401,Rosedale - Tract 664.01,Shared housing,7,0,FALSE,0,TRUE,TRUE,TRUE
+36081066401,Rosedale - Tract 664.01,Solo housing,7,0,FALSE,0,TRUE,TRUE,TRUE
+36081068200,Laurelton - Tract 682,Shared housing,7,6,TRUE,0,TRUE,TRUE,TRUE
+36081068200,Laurelton - Tract 682,Solo housing,7,6,TRUE,0,TRUE,TRUE,TRUE
+36081161700,Bellerose - Tract 1617,Shared housing,7,6,TRUE,0,TRUE,TRUE,TRUE
+36081161700,Bellerose - Tract 1617,Solo housing,7,6,TRUE,0,TRUE,TRUE,TRUE

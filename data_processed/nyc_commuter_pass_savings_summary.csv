@@ -1,0 +1,4 @@
+nearest_commuter_mode,nearest_commuter_zone,monthly_pass_fare,monthly_offpeak_tickets,monthly_peak_tickets,census_tracts,population,savings_vs_offpeak,savings_vs_peak,savings_vs_offpeak_pct,savings_vs_peak_pct,offpeak_break_even_trips,peak_break_even_trips
+Long Island Rail Road,3,198,220,308,62,180663,22,110,10,35.714285714285715,40,29
+Long Island Rail Road,4,253,429,572,1,4843,176,319,41.02564102564102,55.769230769230774,26,20
+Metro-North Railroad,2,180,220,308,14,46861,40,128,18.181818181818183,41.55844155844156,36,26

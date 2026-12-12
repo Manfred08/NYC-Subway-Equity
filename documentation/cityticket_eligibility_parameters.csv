@@ -1,0 +1,11 @@
+parameter,value
+Reference year,2024
+Eligibility method,Station name matching and targeted station ID verification
+Destination assumption,Qualifying NYC destination on the same railroad
+Far Rockaway,Special ticket with equivalent discounted fares
+Unconfirmed stations,No unresolved station classifications among newly covered tracts
+Journey eligibility,Conditional on actual origin destination and ticket restrictions
+Station inventory,Supplementary commuter rail station dataset
+Broadway correction,Eligible NYC Zone 3 station
+Bellerose correction,Zone 4 station outside standard CityTicket coverage
+Eligibility interpretation,"Conditional on a qualifying journey, not station proximity alone"

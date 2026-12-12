@@ -1,0 +1,7 @@
+indicator,comparison_status,n
+Air Heat Index,Agreement,194
+Air Heat Index,Unavailable,1
+Air temperature,Agreement,194
+Air temperature,Unavailable,1
+Surface temperature,Agreement,194
+Surface temperature,Unavailable,1

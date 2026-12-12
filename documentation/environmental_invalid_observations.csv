@@ -1,0 +1,35 @@
+ntacode,ntaname,boroname,variable,raw_value,numeric_value,issue
+BK40,Windsor Terrace,Brooklyn,at_20220509,-5.33107E+34,-533107e29,Physically implausible temperature
+BK58,Flatlands,Brooklyn,at_20220509,-2.81411E+34,-281411e29,Physically implausible temperature
+MN27,Chinatown,Manhattan,at_20220509,#NAME?,NA,Non-numeric value
+MN27,Chinatown,Manhattan,ahi_20220509,inf,Inf,Infinite value
+BX13,Co-op City,Bronx,at_20220509,#NAME?,NA,Non-numeric value
+BX13,Co-op City,Bronx,ahi_20220509,49046172764273401263624931696967680.00,490461727642734e20,Physically implausible temperature
+BK31,Bay Ridge,Brooklyn,at_20220509,#NAME?,NA,Non-numeric value
+BK68,Fort Greene,Brooklyn,at_20220509,-1.32767E+35,-132767e30,Physically implausible temperature
+BK19,Brighton Beach,Brooklyn,at_20220509,#NAME?,NA,Non-numeric value
+BK37,Park Slope-Gowanus,Brooklyn,ahi_20220509,inf,Inf,Infinite value
+MN11,Central Harlem South,Manhattan,at_20220509,#NAME?,NA,Non-numeric value
+MN11,Central Harlem South,Manhattan,at_20220619,#NAME?,NA,Non-numeric value
+MN11,Central Harlem South,Manhattan,ahi_20220619,inf,Inf,Infinite value
+SI11,Charleston-Richmond Valley-Tottenville,Staten Island,at_20220509,#NAME?,NA,Non-numeric value
+SI11,Charleston-Richmond Valley-Tottenville,Staten Island,ahi_20220509,inf,Inf,Infinite value
+SI99,park-cemetery-etc-Staten Island,Staten Island,ahi_20230731,inf,Inf,Infinite value
+SI24,Todt Hill-Emerson Hill-Heartland Village-Lighthouse Hill,Staten Island,ahi_20160625,inf,Inf,Infinite value
+QN57,Lindenwood-Howard Beach,Queens,ahi_20220619,inf,Inf,Infinite value
+BX41,Mount Hope,Bronx,at_20220509,#NAME?,NA,Non-numeric value
+SI54,Great Kills,Staten Island,at_20220509,#NAME?,NA,Non-numeric value
+SI54,Great Kills,Staten Island,ahi_20220509,inf,Inf,Infinite value
+BX52,Schuylerville-Throgs Neck-Edgewater Park,Bronx,at_20220509,#NAME?,NA,Non-numeric value
+BX03,Eastchester-Edenwald-Baychester,Bronx,at_20220509,#NAME?,NA,Non-numeric value
+BX03,Eastchester-Edenwald-Baychester,Bronx,ahi_20220509,inf,Inf,Infinite value
+BX09,Soundview-Castle Hill-Clason Point-Harding Park,Bronx,at_20220509,#NAME?,NA,Non-numeric value
+BX09,Soundview-Castle Hill-Clason Point-Harding Park,Bronx,ahi_20220509,inf,Inf,Infinite value
+BX99,park-cemetery-etc-Bronx,Bronx,at_20220509,#NAME?,NA,Non-numeric value
+BX99,park-cemetery-etc-Bronx,Bronx,ahi_20220509,74022698855455485555398758451118080.00,7402269885545549e19,Physically implausible temperature
+BK33,Carroll Gardens-Columbia Street-Red Hook,Brooklyn,at_20220509,#NAME?,NA,Non-numeric value
+BK72,Williamsburg,Brooklyn,at_20220509,#NAME?,NA,Non-numeric value
+BK72,Williamsburg,Brooklyn,ahi_20220509,inf,Inf,Infinite value
+BK72,Williamsburg,Brooklyn,ahi_20220619,inf,Inf,Infinite value
+QN17,Forest Hills,Queens,at_20220509,#NAME?,NA,Non-numeric value
+QN17,Forest Hills,Queens,ahi_20220509,inf,Inf,Infinite value

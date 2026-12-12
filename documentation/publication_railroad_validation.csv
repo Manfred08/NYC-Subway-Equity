@@ -1,0 +1,15 @@
+housing,scenario_id,railroad_tracts,railroad_valid_budgets,railroad_deficit_tracts,railroad_offset_tracts,railroad_offset_population,total_tracts,valid_budget_tracts,financial_deficit_tracts,geographic_benefits_offset,population_benefits_offset,tract_count_match,budget_count_match,deficit_count_match,offset_count_match,offset_population_match
+Shared housing,S0,77,76,8,0,0,77,76,8,0,0,TRUE,TRUE,TRUE,TRUE,TRUE
+Shared housing,S1,77,76,8,0,0,77,76,8,0,0,TRUE,TRUE,TRUE,TRUE,TRUE
+Shared housing,S2,77,76,13,5,17997,77,76,13,5,17997,TRUE,TRUE,TRUE,TRUE,TRUE
+Shared housing,S3,77,76,8,0,0,77,76,8,0,0,TRUE,TRUE,TRUE,TRUE,TRUE
+Shared housing,S4,77,76,13,5,17997,77,76,13,5,17997,TRUE,TRUE,TRUE,TRUE,TRUE
+Shared housing,S5,77,76,15,7,24001,77,76,15,7,24001,TRUE,TRUE,TRUE,TRUE,TRUE
+Shared housing,S6,77,76,13,5,17997,77,76,13,5,17997,TRUE,TRUE,TRUE,TRUE,TRUE
+Solo housing,S0,77,76,36,0,0,77,76,36,0,0,TRUE,TRUE,TRUE,TRUE,TRUE
+Solo housing,S1,77,76,45,9,29641,77,76,45,9,29641,TRUE,TRUE,TRUE,TRUE,TRUE
+Solo housing,S2,77,76,47,11,38156,77,76,47,11,38156,TRUE,TRUE,TRUE,TRUE,TRUE
+Solo housing,S3,77,76,43,7,19722,77,76,43,7,19722,TRUE,TRUE,TRUE,TRUE,TRUE
+Solo housing,S4,77,76,50,14,49729,77,76,50,14,49729,TRUE,TRUE,TRUE,TRUE,TRUE
+Solo housing,S5,77,76,54,18,62783,77,76,54,18,62783,TRUE,TRUE,TRUE,TRUE,TRUE
+Solo housing,S6,77,76,48,12,42084,77,76,48,12,42084,TRUE,TRUE,TRUE,TRUE,TRUE

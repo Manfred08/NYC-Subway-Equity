@@ -1,0 +1,12 @@
+layer,features,attribute_fields,epsg,valid_geometries,empty_geometries,geometry_type
+census_tracts_affordability,2325,544,2263,2325,0,MULTIPOLYGON
+commuter_only_tracts,77,544,2263,77,0,MULTIPOLYGON
+commuter_offset_solo_s3,7,544,2263,7,0,MULTIPOLYGON
+commuter_offset_solo_s6,12,544,2263,12,0,MULTIPOLYGON
+commuter_offset_shared_s6,5,544,2263,5,0,MULTIPOLYGON
+rail_entrances,2072,24,2263,2072,0,POINT
+commuter_rail_stations,238,13,2263,238,0,POINT
+commuter_rail_eligible_stations,233,16,2263,233,0,POINT
+commuter_rail_branches,20,6,2263,20,0,MULTILINESTRING
+expanded_rail_access_points,2305,5,2263,2305,0,POINT
+tract_representative_points,2325,1,2263,2325,0,POINT

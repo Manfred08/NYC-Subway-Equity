@@ -1,0 +1,22 @@
+nearest_commuter_mode,nearest_commuter_zone,scenario_id,scenario,census_tracts,population,monthly_transportation_cost,annualized_transportation_cost,additional_monthly_cost,transportation_cost_increase_pct
+Long Island Rail Road,3,S0,Subway baseline,62,180663,127.6,1531.1999999999998,0,0
+Long Island Rail Road,3,S1,Off-peak tickets,62,180663,220,2640,92.4,72.41379310344828
+Long Island Rail Road,3,S2,Peak tickets,62,180663,308,3696,180.4,141.3793103448276
+Long Island Rail Road,3,S3,Monthly pass,62,180663,198,2376,70.4,55.172413793103445
+Long Island Rail Road,3,S4,Off-peak tickets and subway,62,180663,347.6,4171.200000000001,220.00000000000003,172.4137931034483
+Long Island Rail Road,3,S5,Peak tickets and subway,62,180663,435.6,5227.200000000001,308,241.37931034482762
+Long Island Rail Road,3,S6,Monthly pass and subway,62,180663,325.6,3907.2000000000003,198.00000000000003,155.17241379310346
+Long Island Rail Road,4,S0,Subway baseline,1,4843,127.6,1531.1999999999998,0,0
+Long Island Rail Road,4,S1,Off-peak tickets,1,4843,429,5148,301.4,236.20689655172416
+Long Island Rail Road,4,S2,Peak tickets,1,4843,572,6864,444.4,348.2758620689656
+Long Island Rail Road,4,S3,Monthly pass,1,4843,253,3036,125.4,98.27586206896552
+Long Island Rail Road,4,S4,Off-peak tickets and subway,1,4843,556.6,6679.200000000001,429,336.2068965517242
+Long Island Rail Road,4,S5,Peak tickets and subway,1,4843,699.6,8395.2,572,448.2758620689656
+Long Island Rail Road,4,S6,Monthly pass and subway,1,4843,380.6,4567.200000000001,253.00000000000003,198.27586206896558
+Metro-North Railroad,2,S0,Subway baseline,14,46861,127.6,1531.1999999999998,0,0
+Metro-North Railroad,2,S1,Off-peak tickets,14,46861,220,2640,92.4,72.41379310344828
+Metro-North Railroad,2,S2,Peak tickets,14,46861,308,3696,180.4,141.3793103448276
+Metro-North Railroad,2,S3,Monthly pass,14,46861,180,2160,52.400000000000006,41.06583072100314
+Metro-North Railroad,2,S4,Off-peak tickets and subway,14,46861,347.6,4171.200000000001,220.00000000000003,172.4137931034483
+Metro-North Railroad,2,S5,Peak tickets and subway,14,46861,435.6,5227.200000000001,308,241.37931034482762
+Metro-North Railroad,2,S6,Monthly pass and subway,14,46861,307.6,3691.2000000000003,180.00000000000003,141.06583072100318

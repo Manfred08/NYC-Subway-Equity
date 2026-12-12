@@ -1,0 +1,9 @@
+geoid,initial_status,initial_eligibility,boroname,ntaname,population,nearest_commuter_station,revised_status,revised_eligibility
+36081114700,Not confirmed,FALSE,Queens,Murray Hill-Broadway Flushing,1854,Broadway,Standard CityTicket,TRUE
+36081117100,Not confirmed,FALSE,Queens,Murray Hill-Broadway Flushing,2525,Broadway,Standard CityTicket,TRUE
+36081117500,Not confirmed,FALSE,Queens,Murray Hill-Broadway Flushing,4464,Broadway,Standard CityTicket,TRUE
+36081118500,Not confirmed,FALSE,Queens,East Flushing,1999,Broadway,Standard CityTicket,TRUE
+36081119100,Not confirmed,FALSE,Queens,East Flushing,3222,Broadway,Standard CityTicket,TRUE
+36081119300,Not confirmed,FALSE,Queens,East Flushing,2534,Broadway,Standard CityTicket,TRUE
+36081119500,Not confirmed,FALSE,Queens,East Flushing,1363,Broadway,Standard CityTicket,TRUE
+36081161700,Not confirmed,FALSE,Queens,Bellerose,4843,Bellerose,Outside CityTicket coverage,FALSE

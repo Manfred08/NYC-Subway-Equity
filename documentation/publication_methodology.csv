@@ -1,0 +1,26 @@
+topic,interpretation
+Geographic accessibility,Straight-line distance from census tract representative points to rail access locations.
+Original rail network,NYC Subway and Staten Island Railway entry-permitted entrance records.
+Expanded rail network,Original rail entrances plus eligible LIRR and Metro-North station locations.
+Accessibility threshold,Half-mile proximity threshold; not actual walking distance.
+Newly covered tracts,Tracts beyond half a mile from the original network but within half a mile of commuter rail.
+Financial model,Illustrative single-adult budget using tract median personal earnings and modeled essential expenditures.
+Solo housing,Single adult paying the full tract median gross rent.
+Shared housing,Single adult paying half the tract median gross rent.
+Transportation expenditure,Illustrative 2024 fare scenarios based on 44 monthly one-way trips.
+Monthly rail pass,Modeled commuter rail monthly pass to the assumed destination fare zone.
+Fare adjustment,Commuter rail costs applied only to the 77 newly covered census tracts.
+Subway baseline,Original subway expenditure retained as a counterfactual comparison.
+Potential savings,Positive residual income after modeled essential expenditure; not observed savings.
+Financial resilience,"Researcher-defined potential savings thresholds of 5%, 10% and 20% of net earnings."
+Additional income,Additional after-tax income needed to meet a financial target with expenditures held constant.
+Environmental disadvantage,Reliable assignment of Heat Vulnerability Index scores four or five.
+Surface temperature,"Tract-average raster-derived surface temperature for September 2, 2023; not personal heat exposure."
+Cumulative disadvantage,"Unweighted count of environmental, geographic and financial disadvantage indicators."
+Geographic benefit offset,New modeled financial disadvantage counterbalances a reduction in geographic disadvantage.
+Population,Residents living in classified census tracts; not counts of individually affected residents.
+Case studies,Purposively selected examples illustrating different analytical outcomes; not representative samples.
+Missing data,Missing financial or environmental indicators remain missing rather than being classified as zero.
+Annualized expenditure,Monthly modeled costs multiplied by twelve; not observed annual expenditure.
+Historical fare verification,Historical commuter rail fare assumptions require independent verification before publication.
+Environmental quality limitation,Published NTA environmental attributes were withheld where geographic attribution could not be established.

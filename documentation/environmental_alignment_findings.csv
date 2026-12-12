@@ -1,0 +1,4 @@
+indicator,row_offset_best_tested_alignment,row_offset_original,comparable_units_best_tested_alignment,comparable_units_original,mean_absolute_error_best_tested_alignment,mean_absolute_error_original,root_mean_squared_error_best_tested_alignment,root_mean_squared_error_original,pearson_correlation_best_tested_alignment,pearson_correlation_original,mae_reduction_pct
+Air Heat Index,-1,0,194,194,0.016648085150766875,2.5756081873348218,0.02368923437687508,3.670146148448129,0.9999692710175371,0.2397249830946146,99.35362508813913
+Air temperature,-1,0,194,194,0.00867295858967362,1.2735807396391519,0.011619319958083933,1.6873608254955086,0.9999628450441861,0.216527988204063,99.31900991278096
+Surface temperature,-1,0,194,194,0.006942861280413448,2.4841288912345068,0.010083800859918352,3.432797449156458,0.9999932959602836,0.17276432445913067,99.72051123011725

@@ -1,0 +1,13 @@
+file_path,file_name,exists,size_mb,github_size_limit
+data_raw/mta_commuter_rail_stations.csv,mta_commuter_rail_stations.csv,TRUE,0.04,Within limit
+data_raw/mta_commuter_rail_branches.csv,mta_commuter_rail_branches.csv,TRUE,4.6,Within limit
+data_raw/mta_commuter_rail_branches.kml,mta_commuter_rail_branches.kml,TRUE,4.62,Within limit
+data_raw/nyc_outdoor_heat_index.csv,nyc_outdoor_heat_index.csv,TRUE,0.01,Within limit
+data_raw/nyc_surface_temperature_20230902.geotiff,nyc_surface_temperature_20230902.geotiff,TRUE,13.43,Within limit
+data_raw/nyc_air_temperature_20230902.tif,nyc_air_temperature_20230902.tif,TRUE,10.49,Within limit
+data_raw/nyc_air_heat_index_20230902.tif,nyc_air_heat_index_20230902.tif,TRUE,9.73,Within limit
+data_raw/nyc_cool_roof_2020.tif,nyc_cool_roof_2020.tif,TRUE,41.4,Within limit
+data_raw/nyc_tree_canopy.tif,nyc_tree_canopy.tif,TRUE,5853.2,Exceeds limit
+data_raw/nyc_nta_environmental_indicators.csv,nyc_nta_environmental_indicators.csv,TRUE,0.1,Within limit
+data_raw/nyc_nta_environmental.gpkg,nyc_nta_environmental.gpkg,TRUE,2.01,Within limit
+references/nyc_urban_heat_data_dictionary.xlsx,nyc_urban_heat_data_dictionary.xlsx,TRUE,0.01,Within limit

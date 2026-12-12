@@ -1,0 +1,17 @@
+parameter,definition
+Income basis,Monthly modeled after-tax personal earnings
+Budget balance requirement,Maximum of zero and negative monthly residual
+Savings rate targets,"5%, 10% and 20% of adjusted after-tax income"
+Additional income formula,Maximum of zero and (target rate times current net income minus current residual) divided by (1 minus target rate)
+Essential expenditures,Held constant when estimating additional income
+Potential savings,Nonnegative residual after modeled essential expenditures
+Savings loss,Baseline potential savings minus scenario potential savings
+New financial deficit,Nonnegative baseline residual and negative scenario residual
+Existing financial deficit,Negative residual under the subway baseline
+Conditional income requirements,Summaries restricted to budgets requiring positive additional income
+Annualized requirements,Monthly requirements multiplied by twelve
+Population interpretation,"Population residing in classified census tracts, not individuals experiencing the modeled outcome"
+Savings threshold interpretation,"Researcher-defined analytical thresholds, not official financial adequacy standards"
+Income interpretation,"Additional net income, not additional gross salary"
+Missing financial data,Excluded from valid-budget summaries and retained in tract-level datasets
+Baseline integration,Overlapping baseline fields removed before joining standardized subway baseline values

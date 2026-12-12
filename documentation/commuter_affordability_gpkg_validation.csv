@@ -1,0 +1,12 @@
+layer,expected_features,actual_features,expected_columns,actual_columns,epsg,crs_matches,valid_geometries,empty_geometries
+census_tracts_affordability,2325,2325,545,545,2263,TRUE,2325,0
+commuter_only_tracts,77,77,545,545,2263,TRUE,77,0
+commuter_offset_solo_s3,7,7,545,545,2263,TRUE,7,0
+commuter_offset_solo_s6,12,12,545,545,2263,TRUE,12,0
+commuter_offset_shared_s6,5,5,545,545,2263,TRUE,5,0
+rail_entrances,2072,2072,25,25,2263,TRUE,2072,0
+commuter_rail_stations,238,238,14,14,2263,TRUE,238,0
+commuter_rail_eligible_stations,233,233,17,17,2263,TRUE,233,0
+commuter_rail_branches,20,20,7,7,2263,TRUE,20,0
+expanded_rail_access_points,2305,2305,6,6,2263,TRUE,2305,0
+tract_representative_points,2325,2325,2,2,2263,TRUE,2325,0

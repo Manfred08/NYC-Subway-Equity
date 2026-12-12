@@ -1,0 +1,15 @@
+housing,scenario_id,scenario,complete_tracts,geographic_benefits_offset,net_improvement_tracts,population_complete,population_benefits_offset,population_net_improvement,offset_tract_pct,improvement_tract_pct,offset_population_pct,improvement_population_pct,publication_label,display_order
+Shared housing,S0,Subway baseline,76,0,76,231922,0,231922,0,100,0,100,Subway baseline,1
+Shared housing,S3,Monthly pass,76,0,76,231922,0,231922,0,100,0,100,Monthly rail pass,2
+Shared housing,S1,Off-peak tickets,76,0,76,231922,0,231922,0,100,0,100,Off-peak rail tickets,3
+Shared housing,S2,Peak tickets,76,5,71,231922,17997,213925,6.578947368421052,93.42105263157895,7.7599365303852155,92.24006346961478,Peak rail tickets,4
+Shared housing,S6,Monthly pass and subway,76,5,71,231922,17997,213925,6.578947368421052,93.42105263157895,7.7599365303852155,92.24006346961478,Monthly rail pass + subway,5
+Shared housing,S4,Off-peak tickets and subway,76,5,71,231922,17997,213925,6.578947368421052,93.42105263157895,7.7599365303852155,92.24006346961478,Off-peak rail tickets + subway,6
+Shared housing,S5,Peak tickets and subway,76,7,69,231922,24001,207921,9.210526315789473,90.78947368421053,10.348737937754935,89.65126206224507,Peak rail tickets + subway,7
+Solo housing,S0,Subway baseline,76,0,76,231922,0,231922,0,100,0,100,Subway baseline,1
+Solo housing,S3,Monthly pass,76,7,69,231922,19722,212200,9.210526315789473,90.78947368421053,8.503721078638508,91.4962789213615,Monthly rail pass,2
+Solo housing,S1,Off-peak tickets,76,9,67,231922,29641,202281,11.842105263157894,88.1578947368421,12.780590025957004,87.21940997404299,Off-peak rail tickets,3
+Solo housing,S2,Peak tickets,76,11,65,231922,38156,193766,14.473684210526317,85.52631578947368,16.452083027914558,83.54791697208545,Peak rail tickets,4
+Solo housing,S6,Monthly pass and subway,76,12,64,231922,42084,189838,15.789473684210526,84.21052631578947,18.145755900690748,81.85424409930924,Monthly rail pass + subway,5
+Solo housing,S4,Off-peak tickets and subway,76,14,62,231922,49729,182193,18.421052631578945,81.57894736842105,21.442122782659688,78.5578772173403,Off-peak rail tickets + subway,6
+Solo housing,S5,Peak tickets and subway,76,18,58,231922,62783,169139,23.684210526315788,76.31578947368422,27.070739300281993,72.92926069971801,Peak rail tickets + subway,7

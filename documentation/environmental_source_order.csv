@@ -1,0 +1,196 @@
+gpkg_row,environmental_nta_code,gpkg_nta_name,csv_row,csv_nta_name,row_difference,name_match
+1,BK43,Midwood,1,Midwood,0,TRUE
+2,BK75,Bedford,2,Bedford,0,TRUE
+3,BX40,Fordham South,3,Fordham South,0,TRUE
+4,BK88,Borough Park,4,Borough Park,0,TRUE
+5,BK96,Rugby-Remsen Village,5,Rugby-Remsen Village,0,TRUE
+6,QN52,East Flushing,6,East Flushing,0,TRUE
+7,QN53,Woodhaven,7,Woodhaven,0,TRUE
+8,BK44,Madison,8,Madison,0,TRUE
+9,QN48,Auburndale,9,Auburndale,0,TRUE
+10,BX44,Williamsbridge-Olinville,10,Williamsbridge-Olinville,0,TRUE
+11,QN51,Murray Hill,11,Murray Hill,0,TRUE
+12,QN27,East Elmhurst,12,East Elmhurst,0,TRUE
+13,BK81,Brownsville,13,Brownsville,0,TRUE
+14,BK85,East New York (Pennsylvania Ave),14,East New York (Pennsylvania Ave),0,TRUE
+15,BK41,Kensington-Ocean Parkway,15,Kensington-Ocean Parkway,0,TRUE
+16,BX46,Parkchester,16,Parkchester,0,TRUE
+17,BK95,Erasmus,17,Erasmus,0,TRUE
+18,QN33,Cambria Heights,18,Cambria Heights,0,TRUE
+19,BK91,East Flatbush-Farragut,19,East Flatbush-Farragut,0,TRUE
+20,BK46,Ocean Parkway South,20,Ocean Parkway South,0,TRUE
+21,BK93,Starrett City,21,Starrett City,0,TRUE
+22,BX35,Morrisania-Melrose,22,Morrisania-Melrose,0,TRUE
+23,QN29,Elmhurst,23,Elmhurst,0,TRUE
+24,MN22,East Village,24,East Village,0,TRUE
+25,QN44,Glen Oaks-Floral Park-New Hyde Park,25,Glen Oaks-Floral Park-New Hyde Park,0,TRUE
+26,BX33,Longwood,26,Longwood,0,TRUE
+27,MN32,Yorkville,27,Yorkville,0,TRUE
+28,MN40,Upper East Side-Carnegie Hill,28,Upper East Side-Carnegie Hill,0,TRUE
+29,BK40,Windsor Terrace,29,Windsor Terrace,0,TRUE
+30,QN12,Hammels-Arverne-Edgemere,30,Hammels-Arverne-Edgemere,0,TRUE
+31,BX98,Rikers Island,31,Rikers Island,0,TRUE
+32,BX27,Hunts Point,32,Hunts Point,0,TRUE
+33,QN28,Jackson Heights,33,Jackson Heights,0,TRUE
+34,BK27,Bath Beach,34,Bath Beach,0,TRUE
+35,SI36,Old Town-Dongan Hills-South Beach,35,Old Town-Dongan Hills-South Beach,0,TRUE
+36,BK42,Flatbush,36,Flatbush,0,TRUE
+37,BX34,Melrose South-Mott Haven North,37,Melrose South-Mott Haven North,0,TRUE
+38,BK79,Ocean Hill,38,Ocean Hill,0,TRUE
+39,MN09,Morningside Heights,39,Morningside Heights,0,TRUE
+40,BX55,Soundview-Bruckner,40,Soundview-Bruckner,0,TRUE
+41,BX31,Allerton-Pelham Gardens,41,Allerton-Pelham Gardens,0,TRUE
+42,QN06,Jamaica Estates-Holliswood,42,Jamaica Estates-Holliswood,0,TRUE
+43,QN07,Hollis,43,Hollis,0,TRUE
+44,BK58,Flatlands,44,Flatlands,0,TRUE
+45,BK82,East New York,45,East New York,0,TRUE
+46,BX30,Kingsbridge Heights,46,Kingsbridge Heights,0,TRUE
+47,QN02,Springfield Gardens North,47,Springfield Gardens North,0,TRUE
+48,BK50,Canarsie,48,Canarsie,0,TRUE
+49,BX43,Norwood,49,Norwood,0,TRUE
+50,MN06,Manhattanville,50,Manhattanville,0,TRUE
+51,MN23,West Village,51,West Village,0,TRUE
+52,SI14,Grasmere-Arrochar-Ft. Wadsworth,52,Grasmere-Arrochar-Ft. Wadsworth,0,TRUE
+53,QN34,Queens Village,53,Queens Village,0,TRUE
+54,MN27,Chinatown,54,Chinatown,0,TRUE
+55,BX10,Pelham Bay-Country Club-City Island,55,Pelham Bay-Country Club-City Island,0,TRUE
+56,BX62,Woodlawn-Wakefield,56,Woodlawn-Wakefield,0,TRUE
+57,QN71,Old Astoria,57,Old Astoria,0,TRUE
+58,QN70,Astoria,58,Astoria,0,TRUE
+59,MN50,Stuyvesant Town-Cooper Village,59,Stuyvesant Town-Cooper Village,0,TRUE
+60,BK30,Dyker Heights,60,Dyker Heights,0,TRUE
+61,BK28,Bensonhurst West,61,Bensonhurst West,0,TRUE
+62,SI22,West New Brighton-New Brighton-St. George,62,West New Brighton-New Brighton-St. George,0,TRUE
+63,SI35,New Brighton-Silver Lake,63,New Brighton-Silver Lake,0,TRUE
+64,SI07,Westerleigh,64,Westerleigh,0,TRUE
+65,BX36,University Heights-Morris Heights,65,University Heights-Morris Heights,0,TRUE
+66,QN46,Bayside-Bayside Hills,66,Bayside-Bayside Hills,0,TRUE
+67,BK61,Crown Heights North,67,Crown Heights North,0,TRUE
+68,BX14,East Concourse-Concourse Village,68,East Concourse-Concourse Village,0,TRUE
+69,QN26,North Corona,69,North Corona,0,TRUE
+70,BK83,Cypress Hills-City Line,70,Cypress Hills-City Line,0,TRUE
+71,QN37,Kew Gardens Hills,71,Kew Gardens Hills,0,TRUE
+72,QN38,Pomonok-Flushing Heights-Hillcrest,72,Pomonok-Flushing Heights-Hillcrest,0,TRUE
+73,BK73,North Side-South Side,73,North Side-South Side,0,TRUE
+74,MN28,Lower East Side,74,Lower East Side,0,TRUE
+75,BK76,Greenpoint,75,Greenpoint,0,TRUE
+76,BX29,Spuyten Duyvil-Kingsbridge,76,Spuyten Duyvil-Kingsbridge,0,TRUE
+77,BK34,Sunset Park East,77,Sunset Park East,0,TRUE
+78,MN01,Marble Hill-Inwood,78,Marble Hill-Inwood,0,TRUE
+79,BK25,Homecrest,79,Homecrest,0,TRUE
+80,MN35,Washington Heights North,80,Washington Heights North,0,TRUE
+81,QN72,Steinway,81,Steinway,0,TRUE
+82,BX39,Mott Haven-Port Morris,82,Mott Haven-Port Morris,0,TRUE
+83,BK23,West Brighton,83,West Brighton,0,TRUE
+84,MN03,Central Harlem North-Polo Grounds,84,Central Harlem North-Polo Grounds,0,TRUE
+85,QN68,Queensbridge-Ravenswood-Long Island City,85,Queensbridge-Ravenswood-Long Island City,0,TRUE
+86,SI45,New Dorp-Midland Beach,86,New Dorp-Midland Beach,0,TRUE
+87,BX28,Van Cortlandt Village,87,Van Cortlandt Village,0,TRUE
+88,BX13,Co-op City,88,Co-op City,0,TRUE
+89,BK31,Bay Ridge,89,Bay Ridge,0,TRUE
+90,BK32,Sunset Park West,90,Sunset Park West,0,TRUE
+91,BK68,Fort Greene,91,Fort Greene,0,TRUE
+92,MN24,SoHo-TriBeCa-Civic Center-Little Italy,92,SoHo-TriBeCa-Civic Center-Little Italy,0,TRUE
+93,MN25,Battery Park City-Lower Manhattan,93,Battery Park City-Lower Manhattan,0,TRUE
+94,MN15,Clinton,94,Clinton,0,TRUE
+95,BK64,Prospect Heights,95,Prospect Heights,0,TRUE
+96,QN76,Baisley Park,96,Baisley Park,0,TRUE
+97,QN01,South Jamaica,97,South Jamaica,0,TRUE
+98,QN56,Ozone Park,98,Ozone Park,0,TRUE
+99,BK45,Georgetown-Marine Park-Bergen Beach-Mill Basin,99,Georgetown-Marine Park-Bergen Beach-Mill Basin,0,TRUE
+100,BK19,Brighton Beach,100,Brighton Beach,0,TRUE
+101,BK29,Bensonhurst East,101,Bensonhurst East,0,TRUE
+102,BX08,West Farms-Bronx River,102,West Farms-Bronx River,0,TRUE
+103,BK17,Sheepshead Bay-Gerritsen Beach-Manhattan Beach,103,Sheepshead Bay-Gerritsen Beach-Manhattan Beach,0,TRUE
+104,BX59,Westchester-Unionport,104,Westchester-Unionport,0,TRUE
+105,SI25,Oakwood-Oakwood Beach,105,Oakwood-Oakwood Beach,0,TRUE
+106,SI08,Grymes Hill-Clifton-Fox Hills,106,Grymes Hill-Clifton-Fox Hills,0,TRUE
+107,BK37,Park Slope-Gowanus,107,Park Slope-Gowanus,0,TRUE
+108,SI37,Stapleton-Rosebank,108,Stapleton-Rosebank,0,TRUE
+109,QN41,Fresh Meadows-Utopia,109,Fresh Meadows-Utopia,0,TRUE
+110,QN43,Bellerose,110,Bellerose,0,TRUE
+111,BK35,Stuyvesant Heights,111,Stuyvesant Heights,0,TRUE
+112,BK90,East Williamsburg,112,East Williamsburg,0,TRUE
+113,QN20,Ridgewood,113,Ridgewood,0,TRUE
+114,MN33,East Harlem South,114,East Harlem South,0,TRUE
+115,QN18,Rego Park,115,Rego Park,0,TRUE
+116,MN34,East Harlem North,116,East Harlem North,0,TRUE
+117,BK77,Bushwick North,117,Bushwick North,0,TRUE
+118,BK78,Bushwick South,118,Bushwick South,0,TRUE
+119,MN11,Central Harlem South,119,Central Harlem South,0,TRUE
+120,QN23,College Point,120,College Point,0,TRUE
+121,MN17,Midtown-Midtown South,121,Midtown-Midtown South,0,TRUE
+122,QN19,Glendale,122,Glendale,0,TRUE
+123,SI11,Charleston-Richmond Valley-Tottenville,123,Charleston-Richmond Valley-Tottenville,0,TRUE
+124,SI99,park-cemetery-etc-Staten Island,124,park-cemetery-etc-Staten Island,0,TRUE
+125,SI05,New Springville-Bloomfield-Travis,125,New Springville-Bloomfield-Travis,0,TRUE
+126,SI24,Todt Hill-Emerson Hill-Heartland Village-Lighthouse Hill,126,Todt Hill-Emerson Hill-Heartland Village-Lighthouse Hill,0,TRUE
+127,QN55,South Ozone Park,127,South Ozone Park,0,TRUE
+128,QN57,Lindenwood-Howard Beach,128,Lindenwood-Howard Beach,0,TRUE
+129,BK60,Prospect Lefferts Gardens-Wingate,129,Prospect Lefferts Gardens-Wingate,0,TRUE
+130,MN20,Murray Hill-Kips Bay,130,Murray Hill-Kips Bay,0,TRUE
+131,SI12,Mariner's Harbor-Arlington-Port Ivory-Graniteville,131,Mariner's Harbor-Arlington-Port Ivory-Graniteville,0,TRUE
+132,BK63,Crown Heights South,132,Crown Heights South,0,TRUE
+133,BK09,Brooklyn Heights-Cobble Hill,133,Brooklyn Heights-Cobble Hill,0,TRUE
+134,SI28,Port Richmond,134,Port Richmond,0,TRUE
+135,QN31,Hunters Point-Sunnyside-West Maspeth,135,Hunters Point-Sunnyside-West Maspeth,0,TRUE
+136,BX01,Claremont-Bathgate,136,Claremont-Bathgate,0,TRUE
+137,BX37,Van Nest-Morris Park-Westchester Square,137,Van Nest-Morris Park-Westchester Square,0,TRUE
+138,BX49,Pelham Parkway,138,Pelham Parkway,0,TRUE
+139,BX41,Mount Hope,139,Mount Hope,0,TRUE
+140,QN47,Ft. Totten-Bay Terrace-Clearview,140,Ft. Totten-Bay Terrace-Clearview,0,TRUE
+141,QN49,Whitestone,141,Whitestone,0,TRUE
+142,MN19,Turtle Bay-East Midtown,142,Turtle Bay-East Midtown,0,TRUE
+143,MN31,Lenox Hill-Roosevelt Island,143,Lenox Hill-Roosevelt Island,0,TRUE
+144,QN50,Elmhurst-Maspeth,144,Elmhurst-Maspeth,0,TRUE
+145,QN63,Woodside,145,Woodside,0,TRUE
+146,QN08,St. Albans,146,St. Albans,0,TRUE
+147,QN66,Laurelton,147,Laurelton,0,TRUE
+148,MN04,Hamilton Heights,148,Hamilton Heights,0,TRUE
+149,QN61,Jamaica,149,Jamaica,0,TRUE
+150,QN54,Richmond Hill,150,Richmond Hill,0,TRUE
+151,QN35,Briarwood-Jamaica Hills,151,Briarwood-Jamaica Hills,0,TRUE
+152,QN60,Kew Gardens,152,Kew Gardens,0,TRUE
+153,QN21,Middle Village,153,Middle Village,0,TRUE
+154,QN30,Maspeth,154,Maspeth,0,TRUE
+155,MN12,Upper West Side,155,Upper West Side,0,TRUE
+156,MN14,Lincoln Square,156,Lincoln Square,0,TRUE
+157,BX07,Bronxdale,157,Bronxdale,0,TRUE
+158,QN42,Oakland Gardens,158,Oakland Gardens,0,TRUE
+159,QN45,Douglas Manor-Douglaston-Little Neck,159,Douglas Manor-Douglaston-Little Neck,0,TRUE
+160,SI01,Annadale-Huguenot-Prince's Bay-Eltingville,160,Annadale-Huguenot-Prince's Bay-Eltingville,0,TRUE
+161,SI54,Great Kills,161,Great Kills,0,TRUE
+162,BK21,Seagate-Coney Island,162,Seagate-Coney Island,0,TRUE
+163,QN25,Corona,163,Corona,0,TRUE
+164,BX52,Schuylerville-Throgs Neck-Edgewater Park,164,Schuylerville-Throgs Neck-Edgewater Park,0,TRUE
+165,BK26,Gravesend,165,Gravesend,0,TRUE
+166,BX17,East Tremont,166,East Tremont,0,TRUE
+167,BX22,North Riverdale-Fieldston-Riverdale,167,North Riverdale-Fieldston-Riverdale,0,TRUE
+168,BX05,Bedford Park-Fordham North,168,Bedford Park-Fordham North,0,TRUE
+169,BX06,Belmont,169,Belmont,0,TRUE
+170,BX03,Eastchester-Edenwald-Baychester,170,Eastchester-Edenwald-Baychester,0,TRUE
+171,QN10,Breezy Point-Belle Harbor-Rockaway Park-Broad Channel,171,Breezy Point-Belle Harbor-Rockaway Park-Broad Channel,0,TRUE
+172,BX75,Crotona Park East,172,Crotona Park East,0,TRUE
+173,SI32,Rossville-Woodrow,173,Rossville-Woodrow,0,TRUE
+174,SI48,Arden Heights,174,Arden Heights,0,TRUE
+175,QN15,Far Rockaway-Bayswater,175,Far Rockaway-Bayswater,0,TRUE
+176,BX09,Soundview-Castle Hill-Clason Point-Harding Park,176,Soundview-Castle Hill-Clason Point-Harding Park,0,TRUE
+177,BX99,park-cemetery-etc-Bronx,177,park-cemetery-etc-Bronx,0,TRUE
+178,BK33,Carroll Gardens-Columbia Street-Red Hook,178,Carroll Gardens-Columbia Street-Red Hook,0,TRUE
+179,MN99,park-cemetery-etc-Manhattan,179,park-cemetery-etc-Manhattan,0,TRUE
+180,QN05,Rosedale,180,Rosedale,0,TRUE
+181,QN22,Flushing,181,Flushing,0,TRUE
+182,QN62,Queensboro Hill,182,Queensboro Hill,0,TRUE
+183,MN13,Hudson Yards-Chelsea-Flatiron-Union Square,183,Hudson Yards-Chelsea-Flatiron-Union Square,0,TRUE
+184,MN21,Gramercy,184,Gramercy,0,TRUE
+185,BK38,DUMBO-Vinegar Hill-Downtown Brooklyn-Boerum Hill,185,DUMBO-Vinegar Hill-Downtown Brooklyn-Boerum Hill,0,TRUE
+186,BK69,Clinton Hill,186,Clinton Hill,0,TRUE
+187,BK72,Williamsburg,187,Williamsburg,0,TRUE
+188,BK99,park-cemetery-etc-Brooklyn,188,park-cemetery-etc-Brooklyn,0,TRUE
+189,MN36,Washington Heights South,189,Washington Heights South,0,TRUE
+190,BX26,Highbridge,190,Highbridge,0,TRUE
+191,BX63,West Concourse,191,West Concourse,0,TRUE
+192,QN17,Forest Hills,192,Forest Hills,0,TRUE
+193,QN99,park-cemetery-etc-Queens,193,park-cemetery-etc-Queens,0,TRUE
+194,QN03,Springfield Gardens South-Brookville,194,Springfield Gardens South-Brookville,0,TRUE
+195,QN98,Airport,NA,NA,NA,NA

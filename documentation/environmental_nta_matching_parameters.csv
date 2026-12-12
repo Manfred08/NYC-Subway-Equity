@@ -1,0 +1,8 @@
+parameter,value
+Spatial matching method,Largest polygon intersection area
+Overlap denominator,Total census tract polygon area
+Reliable overlap threshold,50 percent
+Equal overlap tie treatment,Ascending environmental NTA code
+Unmatched boundary treatment,Retain boundary and preserve missing indicators
+Environmental measurement geography,"Assigned environmental NTA, not individual census tract"
+Primary disadvantage score,Unchanged

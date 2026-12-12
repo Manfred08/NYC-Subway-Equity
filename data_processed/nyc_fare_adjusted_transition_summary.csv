@@ -1,0 +1,119 @@
+housing,scenario_id,scenario,original_score,expanded_score,fare_adjusted_score,census_tracts,population
+Shared housing,S0,Subway baseline,0,0,0,649,2784391
+Shared housing,S0,Subway baseline,1,0,0,23,68393
+Shared housing,S0,Subway baseline,1,1,1,1095,4154529
+Shared housing,S0,Subway baseline,2,1,1,48,146904
+Shared housing,S0,Subway baseline,2,2,2,325,1102525
+Shared housing,S0,Subway baseline,3,2,2,5,16625
+Shared housing,S0,Subway baseline,3,3,3,9,30698
+Shared housing,S1,Off-peak tickets,0,0,0,649,2784391
+Shared housing,S1,Off-peak tickets,1,0,0,23,68393
+Shared housing,S1,Off-peak tickets,1,1,1,1095,4154529
+Shared housing,S1,Off-peak tickets,2,1,1,48,146904
+Shared housing,S1,Off-peak tickets,2,2,2,325,1102525
+Shared housing,S1,Off-peak tickets,3,2,2,5,16625
+Shared housing,S1,Off-peak tickets,3,3,3,9,30698
+Shared housing,S2,Peak tickets,0,0,0,649,2784391
+Shared housing,S2,Peak tickets,1,0,0,22,66394
+Shared housing,S2,Peak tickets,1,0,1,1,1999
+Shared housing,S2,Peak tickets,1,1,1,1095,4154529
+Shared housing,S2,Peak tickets,2,1,1,44,130906
+Shared housing,S2,Peak tickets,2,1,2,4,15998
+Shared housing,S2,Peak tickets,2,2,2,325,1102525
+Shared housing,S2,Peak tickets,3,2,2,5,16625
+Shared housing,S2,Peak tickets,3,3,3,9,30698
+Shared housing,S3,Monthly pass,0,0,0,649,2784391
+Shared housing,S3,Monthly pass,1,0,0,23,68393
+Shared housing,S3,Monthly pass,1,1,1,1095,4154529
+Shared housing,S3,Monthly pass,2,1,1,48,146904
+Shared housing,S3,Monthly pass,2,2,2,325,1102525
+Shared housing,S3,Monthly pass,3,2,2,5,16625
+Shared housing,S3,Monthly pass,3,3,3,9,30698
+Shared housing,S4,Off-peak tickets and subway,0,0,0,649,2784391
+Shared housing,S4,Off-peak tickets and subway,1,0,0,22,66394
+Shared housing,S4,Off-peak tickets and subway,1,0,1,1,1999
+Shared housing,S4,Off-peak tickets and subway,1,1,1,1095,4154529
+Shared housing,S4,Off-peak tickets and subway,2,1,1,44,130906
+Shared housing,S4,Off-peak tickets and subway,2,1,2,4,15998
+Shared housing,S4,Off-peak tickets and subway,2,2,2,325,1102525
+Shared housing,S4,Off-peak tickets and subway,3,2,2,5,16625
+Shared housing,S4,Off-peak tickets and subway,3,3,3,9,30698
+Shared housing,S5,Peak tickets and subway,0,0,0,649,2784391
+Shared housing,S5,Peak tickets and subway,1,0,0,20,60390
+Shared housing,S5,Peak tickets and subway,1,0,1,3,8003
+Shared housing,S5,Peak tickets and subway,1,1,1,1095,4154529
+Shared housing,S5,Peak tickets and subway,2,1,1,44,130906
+Shared housing,S5,Peak tickets and subway,2,1,2,4,15998
+Shared housing,S5,Peak tickets and subway,2,2,2,325,1102525
+Shared housing,S5,Peak tickets and subway,3,2,2,5,16625
+Shared housing,S5,Peak tickets and subway,3,3,3,9,30698
+Shared housing,S6,Monthly pass and subway,0,0,0,649,2784391
+Shared housing,S6,Monthly pass and subway,1,0,0,22,66394
+Shared housing,S6,Monthly pass and subway,1,0,1,1,1999
+Shared housing,S6,Monthly pass and subway,1,1,1,1095,4154529
+Shared housing,S6,Monthly pass and subway,2,1,1,44,130906
+Shared housing,S6,Monthly pass and subway,2,1,2,4,15998
+Shared housing,S6,Monthly pass and subway,2,2,2,325,1102525
+Shared housing,S6,Monthly pass and subway,3,2,2,5,16625
+Shared housing,S6,Monthly pass and subway,3,3,3,9,30698
+Solo housing,S0,Subway baseline,0,0,0,467,2038655
+Solo housing,S0,Subway baseline,1,0,0,14,40837
+Solo housing,S0,Subway baseline,1,1,1,747,2872548
+Solo housing,S0,Subway baseline,2,1,1,38,114340
+Solo housing,S0,Subway baseline,2,2,2,732,2727958
+Solo housing,S0,Subway baseline,3,2,2,24,76745
+Solo housing,S0,Subway baseline,3,3,3,132,432982
+Solo housing,S1,Off-peak tickets,0,0,0,467,2038655
+Solo housing,S1,Off-peak tickets,1,0,0,12,36544
+Solo housing,S1,Off-peak tickets,1,0,1,2,4293
+Solo housing,S1,Off-peak tickets,1,1,1,747,2872548
+Solo housing,S1,Off-peak tickets,2,1,1,31,88992
+Solo housing,S1,Off-peak tickets,2,1,2,7,25348
+Solo housing,S1,Off-peak tickets,2,2,2,732,2727958
+Solo housing,S1,Off-peak tickets,3,2,2,24,76745
+Solo housing,S1,Off-peak tickets,3,3,3,132,432982
+Solo housing,S2,Peak tickets,0,0,0,467,2038655
+Solo housing,S2,Peak tickets,1,0,0,10,28029
+Solo housing,S2,Peak tickets,1,0,1,4,12808
+Solo housing,S2,Peak tickets,1,1,1,747,2872548
+Solo housing,S2,Peak tickets,2,1,1,31,88992
+Solo housing,S2,Peak tickets,2,1,2,7,25348
+Solo housing,S2,Peak tickets,2,2,2,732,2727958
+Solo housing,S2,Peak tickets,3,2,2,24,76745
+Solo housing,S2,Peak tickets,3,3,3,132,432982
+Solo housing,S3,Monthly pass,0,0,0,467,2038655
+Solo housing,S3,Monthly pass,1,0,0,12,36544
+Solo housing,S3,Monthly pass,1,0,1,2,4293
+Solo housing,S3,Monthly pass,1,1,1,747,2872548
+Solo housing,S3,Monthly pass,2,1,1,33,98911
+Solo housing,S3,Monthly pass,2,1,2,5,15429
+Solo housing,S3,Monthly pass,2,2,2,732,2727958
+Solo housing,S3,Monthly pass,3,2,2,24,76745
+Solo housing,S3,Monthly pass,3,3,3,132,432982
+Solo housing,S4,Off-peak tickets and subway,0,0,0,467,2038655
+Solo housing,S4,Off-peak tickets and subway,1,0,0,10,28029
+Solo housing,S4,Off-peak tickets and subway,1,0,1,4,12808
+Solo housing,S4,Off-peak tickets and subway,1,1,1,747,2872548
+Solo housing,S4,Off-peak tickets and subway,2,1,1,28,77419
+Solo housing,S4,Off-peak tickets and subway,2,1,2,10,36921
+Solo housing,S4,Off-peak tickets and subway,2,2,2,732,2727958
+Solo housing,S4,Off-peak tickets and subway,3,2,2,24,76745
+Solo housing,S4,Off-peak tickets and subway,3,3,3,132,432982
+Solo housing,S5,Peak tickets and subway,0,0,0,467,2038655
+Solo housing,S5,Peak tickets and subway,1,0,0,10,28029
+Solo housing,S5,Peak tickets and subway,1,0,1,4,12808
+Solo housing,S5,Peak tickets and subway,1,1,1,747,2872548
+Solo housing,S5,Peak tickets and subway,2,1,1,24,64365
+Solo housing,S5,Peak tickets and subway,2,1,2,14,49975
+Solo housing,S5,Peak tickets and subway,2,2,2,732,2727958
+Solo housing,S5,Peak tickets and subway,3,2,2,24,76745
+Solo housing,S5,Peak tickets and subway,3,3,3,132,432982
+Solo housing,S6,Monthly pass and subway,0,0,0,467,2038655
+Solo housing,S6,Monthly pass and subway,1,0,0,10,28029
+Solo housing,S6,Monthly pass and subway,1,0,1,4,12808
+Solo housing,S6,Monthly pass and subway,1,1,1,747,2872548
+Solo housing,S6,Monthly pass and subway,2,1,1,30,85064
+Solo housing,S6,Monthly pass and subway,2,1,2,8,29276
+Solo housing,S6,Monthly pass and subway,2,2,2,732,2727958
+Solo housing,S6,Monthly pass and subway,3,2,2,24,76745
+Solo housing,S6,Monthly pass and subway,3,3,3,132,432982

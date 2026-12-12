@@ -1,0 +1,8 @@
+parameter,value
+Minimum plausible temperature,-50
+Maximum plausible temperature,200
+Invalid observation treatment,Convert invalid observations to NA
+Historical maximum definition,Highest valid NTA-average value across 23 available dates
+Maximum date tie treatment,Earliest available date when maximum values are tied
+Selected observation date,2023-09-02
+Screening threshold source,Analyst-defined preliminary plausibility bounds

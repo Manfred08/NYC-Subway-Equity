@@ -1,0 +1,5 @@
+combined_accessibility_category,census_tracts,mean_surface_temperature_f,median_surface_temperature_f,high_heat_vulnerability_tracts,valid_hvi_tracts,population,high_heat_vulnerability_pct,observation_date,temperature_interpretation
+Both networks,191,93.57963225464566,93.5541606139686,113,190,782833,59.473684210526315,2023-09-02,Tract-average surface temperature; not route exposure
+Commuter rail only,77,95.53833272881883,96.3655095520733,51,77,232367,66.23376623376623,2023-09-02,Tract-average surface temperature; not route exposure
+Neither network,647,94.78908746077137,95.496467077765,280,637,2085078,43.956043956043956,2023-09-02,Tract-average surface temperature; not route exposure
+Subway and SIR only,1328,93.74775687070394,93.81836859041205,704,1316,5383566,53.49544072948328,2023-09-02,Tract-average surface temperature; not route exposure

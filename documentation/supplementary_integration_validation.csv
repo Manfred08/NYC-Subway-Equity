@@ -1,0 +1,2 @@
+original_records,final_records,original_columns,final_columns,additional_columns,unique_geoids,duplicate_geoids,duplicate_columns,unchanged_original_columns,original_population,final_population,newly_covered_tracts,missing_surface_temperature,missing_air_temperature,missing_air_heat_index
+2325,2325,214,284,70,2325,0,0,214,8483844,8483844,77,0,0,0

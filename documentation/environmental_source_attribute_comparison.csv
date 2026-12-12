@@ -1,0 +1,586 @@
+indicator,environmental_nta_code,csv_value,gpkg_value,difference,comparison_status
+Surface temperature,BK43,93.52,93.52,0,Agreement
+Surface temperature,BK75,94.18,94.18,0,Agreement
+Surface temperature,BX40,96.3,96.3,0,Agreement
+Surface temperature,BK88,95.01,95.01,0,Agreement
+Surface temperature,BK96,95.77,95.77,0,Agreement
+Surface temperature,QN52,96.29,96.29,0,Agreement
+Surface temperature,QN53,94.97,94.97,0,Agreement
+Surface temperature,BK44,96.42,96.42,0,Agreement
+Surface temperature,QN48,95.47,95.47,0,Agreement
+Surface temperature,BX44,95.61,95.61,0,Agreement
+Surface temperature,QN51,96.64,96.64,0,Agreement
+Surface temperature,QN27,95.51,95.51,0,Agreement
+Surface temperature,BK81,95.59,95.59,0,Agreement
+Surface temperature,BK85,93.95,93.95,0,Agreement
+Surface temperature,BK41,95.48,95.48,0,Agreement
+Surface temperature,BX46,93.77,93.77,0,Agreement
+Surface temperature,BK95,96.66,96.66,0,Agreement
+Surface temperature,QN33,96.44,96.44,0,Agreement
+Surface temperature,BK91,95.78,95.78,0,Agreement
+Surface temperature,BK46,91.64,91.64,0,Agreement
+Surface temperature,BK93,93.63,93.63,0,Agreement
+Surface temperature,BX35,95.71,95.71,0,Agreement
+Surface temperature,QN29,93.01,93.01,0,Agreement
+Surface temperature,MN22,95.35,95.35,0,Agreement
+Surface temperature,QN44,95.83,95.83,0,Agreement
+Surface temperature,BX33,92.2,92.2,0,Agreement
+Surface temperature,MN32,91.49,91.49,0,Agreement
+Surface temperature,MN40,91.79,91.79,0,Agreement
+Surface temperature,BK40,91.73,91.73,0,Agreement
+Surface temperature,QN12,95.66,95.66,0,Agreement
+Surface temperature,BX98,98.39,98.39,0,Agreement
+Surface temperature,BX27,94.65,94.65,0,Agreement
+Surface temperature,QN28,91.68,91.68,0,Agreement
+Surface temperature,BK27,93.48,93.48,0,Agreement
+Surface temperature,SI36,93.36,93.36,0,Agreement
+Surface temperature,BK42,94.98,94.98,0,Agreement
+Surface temperature,BX34,94.67,94.67,0,Agreement
+Surface temperature,BK79,90.71,90.71,0,Agreement
+Surface temperature,MN09,94.19,94.19,0,Agreement
+Surface temperature,BX55,95.76,95.76,0,Agreement
+Surface temperature,BX31,94.01,94.01,0,Agreement
+Surface temperature,QN06,97.02,97.02,0,Agreement
+Surface temperature,QN07,96.47,96.47,0,Agreement
+Surface temperature,BK58,95.08,95.08,0,Agreement
+Surface temperature,BK82,93.16,93.16,0,Agreement
+Surface temperature,BX30,96.08,96.08,0,Agreement
+Surface temperature,QN02,93.88,93.88,0,Agreement
+Surface temperature,BK50,91.81,91.81,0,Agreement
+Surface temperature,BX43,93.03,93.03,0,Agreement
+Surface temperature,MN06,92.97,92.97,0,Agreement
+Surface temperature,MN23,94.16,94.16,0,Agreement
+Surface temperature,SI14,97.55,97.55,0,Agreement
+Surface temperature,QN34,92.99,92.99,0,Agreement
+Surface temperature,MN27,91.36,91.36,0,Agreement
+Surface temperature,BX10,95.79,95.79,0,Agreement
+Surface temperature,BX62,93.51,93.51,0,Agreement
+Surface temperature,QN71,93,93,0,Agreement
+Surface temperature,QN70,91.06,91.06,0,Agreement
+Surface temperature,MN50,92.92,92.92,0,Agreement
+Surface temperature,BK30,93.19,93.19,0,Agreement
+Surface temperature,BK28,93.36,93.36,0,Agreement
+Surface temperature,SI22,91.14,91.14,0,Agreement
+Surface temperature,SI35,93.69,93.69,0,Agreement
+Surface temperature,SI07,92.93,92.93,0,Agreement
+Surface temperature,BX36,95.1,95.1,0,Agreement
+Surface temperature,QN46,92.56,92.56,0,Agreement
+Surface temperature,BK61,94.94,94.94,0,Agreement
+Surface temperature,BX14,95.32,95.32,0,Agreement
+Surface temperature,QN26,93.62,93.62,0,Agreement
+Surface temperature,BK83,95.44,95.44,0,Agreement
+Surface temperature,QN37,96.21,96.21,0,Agreement
+Surface temperature,QN38,94.34,94.34,0,Agreement
+Surface temperature,BK73,92.64,92.64,0,Agreement
+Surface temperature,MN28,93.97,93.97,0,Agreement
+Surface temperature,BK76,92.35,92.35,0,Agreement
+Surface temperature,BX29,91.92,91.92,0,Agreement
+Surface temperature,BK34,94.11,94.11,0,Agreement
+Surface temperature,MN01,95.48,95.48,0,Agreement
+Surface temperature,BK25,89.13,89.13,0,Agreement
+Surface temperature,MN35,95.17,95.17,0,Agreement
+Surface temperature,QN72,96.11,96.11,0,Agreement
+Surface temperature,BX39,94.11,94.11,0,Agreement
+Surface temperature,BK23,93.82,93.82,0,Agreement
+Surface temperature,MN03,95.22,95.22,0,Agreement
+Surface temperature,QN68,95.32,95.32,0,Agreement
+Surface temperature,SI45,91.32,91.32,0,Agreement
+Surface temperature,BX28,93.32,93.32,0,Agreement
+Surface temperature,BX13,90.81,90.81,0,Agreement
+Surface temperature,BK31,95.55,95.55,0,Agreement
+Surface temperature,BK32,91.86,91.86,0,Agreement
+Surface temperature,BK68,92.94,92.94,0,Agreement
+Surface temperature,MN24,86.99,86.99,0,Agreement
+Surface temperature,MN25,92.5,92.5,0,Agreement
+Surface temperature,MN15,91.1,91.1,0,Agreement
+Surface temperature,BK64,95.65,95.65,0,Agreement
+Surface temperature,QN76,97.19,97.19,0,Agreement
+Surface temperature,QN01,96.9,96.9,0,Agreement
+Surface temperature,QN56,93.72,93.72,0,Agreement
+Surface temperature,BK45,93.93,93.93,0,Agreement
+Surface temperature,BK19,93.19,93.19,0,Agreement
+Surface temperature,BK29,93.56,93.56,0,Agreement
+Surface temperature,BX08,92.8,92.8,0,Agreement
+Surface temperature,BK17,96.62,96.62,0,Agreement
+Surface temperature,BX59,92.56,92.56,0,Agreement
+Surface temperature,SI25,92.25,92.25,0,Agreement
+Surface temperature,SI08,92.93,92.93,0,Agreement
+Surface temperature,BK37,95.35,95.35,0,Agreement
+Surface temperature,SI37,94.41,94.41,0,Agreement
+Surface temperature,QN41,94.88,94.88,0,Agreement
+Surface temperature,QN43,92.02,92.02,0,Agreement
+Surface temperature,BK35,97.02,97.02,0,Agreement
+Surface temperature,BK90,91.76,91.76,0,Agreement
+Surface temperature,QN20,92.94,92.94,0,Agreement
+Surface temperature,MN33,95.38,95.38,0,Agreement
+Surface temperature,QN18,92.78,92.78,0,Agreement
+Surface temperature,MN34,94.15,94.15,0,Agreement
+Surface temperature,BK77,94.81,94.81,0,Agreement
+Surface temperature,BK78,93.39,93.39,0,Agreement
+Surface temperature,MN11,95.09,95.09,0,Agreement
+Surface temperature,QN23,90.04,90.04,0,Agreement
+Surface temperature,MN17,93.18,93.18,0,Agreement
+Surface temperature,QN19,89.92,89.92,0,Agreement
+Surface temperature,SI11,80.82,80.82,0,Agreement
+Surface temperature,SI99,87.8,87.8,0,Agreement
+Surface temperature,SI05,87.41,87.41,0,Agreement
+Surface temperature,SI24,97.66,97.66,0,Agreement
+Surface temperature,QN55,92.69,92.69,0,Agreement
+Surface temperature,QN57,92.95,92.95,0,Agreement
+Surface temperature,BK60,92.45,92.45,0,Agreement
+Surface temperature,MN20,94.01,94.01,0,Agreement
+Surface temperature,SI12,92.09,92.09,0,Agreement
+Surface temperature,BK63,90.09,90.09,0,Agreement
+Surface temperature,BK09,97.35,97.35,0,Agreement
+Surface temperature,SI28,96.8,96.8,0,Agreement
+Surface temperature,QN31,95.96,95.96,0,Agreement
+Surface temperature,BX01,96.2,96.2,0,Agreement
+Surface temperature,BX37,94.28,94.28,0,Agreement
+Surface temperature,BX49,94.49,94.49,0,Agreement
+Surface temperature,BX41,92.83,92.83,0,Agreement
+Surface temperature,QN47,95.42,95.42,0,Agreement
+Surface temperature,QN49,91.51,91.51,0,Agreement
+Surface temperature,MN19,90.63,90.63,0,Agreement
+Surface temperature,MN31,95,95,0,Agreement
+Surface temperature,QN50,95.75,95.75,0,Agreement
+Surface temperature,QN63,96.41,96.41,0,Agreement
+Surface temperature,QN08,96.57,96.57,0,Agreement
+Surface temperature,QN66,90.84,90.84,0,Agreement
+Surface temperature,MN04,98.22,98.22,0,Agreement
+Surface temperature,QN61,98.76,98.76,0,Agreement
+Surface temperature,QN54,96.72,96.72,0,Agreement
+Surface temperature,QN35,93.11,93.11,0,Agreement
+Surface temperature,QN60,92.24,92.24,0,Agreement
+Surface temperature,QN21,95.62,95.62,0,Agreement
+Surface temperature,QN30,89.11,89.11,0,Agreement
+Surface temperature,MN12,88.35,88.35,0,Agreement
+Surface temperature,MN14,93.84,93.84,0,Agreement
+Surface temperature,BX07,93.35,93.35,0,Agreement
+Surface temperature,QN42,91.42,91.42,0,Agreement
+Surface temperature,QN45,89.15,89.15,0,Agreement
+Surface temperature,SI01,94.97,94.97,0,Agreement
+Surface temperature,SI54,93.81,93.81,0,Agreement
+Surface temperature,BK21,96.04,96.04,0,Agreement
+Surface temperature,QN25,93.27,93.27,0,Agreement
+Surface temperature,BX52,92.67,92.67,0,Agreement
+Surface temperature,BK26,94.46,94.46,0,Agreement
+Surface temperature,BX17,87.67,87.67,0,Agreement
+Surface temperature,BX22,93.49,93.49,0,Agreement
+Surface temperature,BX05,94.52,94.52,0,Agreement
+Surface temperature,BX06,95.37,95.37,0,Agreement
+Surface temperature,BX03,91.4,91.4,0,Agreement
+Surface temperature,QN10,95.48,95.48,0,Agreement
+Surface temperature,BX75,93.01,93.01,0,Agreement
+Surface temperature,SI32,93.24,93.24,0,Agreement
+Surface temperature,SI48,93.76,93.76,0,Agreement
+Surface temperature,QN15,95.09,95.09,0,Agreement
+Surface temperature,BX09,83.73,83.73,0,Agreement
+Surface temperature,BX99,94.37,94.37,0,Agreement
+Surface temperature,BK33,86,86,0,Agreement
+Surface temperature,MN99,92.13,92.13,0,Agreement
+Surface temperature,QN05,95.06,95.06,0,Agreement
+Surface temperature,QN22,93.75,93.75,0,Agreement
+Surface temperature,QN62,92.85,92.85,0,Agreement
+Surface temperature,MN13,94.11,94.11,0,Agreement
+Surface temperature,MN21,92.68,92.68,0,Agreement
+Surface temperature,BK38,92.58,92.58,0,Agreement
+Surface temperature,BK69,96.22,96.22,0,Agreement
+Surface temperature,BK72,84.33,84.33,0,Agreement
+Surface temperature,BK99,90.87,90.87,0,Agreement
+Surface temperature,MN36,93.32,93.32,0,Agreement
+Surface temperature,BX26,94.27,94.27,0,Agreement
+Surface temperature,BX63,93.64,93.64,0,Agreement
+Surface temperature,QN17,84.4,84.4,0,Agreement
+Surface temperature,QN99,95.94,95.94,0,Agreement
+Surface temperature,QN03,97.58,97.58,0,Agreement
+Surface temperature,QN98,NA,NA,NA,Unavailable
+Air temperature,BK43,81.39,81.39,0,Agreement
+Air temperature,BK75,81.84,81.84,0,Agreement
+Air temperature,BX40,81.9,81.9,0,Agreement
+Air temperature,BK88,81.76,81.76,0,Agreement
+Air temperature,BK96,80.98,80.98,0,Agreement
+Air temperature,QN52,81.42,81.42,0,Agreement
+Air temperature,QN53,81.67,81.67,0,Agreement
+Air temperature,BK44,82.06,82.06,0,Agreement
+Air temperature,QN48,81.63,81.63,0,Agreement
+Air temperature,BX44,82.2,82.2,0,Agreement
+Air temperature,QN51,82.75,82.75,0,Agreement
+Air temperature,QN27,82.11,82.11,0,Agreement
+Air temperature,BK81,82.37,82.37,0,Agreement
+Air temperature,BK85,81.22,81.22,0,Agreement
+Air temperature,BK41,82.79,82.79,0,Agreement
+Air temperature,BX46,81.49,81.49,0,Agreement
+Air temperature,BK95,82.23,82.23,0,Agreement
+Air temperature,QN33,81.48,81.48,0,Agreement
+Air temperature,BK91,82.03,82.03,0,Agreement
+Air temperature,BK46,79.57,79.57,0,Agreement
+Air temperature,BK93,81.29,81.29,0,Agreement
+Air temperature,BX35,82,82,0,Agreement
+Air temperature,QN29,81.65,81.65,0,Agreement
+Air temperature,MN22,81.57,81.57,0,Agreement
+Air temperature,QN44,81.75,81.75,0,Agreement
+Air temperature,BX33,80.37,80.37,0,Agreement
+Air temperature,MN32,79.6,79.6,0,Agreement
+Air temperature,MN40,79.61,79.61,0,Agreement
+Air temperature,BK40,77.73,77.73,0,Agreement
+Air temperature,QN12,78.33,78.33,0,Agreement
+Air temperature,BX98,80.7,80.7,0,Agreement
+Air temperature,BX27,82.14,82.14,0,Agreement
+Air temperature,QN28,78.87,78.87,0,Agreement
+Air temperature,BK27,80.62,80.62,0,Agreement
+Air temperature,SI36,81.1,81.1,0,Agreement
+Air temperature,BK42,81.89,81.89,0,Agreement
+Air temperature,BX34,81.52,81.52,0,Agreement
+Air temperature,BK79,79.57,79.57,0,Agreement
+Air temperature,MN09,81.54,81.54,0,Agreement
+Air temperature,BX55,82.11,82.11,0,Agreement
+Air temperature,BX31,80.99,80.99,0,Agreement
+Air temperature,QN06,82.65,82.65,0,Agreement
+Air temperature,QN07,82.44,82.44,0,Agreement
+Air temperature,BK58,81.27,81.27,0,Agreement
+Air temperature,BK82,80.72,80.72,0,Agreement
+Air temperature,BX30,81.83,81.83,0,Agreement
+Air temperature,QN02,80.98,80.98,0,Agreement
+Air temperature,BK50,79.11,79.11,0,Agreement
+Air temperature,BX43,80.51,80.51,0,Agreement
+Air temperature,MN06,80.89,80.89,0,Agreement
+Air temperature,MN23,80.51,80.51,0,Agreement
+Air temperature,SI14,82.69,82.69,0,Agreement
+Air temperature,QN34,80.21,80.21,0,Agreement
+Air temperature,MN27,78.88,78.88,0,Agreement
+Air temperature,BX10,81.73,81.73,0,Agreement
+Air temperature,BX62,80.07,80.07,0,Agreement
+Air temperature,QN71,81.13,81.13,0,Agreement
+Air temperature,QN70,79.85,79.85,0,Agreement
+Air temperature,MN50,80.55,80.55,0,Agreement
+Air temperature,BK30,81.36,81.36,0,Agreement
+Air temperature,BK28,79.78,79.78,0,Agreement
+Air temperature,SI22,79.71,79.71,0,Agreement
+Air temperature,SI35,81.29,81.29,0,Agreement
+Air temperature,SI07,80.42,80.42,0,Agreement
+Air temperature,BX36,81.24,81.24,0,Agreement
+Air temperature,QN46,80.37,80.37,0,Agreement
+Air temperature,BK61,81.62,81.62,0,Agreement
+Air temperature,BX14,81.78,81.78,0,Agreement
+Air temperature,QN26,80.43,80.43,0,Agreement
+Air temperature,BK83,81.79,81.79,0,Agreement
+Air temperature,QN37,81.95,81.95,0,Agreement
+Air temperature,QN38,81.37,81.37,0,Agreement
+Air temperature,BK73,79.41,79.41,0,Agreement
+Air temperature,MN28,81.25,81.25,0,Agreement
+Air temperature,BK76,79.75,79.75,0,Agreement
+Air temperature,BX29,79.61,79.61,0,Agreement
+Air temperature,BK34,79.62,79.62,0,Agreement
+Air temperature,MN01,82.12,82.12,0,Agreement
+Air temperature,BK25,78.68,78.68,0,Agreement
+Air temperature,MN35,81.22,81.22,0,Agreement
+Air temperature,QN72,81.1,81.1,0,Agreement
+Air temperature,BX39,79.94,79.94,0,Agreement
+Air temperature,BK23,81.14,81.14,0,Agreement
+Air temperature,MN03,81.15,81.15,0,Agreement
+Air temperature,QN68,80.72,80.72,0,Agreement
+Air temperature,SI45,79.84,79.84,0,Agreement
+Air temperature,BX28,80.89,80.89,0,Agreement
+Air temperature,BX13,78.99,78.99,0,Agreement
+Air temperature,BK31,80.66,80.66,0,Agreement
+Air temperature,BK32,80.33,80.33,0,Agreement
+Air temperature,BK68,80.77,80.77,0,Agreement
+Air temperature,MN24,77.25,77.25,0,Agreement
+Air temperature,MN25,79.99,79.99,0,Agreement
+Air temperature,MN15,78.96,78.96,0,Agreement
+Air temperature,BK64,81.94,81.94,0,Agreement
+Air temperature,QN76,83,83,0,Agreement
+Air temperature,QN01,82.98,82.98,0,Agreement
+Air temperature,QN56,80.2,80.2,0,Agreement
+Air temperature,BK45,79.83,79.83,0,Agreement
+Air temperature,BK19,81.14,81.14,0,Agreement
+Air temperature,BK29,81.87,81.87,0,Agreement
+Air temperature,BX08,79.49,79.49,0,Agreement
+Air temperature,BK17,82.45,82.45,0,Agreement
+Air temperature,BX59,79.42,79.42,0,Agreement
+Air temperature,SI25,80.01,80.01,0,Agreement
+Air temperature,SI08,80.24,80.24,0,Agreement
+Air temperature,BK37,81.51,81.51,0,Agreement
+Air temperature,SI37,81.31,81.31,0,Agreement
+Air temperature,QN41,81.43,81.43,0,Agreement
+Air temperature,QN43,80.77,80.77,0,Agreement
+Air temperature,BK35,82.26,82.26,0,Agreement
+Air temperature,BK90,79.99,79.99,0,Agreement
+Air temperature,QN20,80.01,80.01,0,Agreement
+Air temperature,MN33,81.93,81.93,0,Agreement
+Air temperature,QN18,80.21,80.21,0,Agreement
+Air temperature,MN34,82.06,82.06,0,Agreement
+Air temperature,BK77,81.93,81.93,0,Agreement
+Air temperature,BK78,80.01,80.01,0,Agreement
+Air temperature,MN11,80.72,80.72,0,Agreement
+Air temperature,QN23,79.35,79.35,0,Agreement
+Air temperature,MN17,79.24,79.24,0,Agreement
+Air temperature,QN19,78.73,78.73,0,Agreement
+Air temperature,SI11,75.22,75.22,0,Agreement
+Air temperature,SI99,78.57,78.57,0,Agreement
+Air temperature,SI05,78.74,78.74,0,Agreement
+Air temperature,SI24,83.2,83.2,0,Agreement
+Air temperature,QN55,80.03,80.03,0,Agreement
+Air temperature,QN57,80.49,80.49,0,Agreement
+Air temperature,BK60,80.27,80.27,0,Agreement
+Air temperature,MN20,80.35,80.35,0,Agreement
+Air temperature,SI12,79.77,79.77,0,Agreement
+Air temperature,BK63,78.99,78.99,0,Agreement
+Air temperature,BK09,81.85,81.85,0,Agreement
+Air temperature,SI28,82.03,82.03,0,Agreement
+Air temperature,QN31,81.73,81.73,0,Agreement
+Air temperature,BX01,82.17,82.17,0,Agreement
+Air temperature,BX37,81.5,81.5,0,Agreement
+Air temperature,BX49,81.5,81.5,0,Agreement
+Air temperature,BX41,80.19,80.19,0,Agreement
+Air temperature,QN47,80.8,80.8,0,Agreement
+Air temperature,QN49,79.16,79.16,0,Agreement
+Air temperature,MN19,78.76,78.76,0,Agreement
+Air temperature,MN31,81.78,81.78,0,Agreement
+Air temperature,QN50,82.13,82.13,0,Agreement
+Air temperature,QN63,82.26,82.26,0,Agreement
+Air temperature,QN08,82.15,82.15,0,Agreement
+Air temperature,QN66,79.5,79.5,0,Agreement
+Air temperature,MN04,82.74,82.74,0,Agreement
+Air temperature,QN61,82.76,82.76,0,Agreement
+Air temperature,QN54,82.09,82.09,0,Agreement
+Air temperature,QN35,81.01,81.01,0,Agreement
+Air temperature,QN60,80.69,80.69,0,Agreement
+Air temperature,QN21,82.1,82.1,0,Agreement
+Air temperature,QN30,78.38,78.38,0,Agreement
+Air temperature,MN12,78.37,78.37,0,Agreement
+Air temperature,MN14,80.96,80.96,0,Agreement
+Air temperature,BX07,80.59,80.59,0,Agreement
+Air temperature,QN42,79.58,79.58,0,Agreement
+Air temperature,QN45,78.72,78.72,0,Agreement
+Air temperature,SI01,80.86,80.86,0,Agreement
+Air temperature,SI54,78.07,78.07,0,Agreement
+Air temperature,BK21,81.91,81.91,0,Agreement
+Air temperature,QN25,79.79,79.79,0,Agreement
+Air temperature,BX52,80.72,80.72,0,Agreement
+Air temperature,BK26,80.95,80.95,0,Agreement
+Air temperature,BX17,78.36,78.36,0,Agreement
+Air temperature,BX22,81.25,81.25,0,Agreement
+Air temperature,BX05,81.61,81.61,0,Agreement
+Air temperature,BX06,81.89,81.89,0,Agreement
+Air temperature,BX03,76.89,76.89,0,Agreement
+Air temperature,QN10,81.17,81.17,0,Agreement
+Air temperature,BX75,80.45,80.45,0,Agreement
+Air temperature,SI32,80.32,80.32,0,Agreement
+Air temperature,SI48,79.95,79.95,0,Agreement
+Air temperature,QN15,80.21,80.21,0,Agreement
+Air temperature,BX09,77.45,77.45,0,Agreement
+Air temperature,BX99,79.9,79.9,0,Agreement
+Air temperature,BK33,77.84,77.84,0,Agreement
+Air temperature,MN99,80.69,80.69,0,Agreement
+Air temperature,QN05,81.79,81.79,0,Agreement
+Air temperature,QN22,80.65,80.65,0,Agreement
+Air temperature,QN62,80.68,80.68,0,Agreement
+Air temperature,MN13,81.48,81.48,0,Agreement
+Air temperature,MN21,80.59,80.59,0,Agreement
+Air temperature,BK38,80.89,80.89,0,Agreement
+Air temperature,BK69,81.89,81.89,0,Agreement
+Air temperature,BK72,76.96,76.96,0,Agreement
+Air temperature,BK99,79.37,79.37,0,Agreement
+Air temperature,MN36,80.33,80.33,0,Agreement
+Air temperature,BX26,81.75,81.75,0,Agreement
+Air temperature,BX63,80.56,80.56,0,Agreement
+Air temperature,QN17,77.4,77.4,0,Agreement
+Air temperature,QN99,81.56,81.56,0,Agreement
+Air temperature,QN03,81.7,81.7,0,Agreement
+Air temperature,QN98,NA,NA,NA,Unavailable
+Air Heat Index,BK43,72.62,72.62,0,Agreement
+Air Heat Index,BK75,73.18,73.18,0,Agreement
+Air Heat Index,BX40,73.63,73.63,0,Agreement
+Air Heat Index,BK88,73.65,73.65,0,Agreement
+Air Heat Index,BK96,72.2,72.2,0,Agreement
+Air Heat Index,QN52,72.86,72.86,0,Agreement
+Air Heat Index,QN53,73.24,73.24,0,Agreement
+Air Heat Index,BK44,73.86,73.86,0,Agreement
+Air Heat Index,QN48,72.94,72.94,0,Agreement
+Air Heat Index,BX44,73.55,73.55,0,Agreement
+Air Heat Index,QN51,73.24,73.24,0,Agreement
+Air Heat Index,QN27,73.55,73.55,0,Agreement
+Air Heat Index,BK81,73.75,73.75,0,Agreement
+Air Heat Index,BK85,73.36,73.36,0,Agreement
+Air Heat Index,BK41,73.4,73.4,0,Agreement
+Air Heat Index,BX46,72.66,72.66,0,Agreement
+Air Heat Index,BK95,74.21,74.21,0,Agreement
+Air Heat Index,QN33,73.53,73.53,0,Agreement
+Air Heat Index,BK91,73.3,73.3,0,Agreement
+Air Heat Index,BK46,71.51,71.51,0,Agreement
+Air Heat Index,BK93,72.01,72.01,0,Agreement
+Air Heat Index,BX35,73.42,73.42,0,Agreement
+Air Heat Index,QN29,72.29,72.29,0,Agreement
+Air Heat Index,MN22,73.22,73.22,0,Agreement
+Air Heat Index,QN44,73.95,73.95,0,Agreement
+Air Heat Index,BX33,71.09,71.09,0,Agreement
+Air Heat Index,MN32,70.99,70.99,0,Agreement
+Air Heat Index,MN40,68.77,68.77,0,Agreement
+Air Heat Index,BK40,64.55,64.55,0,Agreement
+Air Heat Index,QN12,62.25,62.25,0,Agreement
+Air Heat Index,BX98,69.64,69.64,0,Agreement
+Air Heat Index,BX27,73.29,73.29,0,Agreement
+Air Heat Index,QN28,63.52,63.52,0,Agreement
+Air Heat Index,BK27,71.64,71.64,0,Agreement
+Air Heat Index,SI36,72.59,72.59,0,Agreement
+Air Heat Index,BK42,73.32,73.32,0,Agreement
+Air Heat Index,BX34,72.5,72.5,0,Agreement
+Air Heat Index,BK79,69.07,69.07,0,Agreement
+Air Heat Index,MN09,73.17,73.17,0,Agreement
+Air Heat Index,BX55,73.47,73.47,0,Agreement
+Air Heat Index,BX31,72.6,72.6,0,Agreement
+Air Heat Index,QN06,74.61,74.61,0,Agreement
+Air Heat Index,QN07,74.29,74.29,0,Agreement
+Air Heat Index,BK58,71.44,71.44,0,Agreement
+Air Heat Index,BK82,71.88,71.88,0,Agreement
+Air Heat Index,BX30,73.98,73.98,0,Agreement
+Air Heat Index,QN02,71.45,71.45,0,Agreement
+Air Heat Index,BK50,70.73,70.73,0,Agreement
+Air Heat Index,BX43,71.19,71.19,0,Agreement
+Air Heat Index,MN06,70.21,70.21,0,Agreement
+Air Heat Index,MN23,72.02,72.02,0,Agreement
+Air Heat Index,SI14,74.92,74.92,0,Agreement
+Air Heat Index,QN34,70.3,70.3,0,Agreement
+Air Heat Index,MN27,65.43,65.43,0,Agreement
+Air Heat Index,BX10,72.96,72.96,0,Agreement
+Air Heat Index,BX62,69.55,69.55,0,Agreement
+Air Heat Index,QN71,72.93,72.93,0,Agreement
+Air Heat Index,QN70,70.24,70.24,0,Agreement
+Air Heat Index,MN50,71.87,71.87,0,Agreement
+Air Heat Index,BK30,72.02,72.02,0,Agreement
+Air Heat Index,BK28,70.6,70.6,0,Agreement
+Air Heat Index,SI22,68.89,68.89,0,Agreement
+Air Heat Index,SI35,72.47,72.47,0,Agreement
+Air Heat Index,SI07,71.7,71.7,0,Agreement
+Air Heat Index,BX36,72.28,72.28,0,Agreement
+Air Heat Index,QN46,72.11,72.11,0,Agreement
+Air Heat Index,BK61,72.87,72.87,0,Agreement
+Air Heat Index,BX14,72.65,72.65,0,Agreement
+Air Heat Index,QN26,71.91,71.91,0,Agreement
+Air Heat Index,BK83,72.39,72.39,0,Agreement
+Air Heat Index,QN37,73.82,73.82,0,Agreement
+Air Heat Index,QN38,72.1,72.1,0,Agreement
+Air Heat Index,BK73,67.32,67.32,0,Agreement
+Air Heat Index,MN28,71.51,71.51,0,Agreement
+Air Heat Index,BK76,68.39,68.39,0,Agreement
+Air Heat Index,BX29,70.67,70.67,0,Agreement
+Air Heat Index,BK34,71.64,71.64,0,Agreement
+Air Heat Index,MN01,73.24,73.24,0,Agreement
+Air Heat Index,BK25,67.22,67.22,0,Agreement
+Air Heat Index,MN35,71.91,71.91,0,Agreement
+Air Heat Index,QN72,72.87,72.87,0,Agreement
+Air Heat Index,BX39,70.15,70.15,0,Agreement
+Air Heat Index,BK23,72.11,72.11,0,Agreement
+Air Heat Index,MN03,73,73,0,Agreement
+Air Heat Index,QN68,71.92,71.92,0,Agreement
+Air Heat Index,SI45,69.99,69.99,0,Agreement
+Air Heat Index,BX28,71.88,71.88,0,Agreement
+Air Heat Index,BX13,66.72,66.72,0,Agreement
+Air Heat Index,BK31,72.47,72.47,0,Agreement
+Air Heat Index,BK32,72.03,72.03,0,Agreement
+Air Heat Index,BK68,70.04,70.04,0,Agreement
+Air Heat Index,MN24,60.7,60.7,0,Agreement
+Air Heat Index,MN25,70.7,70.7,0,Agreement
+Air Heat Index,MN15,69.36,69.36,0,Agreement
+Air Heat Index,BK64,73.72,73.72,0,Agreement
+Air Heat Index,QN76,74.74,74.74,0,Agreement
+Air Heat Index,QN01,74.2,74.2,0,Agreement
+Air Heat Index,QN56,69.62,69.62,0,Agreement
+Air Heat Index,BK45,68.11,68.11,0,Agreement
+Air Heat Index,BK19,71.69,71.69,0,Agreement
+Air Heat Index,BK29,72.95,72.95,0,Agreement
+Air Heat Index,BX08,68.34,68.34,0,Agreement
+Air Heat Index,BK17,74.08,74.08,0,Agreement
+Air Heat Index,BX59,67.85,67.85,0,Agreement
+Air Heat Index,SI25,71.83,71.83,0,Agreement
+Air Heat Index,SI08,71.91,71.91,0,Agreement
+Air Heat Index,BK37,71.97,71.97,0,Agreement
+Air Heat Index,SI37,72.82,72.82,0,Agreement
+Air Heat Index,QN41,73.31,73.31,0,Agreement
+Air Heat Index,QN43,72.56,72.56,0,Agreement
+Air Heat Index,BK35,74.03,74.03,0,Agreement
+Air Heat Index,BK90,71.83,71.83,0,Agreement
+Air Heat Index,QN20,71.67,71.67,0,Agreement
+Air Heat Index,MN33,73.17,73.17,0,Agreement
+Air Heat Index,QN18,71.23,71.23,0,Agreement
+Air Heat Index,MN34,72.33,72.33,0,Agreement
+Air Heat Index,BK77,72.85,72.85,0,Agreement
+Air Heat Index,BK78,68.74,68.74,0,Agreement
+Air Heat Index,MN11,68.79,68.79,0,Agreement
+Air Heat Index,QN23,70.08,70.08,0,Agreement
+Air Heat Index,MN17,70.14,70.14,0,Agreement
+Air Heat Index,QN19,66,66,0,Agreement
+Air Heat Index,SI11,57.3,57.3,0,Agreement
+Air Heat Index,SI99,65.54,65.54,0,Agreement
+Air Heat Index,SI05,65.13,65.13,0,Agreement
+Air Heat Index,SI24,74.76,74.76,0,Agreement
+Air Heat Index,QN55,67.82,67.82,0,Agreement
+Air Heat Index,QN57,71.39,71.39,0,Agreement
+Air Heat Index,BK60,70.96,70.96,0,Agreement
+Air Heat Index,MN20,69.87,69.87,0,Agreement
+Air Heat Index,SI12,70.07,70.07,0,Agreement
+Air Heat Index,BK63,70.03,70.03,0,Agreement
+Air Heat Index,BK09,73.86,73.86,0,Agreement
+Air Heat Index,SI28,73.37,73.37,0,Agreement
+Air Heat Index,QN31,73.95,73.95,0,Agreement
+Air Heat Index,BX01,73.84,73.84,0,Agreement
+Air Heat Index,BX37,72.94,72.94,0,Agreement
+Air Heat Index,BX49,73.09,73.09,0,Agreement
+Air Heat Index,BX41,71.09,71.09,0,Agreement
+Air Heat Index,QN47,72.08,72.08,0,Agreement
+Air Heat Index,QN49,71.54,71.54,0,Agreement
+Air Heat Index,MN19,67.36,67.36,0,Agreement
+Air Heat Index,MN31,73.18,73.18,0,Agreement
+Air Heat Index,QN50,73.53,73.53,0,Agreement
+Air Heat Index,QN63,74.09,74.09,0,Agreement
+Air Heat Index,QN08,74.12,74.12,0,Agreement
+Air Heat Index,QN66,69.7,69.7,0,Agreement
+Air Heat Index,MN04,75.06,75.06,0,Agreement
+Air Heat Index,QN61,75.24,75.24,0,Agreement
+Air Heat Index,QN54,74.41,74.41,0,Agreement
+Air Heat Index,QN35,71.81,71.81,0,Agreement
+Air Heat Index,QN60,72.36,72.36,0,Agreement
+Air Heat Index,QN21,73.55,73.55,0,Agreement
+Air Heat Index,QN30,68.2,68.2,0,Agreement
+Air Heat Index,MN12,68.97,68.97,0,Agreement
+Air Heat Index,MN14,71.81,71.81,0,Agreement
+Air Heat Index,BX07,69.87,69.87,0,Agreement
+Air Heat Index,QN42,68.17,68.17,0,Agreement
+Air Heat Index,QN45,65.25,65.25,0,Agreement
+Air Heat Index,SI01,72.31,72.31,0,Agreement
+Air Heat Index,SI54,63.63,63.63,0,Agreement
+Air Heat Index,BK21,73.82,73.82,0,Agreement
+Air Heat Index,QN25,68.19,68.19,0,Agreement
+Air Heat Index,BX52,70.98,70.98,0,Agreement
+Air Heat Index,BK26,71.52,71.52,0,Agreement
+Air Heat Index,BX17,64.8,64.8,0,Agreement
+Air Heat Index,BX22,71.98,71.98,0,Agreement
+Air Heat Index,BX05,71.87,71.87,0,Agreement
+Air Heat Index,BX06,72.88,72.88,0,Agreement
+Air Heat Index,BX03,63.17,63.17,0,Agreement
+Air Heat Index,QN10,72.66,72.66,0,Agreement
+Air Heat Index,BX75,71.75,71.75,0,Agreement
+Air Heat Index,SI32,70.53,70.53,0,Agreement
+Air Heat Index,SI48,68.65,68.65,0,Agreement
+Air Heat Index,QN15,69.71,69.71,0,Agreement
+Air Heat Index,BX09,63.27,63.27,0,Agreement
+Air Heat Index,BX99,68.79,68.79,0,Agreement
+Air Heat Index,BK33,63.01,63.01,0,Agreement
+Air Heat Index,MN99,70.4,70.4,0,Agreement
+Air Heat Index,QN05,73.35,73.35,0,Agreement
+Air Heat Index,QN22,71.86,71.86,0,Agreement
+Air Heat Index,QN62,70.58,70.58,0,Agreement
+Air Heat Index,MN13,72.76,72.76,0,Agreement
+Air Heat Index,MN21,71.57,71.57,0,Agreement
+Air Heat Index,BK38,72.44,72.44,0,Agreement
+Air Heat Index,BK69,73.88,73.88,0,Agreement
+Air Heat Index,BK72,62.97,62.97,0,Agreement
+Air Heat Index,BK99,68.29,68.29,0,Agreement
+Air Heat Index,MN36,72.1,72.1,0,Agreement
+Air Heat Index,BX26,72.9,72.9,0,Agreement
+Air Heat Index,BX63,70.9,70.9,0,Agreement
+Air Heat Index,QN17,65.19,65.19,0,Agreement
+Air Heat Index,QN99,73.48,73.48,0,Agreement
+Air Heat Index,QN03,71.19,71.19,0,Agreement
+Air Heat Index,QN98,NA,NA,NA,Unavailable

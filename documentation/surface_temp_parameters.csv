@@ -1,0 +1,11 @@
+parameter,value
+Observation date,2023-09-02
+Raster resolution,30 meters
+Temperature unit,Presumed Fahrenheit; pending cross-validation
+Extraction method,Exact cell overlap area-weighted extraction
+Coverage denominator,Total census tract polygon area
+Minimum valid raster coverage,50 percent
+Temperature screening bounds,-50 to 200 degrees Fahrenheit
+Standard deviation method,Area-weighted population standard deviation
+Missing measurement treatment,Preserve NA for unavailable indicators
+Borough summary method,Unweighted average of census tract means

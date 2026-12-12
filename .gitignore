@@ -47,3 +47,6 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+
+# Large supplementary raster
+/data_raw/nyc_tree_canopy.tif

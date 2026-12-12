@@ -1,0 +1,8 @@
+dataset,file_path,format,rows,columns,spatial_layers,file_size_mb,file_exists
+nyc_tract_affordability_final,data_processed/nyc_tract_affordability_final.csv,CSV,2325,544,,7.741003,TRUE
+nyc_commuter_affordability_wide,data_processed/nyc_commuter_affordability_wide.csv,CSV,77,239,,0.168696,TRUE
+nyc_commuter_affordability_final_long,data_processed/nyc_commuter_affordability_final_long.csv,CSV,1078,69,,0.738673,TRUE
+nyc_fare_adjusted_scores_wide,data_processed/nyc_fare_adjusted_scores_wide.csv,CSV,2325,15,,0.091018,TRUE
+nyc_fare_adjusted_citywide_final,data_processed/nyc_fare_adjusted_citywide_final.csv,CSV,32550,69,,16.832431,TRUE
+nyc_commuter_affordability_map,data_processed/nyc_commuter_affordability_map.csv,CSV,2325,56,,0.659947,TRUE
+nyc_subway_equity_affordability,data_processed/nyc_subway_equity_affordability.gpkg,GeoPackage,2325,545,11,15.192064,TRUE
