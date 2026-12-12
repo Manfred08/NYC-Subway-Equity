@@ -1,0 +1,4 @@
+rail_zone,census_tracts,population,subway_cost,off_peak_cost,peak_cost,monthly_pass_cost,monthly_savings_vs_off_peak,monthly_savings_vs_peak,additional_cost_vs_subway,annual_savings_vs_off_peak,annual_savings_vs_peak,additional_annual_cost_vs_subway
+LIRR Zone 3,62,180663,127.6,220,308,198,22,110,70.4,264,1320,844.8
+LIRR Zone 4,1,4843,127.6,429,572,253,176,319,125.4,2112,3828,1504.8
+Metro-North Zone 2,14,46861,127.6,220,308,180,40,128,52.4,480,1536,628.8

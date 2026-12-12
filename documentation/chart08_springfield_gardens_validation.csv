@@ -1,0 +1,2 @@
+neighborhood,score_label,shared_score_label,nearest_station_label,nearest_routes_label,nearest_distance_label,commuter_station_label,commuter_mode_label,commuter_distance_label,subway_sir_coverage_label,expanded_distance_label,expanded_accessibility_label,distance_reduction_label,solo_balance_label,shared_balance_label
+Springfield Gardens (North)-Rochdale Village,3 / 3,2 / 3,Jamaica Center-Parsons/Archer,E J Z,2.29 mi,Locust Manor,Long Island Rail Road,0.82 mi,0.0%,0.82 mi,Beyond half a mile,64.2%,-$0.46,"+$1,069"

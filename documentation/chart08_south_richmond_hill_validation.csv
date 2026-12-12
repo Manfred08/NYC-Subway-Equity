@@ -1,0 +1,2 @@
+neighborhood,nearest_station_label,nearest_routes_label,nearest_distance_label,commuter_station_label,commuter_mode_label,commuter_distance_label,subway_sir_coverage_label,expanded_distance_label,expanded_accessibility_label,distance_reduction_label
+South Richmond Hill,111 St,A,0.25 mi,Kew Gardens,Long Island Rail Road,1.56 mi,100.0%,0.25 mi,Within half a mile,0.0%

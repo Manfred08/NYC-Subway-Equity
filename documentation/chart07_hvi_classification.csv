@@ -1,0 +1,6 @@
+hvi_score,hvi_group,hvi_description,hvi_color
+1,Lowest,Lowest relative heat vulnerability,#FEE8C8
+2,Low,Low relative heat vulnerability,#FDBB84
+3,Moderate,Moderate relative heat vulnerability,#FC8D59
+4,High,High relative heat vulnerability,#E34A33
+5,Highest,Highest relative heat vulnerability,#B30000

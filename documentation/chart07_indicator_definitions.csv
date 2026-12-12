@@ -1,0 +1,8 @@
+indicator,indicator_label,dimension,measurement,panel
+mean_surface_temp_f,Mean surface temperature,Environmental exposure,Degrees Fahrenheit,A
+mean_air_temp_f,Mean air temperature,Environmental exposure,Degrees Fahrenheit,B
+median_annual_earnings,Median annual personal earnings,Economic conditions,US dollars per year,C
+geographic_disadvantage_pct,Outside subway / SIR coverage,Geographic accessibility,Percentage of census tracts,D
+median_after_tax_fare_burden_pct,After-tax subway fare burden,Transportation affordability,Percentage of net earnings,E
+solo_deficit_pct,Modeled budget deficits - solo housing,Financial resilience,Percentage of census tracts,F
+shared_deficit_pct,Modeled budget deficits - shared housing,Financial resilience,Percentage of census tracts,F

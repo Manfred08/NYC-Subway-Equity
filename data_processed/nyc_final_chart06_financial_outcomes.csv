@@ -1,0 +1,43 @@
+housing,scenario_id,scenario,census_tracts,total_deficit_rate,financial_outcome,tract_count,tract_rate,scenario_label,scenario_position
+Solo housing,S0,Subway baseline,76,47.36842105263158,Baseline deficit,36,47.36842105263158,Subway benchmark,10.5
+Solo housing,S0,Subway baseline,76,47.36842105263158,New deficit,0,0,Subway benchmark,10.5
+Solo housing,S0,Subway baseline,76,47.36842105263158,No deficit,40,52.63157894736842,Subway benchmark,10.5
+Solo housing,S3,Monthly pass,76,56.578947368421055,Baseline deficit,36,47.36842105263158,Monthly pass,9
+Solo housing,S3,Monthly pass,76,56.578947368421055,New deficit,7,9.210526315789474,Monthly pass,9
+Solo housing,S3,Monthly pass,76,56.578947368421055,No deficit,33,43.421052631578945,Monthly pass,9
+Solo housing,S1,Off-peak tickets,76,59.21052631578947,Baseline deficit,36,47.36842105263158,Off-peak tickets,7.5
+Solo housing,S1,Off-peak tickets,76,59.21052631578947,New deficit,9,11.842105263157896,Off-peak tickets,7.5
+Solo housing,S1,Off-peak tickets,76,59.21052631578947,No deficit,31,40.78947368421053,Off-peak tickets,7.5
+Solo housing,S2,Peak tickets,76,61.8421052631579,Baseline deficit,36,47.36842105263158,Peak tickets,6
+Solo housing,S2,Peak tickets,76,61.8421052631579,New deficit,11,14.473684210526315,Peak tickets,6
+Solo housing,S2,Peak tickets,76,61.8421052631579,No deficit,29,38.1578947368421,Peak tickets,6
+Solo housing,S6,Monthly pass and subway,76,63.1578947368421,Baseline deficit,36,47.36842105263158,Monthly pass + subway,4.5
+Solo housing,S6,Monthly pass and subway,76,63.1578947368421,New deficit,12,15.789473684210526,Monthly pass + subway,4.5
+Solo housing,S6,Monthly pass and subway,76,63.1578947368421,No deficit,28,36.8421052631579,Monthly pass + subway,4.5
+Solo housing,S4,Off-peak tickets and subway,76,65.78947368421052,Baseline deficit,36,47.36842105263158,Off-peak tickets + subway,3
+Solo housing,S4,Off-peak tickets and subway,76,65.78947368421052,New deficit,14,18.42105263157895,Off-peak tickets + subway,3
+Solo housing,S4,Off-peak tickets and subway,76,65.78947368421052,No deficit,26,34.21052631578947,Off-peak tickets + subway,3
+Solo housing,S5,Peak tickets and subway,76,71.05263157894737,Baseline deficit,36,47.36842105263158,Peak tickets + subway,1.5
+Solo housing,S5,Peak tickets and subway,76,71.05263157894737,New deficit,18,23.68421052631579,Peak tickets + subway,1.5
+Solo housing,S5,Peak tickets and subway,76,71.05263157894737,No deficit,22,28.94736842105263,Peak tickets + subway,1.5
+Shared housing,S0,Subway baseline,76,10.526315789473685,Baseline deficit,8,10.526315789473685,Subway benchmark,10.5
+Shared housing,S0,Subway baseline,76,10.526315789473685,New deficit,0,0,Subway benchmark,10.5
+Shared housing,S0,Subway baseline,76,10.526315789473685,No deficit,68,89.47368421052632,Subway benchmark,10.5
+Shared housing,S3,Monthly pass,76,10.526315789473685,Baseline deficit,8,10.526315789473685,Monthly pass,9
+Shared housing,S3,Monthly pass,76,10.526315789473685,New deficit,0,0,Monthly pass,9
+Shared housing,S3,Monthly pass,76,10.526315789473685,No deficit,68,89.47368421052632,Monthly pass,9
+Shared housing,S1,Off-peak tickets,76,10.526315789473685,Baseline deficit,8,10.526315789473685,Off-peak tickets,7.5
+Shared housing,S1,Off-peak tickets,76,10.526315789473685,New deficit,0,0,Off-peak tickets,7.5
+Shared housing,S1,Off-peak tickets,76,10.526315789473685,No deficit,68,89.47368421052632,Off-peak tickets,7.5
+Shared housing,S2,Peak tickets,76,17.105263157894736,Baseline deficit,8,10.526315789473685,Peak tickets,6
+Shared housing,S2,Peak tickets,76,17.105263157894736,New deficit,5,6.578947368421052,Peak tickets,6
+Shared housing,S2,Peak tickets,76,17.105263157894736,No deficit,63,82.89473684210526,Peak tickets,6
+Shared housing,S6,Monthly pass and subway,76,17.105263157894736,Baseline deficit,8,10.526315789473685,Monthly pass + subway,4.5
+Shared housing,S6,Monthly pass and subway,76,17.105263157894736,New deficit,5,6.578947368421052,Monthly pass + subway,4.5
+Shared housing,S6,Monthly pass and subway,76,17.105263157894736,No deficit,63,82.89473684210526,Monthly pass + subway,4.5
+Shared housing,S4,Off-peak tickets and subway,76,17.105263157894736,Baseline deficit,8,10.526315789473685,Off-peak tickets + subway,3
+Shared housing,S4,Off-peak tickets and subway,76,17.105263157894736,New deficit,5,6.578947368421052,Off-peak tickets + subway,3
+Shared housing,S4,Off-peak tickets and subway,76,17.105263157894736,No deficit,63,82.89473684210526,Off-peak tickets + subway,3
+Shared housing,S5,Peak tickets and subway,76,19.736842105263158,Baseline deficit,8,10.526315789473685,Peak tickets + subway,1.5
+Shared housing,S5,Peak tickets and subway,76,19.736842105263158,New deficit,7,9.210526315789474,Peak tickets + subway,1.5
+Shared housing,S5,Peak tickets and subway,76,19.736842105263158,No deficit,61,80.26315789473684,Peak tickets + subway,1.5

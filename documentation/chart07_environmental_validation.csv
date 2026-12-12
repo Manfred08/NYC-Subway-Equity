@@ -1,0 +1,2 @@
+total_tracts,missing_surface_temperature,missing_air_temperature,reliable_surface_temperature,reliable_air_temperature,mean_surface_temp_f,median_surface_temp_f,minimum_surface_temp_f,maximum_surface_temp_f,mean_air_temp_f,median_air_temp_f,minimum_air_temp_f,maximum_air_temp_f,mean_surface_air_difference_f
+2325,0,0,2325,2325,93.9149443647454,94.2423084828628,74.28856618691557,103.1666322146782,80.94107127799964,81.36072932231096,71.48817818624968,85.11302968037934,12.97387308674576

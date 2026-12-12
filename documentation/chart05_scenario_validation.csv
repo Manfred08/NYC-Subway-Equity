@@ -1,0 +1,8 @@
+scenario_id,scenario,fare_zones,census_tracts,population
+S0,Subway baseline,3,77,232367
+S1,Off-peak tickets,3,77,232367
+S2,Peak tickets,3,77,232367
+S3,Monthly pass,3,77,232367
+S4,Off-peak tickets and subway,3,77,232367
+S5,Peak tickets and subway,3,77,232367
+S6,Monthly pass and subway,3,77,232367

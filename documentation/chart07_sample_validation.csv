@@ -1,0 +1,6 @@
+hvi_score,hvi_group,analytical_tracts,analytical_population,census_tracts,population,reliable_hvi,affordability_eligible,jointly_eligible,excluded_tracts,additional_complete_case_exclusions,analytical_coverage_pct
+1,Lowest,260,1160234,292,1183086,286,263,260,32,0,89.04109589041096
+2,Low,348,1427098,379,1469877,372,355,348,31,0,91.82058047493403
+3,Moderate,432,1552521,458,1579504,453,435,432,26,0,94.32314410480349
+4,High,575,2166085,609,2200563,604,579,575,34,0,94.41707717569787
+5,Highest,539,1998127,578,2050814,572,543,539,39,0,93.25259515570934

@@ -1,0 +1,37 @@
+rail_zone,nearest_commuter_mode,nearest_commuter_zone,scenario_id,scenario,census_tracts,population,monthly_transportation_cost,annualized_transportation_cost,additional_monthly_cost,transportation_cost_increase_pct,subway_benchmark,additional_cost,additional_annual_cost,additional_cost_pct,additional_cost_label,scenario_label,scenario_position,zone_offset,plot_position,label_position
+Metro-North Zone 2,Metro-North Railroad,2,S3,Monthly pass,14,46861,180,2160,52.400000000000006,41.06583072100314,127.6,52.4,628.8,41.06583072100314,+$52.40,"Monthly
+pass",4,-1,3,64.4
+LIRR Zone 3,Long Island Rail Road,3,S3,Monthly pass,62,180663,198,2376,70.4,55.172413793103445,127.6,70.4,844.8,55.17241379310346,+$70.40,"Monthly
+pass",4,0,4,82.4
+LIRR Zone 4,Long Island Rail Road,4,S3,Monthly pass,1,4843,253,3036,125.4,98.27586206896552,127.6,125.4,1504.8,98.27586206896552,+$125.40,"Monthly
+pass",4,1,5,137.4
+Metro-North Zone 2,Metro-North Railroad,2,S1,Off-peak tickets,14,46861,220,2640,92.4,72.41379310344828,127.6,92.4,1108.8,72.41379310344828,+$92.40,"Off-peak
+tickets",8,-1,7,104.4
+LIRR Zone 3,Long Island Rail Road,3,S1,Off-peak tickets,62,180663,220,2640,92.4,72.41379310344828,127.6,92.4,1108.8,72.41379310344828,+$92.40,"Off-peak
+tickets",8,0,8,104.4
+LIRR Zone 4,Long Island Rail Road,4,S1,Off-peak tickets,1,4843,429,5148,301.4,236.20689655172416,127.6,301.4,3616.8,236.2068965517241,+$301.40,"Off-peak
+tickets",8,1,9,313.4
+Metro-North Zone 2,Metro-North Railroad,2,S2,Peak tickets,14,46861,308,3696,180.4,141.3793103448276,127.6,180.4,2164.8,141.37931034482762,+$180.40,"Peak
+tickets",12,-1,11,192.4
+LIRR Zone 3,Long Island Rail Road,3,S2,Peak tickets,62,180663,308,3696,180.4,141.3793103448276,127.6,180.4,2164.8,141.37931034482762,+$180.40,"Peak
+tickets",12,0,12,192.4
+LIRR Zone 4,Long Island Rail Road,4,S2,Peak tickets,1,4843,572,6864,444.4,348.2758620689656,127.6,444.4,5332.8,348.2758620689655,+$444.40,"Peak
+tickets",12,1,13,456.4
+Metro-North Zone 2,Metro-North Railroad,2,S6,Monthly pass and subway,14,46861,307.6,3691.2,180.00000000000003,141.06583072100318,127.6,180,2160,141.06583072100312,+$180.00,"Monthly pass
++ subway",16,-1,15,192
+LIRR Zone 3,Long Island Rail Road,3,S6,Monthly pass and subway,62,180663,325.6,3907.2,198.00000000000003,155.17241379310346,127.6,198,2376,155.17241379310346,+$198.00,"Monthly pass
++ subway",16,0,16,210
+LIRR Zone 4,Long Island Rail Road,4,S6,Monthly pass and subway,1,4843,380.6,4567.200000000001,253.00000000000003,198.2758620689656,127.6,253,3036,198.27586206896552,+$253.00,"Monthly pass
++ subway",16,1,17,265
+Metro-North Zone 2,Metro-North Railroad,2,S4,Off-peak tickets and subway,14,46861,347.6,4171.200000000001,220.00000000000003,172.4137931034483,127.6,220,2640,172.41379310344828,+$220.00,"Off-peak tickets
++ subway",20,-1,19,232
+LIRR Zone 3,Long Island Rail Road,3,S4,Off-peak tickets and subway,62,180663,347.6,4171.200000000001,220.00000000000003,172.4137931034483,127.6,220,2640,172.41379310344828,+$220.00,"Off-peak tickets
++ subway",20,0,20,232
+LIRR Zone 4,Long Island Rail Road,4,S4,Off-peak tickets and subway,1,4843,556.6,6679.200000000001,429,336.2068965517242,127.6,429,5148,336.2068965517241,+$429.00,"Off-peak tickets
++ subway",20,1,21,441
+Metro-North Zone 2,Metro-North Railroad,2,S5,Peak tickets and subway,14,46861,435.6,5227.200000000001,308,241.3793103448276,127.6,308,3696,241.3793103448276,+$308.00,"Peak tickets
++ subway",24,-1,23,320
+LIRR Zone 3,Long Island Rail Road,3,S5,Peak tickets and subway,62,180663,435.6,5227.200000000001,308,241.3793103448276,127.6,308,3696,241.3793103448276,+$308.00,"Peak tickets
++ subway",24,0,24,320
+LIRR Zone 4,Long Island Rail Road,4,S5,Peak tickets and subway,1,4843,699.6,8395.2,572,448.2758620689656,127.6,572,6864,448.2758620689656,+$572.00,"Peak tickets
++ subway",24,1,25,584

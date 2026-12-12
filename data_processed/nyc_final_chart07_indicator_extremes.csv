@@ -1,0 +1,15 @@
+indicator,indicator_label,measurement,hvi_score,hvi_group,value,extreme_type
+mean_surface_temp_f,Mean surface temperature,Degrees Fahrenheit,1,Lowest,92.15600054014958,Lowest observed value
+mean_surface_temp_f,Mean surface temperature,Degrees Fahrenheit,5,Highest,94.81035389415088,Highest observed value
+mean_air_temp_f,Mean air temperature,Degrees Fahrenheit,1,Lowest,79.89503148837218,Lowest observed value
+mean_air_temp_f,Mean air temperature,Degrees Fahrenheit,4,High,81.43172809749669,Highest observed value
+median_annual_earnings,Median annual personal earnings,US dollars per year,1,Lowest,72267.5,Highest observed value
+median_annual_earnings,Median annual personal earnings,US dollars per year,4,High,42200,Lowest observed value
+geographic_disadvantage_pct,Outside subway / SIR coverage,Percentage of census tracts,1,Lowest,39.23076923076923,Highest observed value
+geographic_disadvantage_pct,Outside subway / SIR coverage,Percentage of census tracts,4,High,24.869565217391305,Lowest observed value
+median_after_tax_fare_burden_pct,After-tax subway fare burden,Percentage of net earnings,1,Lowest,2.8747781351123476,Lowest observed value
+median_after_tax_fare_burden_pct,After-tax subway fare burden,Percentage of net earnings,4,High,4.644795117577746,Highest observed value
+shared_deficit_pct,Modeled budget deficits - shared housing,Percentage of census tracts,1,Lowest,0.38461538461538464,Lowest observed value
+shared_deficit_pct,Modeled budget deficits - shared housing,Percentage of census tracts,4,High,9.391304347826086,Highest observed value
+solo_deficit_pct,Modeled budget deficits - solo housing,Percentage of census tracts,1,Lowest,18.846153846153847,Lowest observed value
+solo_deficit_pct,Modeled budget deficits - solo housing,Percentage of census tracts,4,High,64.52173913043478,Highest observed value

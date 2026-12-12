@@ -1,0 +1,3 @@
+dataset,census_tracts,columns,file_size_mb,under_2mb
+Full publication dataset,2325,113,3.692404,FALSE
+Lightweight publication dataset,2325,59,2.334184,FALSE

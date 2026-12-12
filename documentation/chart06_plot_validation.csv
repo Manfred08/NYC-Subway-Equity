@@ -1,0 +1,15 @@
+housing,scenario_id,outcome_categories,total_tracts,total_rate,valid_tract_count,valid_percentage
+Solo housing,S0,3,76,100,TRUE,TRUE
+Solo housing,S1,3,76,100,TRUE,TRUE
+Solo housing,S2,3,76,100,TRUE,TRUE
+Solo housing,S3,3,76,100,TRUE,TRUE
+Solo housing,S4,3,76,100,TRUE,TRUE
+Solo housing,S5,3,76,100,TRUE,TRUE
+Solo housing,S6,3,76,100,TRUE,TRUE
+Shared housing,S0,3,76,100,TRUE,TRUE
+Shared housing,S1,3,76,100,TRUE,TRUE
+Shared housing,S2,3,76,100,TRUE,TRUE
+Shared housing,S3,3,76,100,TRUE,TRUE
+Shared housing,S4,3,76,100,TRUE,TRUE
+Shared housing,S5,3,76,100,TRUE,TRUE
+Shared housing,S6,3,76,100,TRUE,TRUE

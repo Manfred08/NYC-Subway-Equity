@@ -1,0 +1,2 @@
+total_tracts,subway_sir_covered,subway_sir_uncovered,commuter_rail_covered,expanded_network_covered,expanded_network_uncovered,newly_covered,newly_covered_consistency,expanded_threshold_consistency,expanded_disadvantage_consistency
+2325,1547,778,272,1624,701,77,TRUE,TRUE,TRUE

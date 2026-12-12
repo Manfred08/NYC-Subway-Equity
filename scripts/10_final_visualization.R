@@ -4886,3 +4886,10131 @@ cat(
   "==============================================\n")
 
 message("Final Chart 4 completed and exported.")
+
+# 6. Chart 5: Additional commuting costs --------------------
+
+# Examine the additional transportation expenditure
+# associated with commuter rail accessibility in census
+# tracts located outside the original subway and Staten
+# Island Railway accessibility coverage.
+#
+# Compare six commuter rail fare scenarios against the
+# hypothetical monthly subway expenditure benchmark.
+#
+# Construct a vertical grouped lollipop chart with
+# sufficient horizontal spacing between fare zones
+# and clearly visible expenditure annotations.
+
+
+# 6.1. Load processed commuter rail datasets ----------------
+
+chart5_transport <- read_csv(
+  "data_processed/nyc_commuter_transportation_cost_summary.csv",
+  show_col_types = FALSE
+)
+
+chart5_monthly_pass <- read_csv(
+  "data_processed/nyc_commuter_monthly_pass_summary.csv",
+  show_col_types = FALSE
+)
+
+chart5_scenarios <- read_csv(
+  "data_processed/transportation_scenario_lookup.csv",
+  show_col_types = FALSE
+)
+
+
+# Display imported dataset dimensions
+
+print(dim(chart5_transport))
+
+print(dim(chart5_monthly_pass))
+
+print(dim(chart5_scenarios))
+
+
+# 6.2. Validate source datasets -----------------------------
+
+# Establish required transportation expenditure variables
+
+chart5_required_variables <- c(
+  "nearest_commuter_mode",
+  "nearest_commuter_zone",
+  "scenario_id",
+  "scenario",
+  "census_tracts",
+  "population",
+  "monthly_transportation_cost",
+  "annualized_transportation_cost",
+  "additional_monthly_cost",
+  "transportation_cost_increase_pct"
+)
+
+
+# Validate required variables and dataset dimensions
+
+stopifnot(
+  all(
+    chart5_required_variables %in%
+      names(chart5_transport)
+  ),
+  
+  nrow(chart5_transport) == 21,
+  
+  nrow(chart5_monthly_pass) == 3,
+  
+  n_distinct(
+    chart5_transport$scenario_id
+  ) == 7,
+  
+  !anyNA(
+    chart5_transport$monthly_transportation_cost
+  ),
+  
+  !anyNA(
+    chart5_transport$additional_monthly_cost
+  ),
+  
+  all(
+    chart5_transport$monthly_transportation_cost > 0
+  )
+)
+
+
+# Validate scenario coverage
+
+chart5_scenario_validation <- chart5_transport %>%
+  group_by(
+    scenario_id,
+    scenario
+  ) %>%
+  summarise(
+    fare_zones = n(),
+    
+    census_tracts = sum(
+      census_tracts
+    ),
+    
+    population = sum(
+      population
+    ),
+    
+    .groups = "drop"
+  )
+
+
+stopifnot(
+  nrow(chart5_scenario_validation) == 7,
+  
+  all(
+    chart5_scenario_validation$fare_zones == 3
+  ),
+  
+  all(
+    chart5_scenario_validation$census_tracts == 77
+  ),
+  
+  all(
+    chart5_scenario_validation$population == 232367
+  )
+)
+
+
+print(chart5_scenario_validation)
+
+
+# 6.3. Establish geographic coverage ------------------------
+
+# Use the subway benchmark scenario to establish the
+# number of newly accessible census tracts and residents
+# without duplicating observations across fare scenarios.
+
+chart5_geographic_coverage <- chart5_transport %>%
+  filter(
+    scenario_id == "S0"
+  ) %>%
+  summarise(
+    fare_zones = n(),
+    
+    census_tracts = sum(
+      census_tracts
+    ),
+    
+    population = sum(
+      population
+    )
+  )
+
+
+stopifnot(
+  chart5_geographic_coverage$fare_zones == 3,
+  
+  chart5_geographic_coverage$census_tracts == 77,
+  
+  chart5_geographic_coverage$population == 232367
+)
+
+
+print(chart5_geographic_coverage)
+
+
+# 6.4. Prepare transportation expenditure summary -----------
+
+# Establish consistent commuter rail fare zone labels
+# using the original railroad names and fare zone numbers.
+
+chart5_transport_summary <- chart5_transport %>%
+  mutate(
+    rail_zone = case_when(
+      nearest_commuter_mode == "Metro-North Railroad" &
+        nearest_commuter_zone == 2 ~ "Metro-North Zone 2",
+      
+      nearest_commuter_mode == "Long Island Rail Road" &
+        nearest_commuter_zone == 3 ~ "LIRR Zone 3",
+      
+      nearest_commuter_mode == "Long Island Rail Road" &
+        nearest_commuter_zone == 4 ~ "LIRR Zone 4",
+      
+      TRUE ~ NA_character_
+    )
+  ) %>%
+  select(
+    rail_zone,
+    nearest_commuter_mode,
+    nearest_commuter_zone,
+    scenario_id,
+    scenario,
+    census_tracts,
+    population,
+    monthly_transportation_cost,
+    annualized_transportation_cost,
+    additional_monthly_cost,
+    transportation_cost_increase_pct
+  )
+
+
+# Validate commuter rail fare zone classifications
+
+stopifnot(
+  !anyNA(
+    chart5_transport_summary$rail_zone
+  ),
+  
+  n_distinct(
+    chart5_transport_summary$rail_zone
+  ) == 3
+)
+
+
+# Validate transportation expenditure by fare zone
+
+chart5_transport_validation <- chart5_transport_summary %>%
+  group_by(
+    rail_zone
+  ) %>%
+  summarise(
+    fare_scenarios = n_distinct(
+      scenario_id
+    ),
+    
+    consistent_tract_count = n_distinct(
+      census_tracts
+    ) == 1,
+    
+    consistent_population = n_distinct(
+      population
+    ) == 1,
+    
+    census_tracts = first(
+      census_tracts
+    ),
+    
+    population = first(
+      population
+    ),
+    
+    .groups = "drop"
+  )
+
+
+stopifnot(
+  nrow(chart5_transport_validation) == 3,
+  
+  all(
+    chart5_transport_validation$fare_scenarios == 7
+  ),
+  
+  all(
+    chart5_transport_validation$consistent_tract_count
+  ),
+  
+  all(
+    chart5_transport_validation$consistent_population
+  ),
+  
+  sum(
+    chart5_transport_validation$census_tracts
+  ) == 77,
+  
+  sum(
+    chart5_transport_validation$population
+  ) == 232367
+)
+
+
+print(
+  chart5_transport_validation,
+  width = Inf
+)
+
+
+# Prepare transportation expenditure comparison
+
+chart5_transport_comparison <- chart5_transport_summary %>%
+  select(
+    rail_zone,
+    census_tracts,
+    population,
+    scenario_id,
+    monthly_transportation_cost
+  ) %>%
+  pivot_wider(
+    names_from = scenario_id,
+    values_from = monthly_transportation_cost
+  ) %>%
+  rename(
+    subway_baseline = S0,
+    off_peak_tickets = S1,
+    peak_tickets = S2,
+    monthly_pass = S3,
+    off_peak_with_subway = S4,
+    peak_with_subway = S5,
+    monthly_pass_with_subway = S6
+  )
+
+
+print(
+  chart5_transport_comparison,
+  width = Inf
+)
+
+
+message(
+  "Chart 5 transportation expenditure summary validated."
+)
+
+
+# 6.5. Compare monthly commuter rail passes -----------------
+
+# Compare monthly commuter rail passes with individual
+# off-peak and peak ticket purchases.
+
+chart5_pass_comparison <- chart5_transport_summary %>%
+  filter(
+    scenario_id %in% c(
+      "S0",
+      "S1",
+      "S2",
+      "S3"
+    )
+  ) %>%
+  select(
+    rail_zone,
+    census_tracts,
+    population,
+    scenario_id,
+    monthly_transportation_cost
+  ) %>%
+  pivot_wider(
+    names_from = scenario_id,
+    values_from = monthly_transportation_cost
+  ) %>%
+  rename(
+    subway_cost = S0,
+    off_peak_cost = S1,
+    peak_cost = S2,
+    monthly_pass_cost = S3
+  ) %>%
+  mutate(
+    monthly_savings_vs_off_peak = round(
+      off_peak_cost - monthly_pass_cost,
+      2
+    ),
+    
+    monthly_savings_vs_peak = round(
+      peak_cost - monthly_pass_cost,
+      2
+    ),
+    
+    additional_cost_vs_subway = round(
+      monthly_pass_cost - subway_cost,
+      2
+    ),
+    
+    annual_savings_vs_off_peak = round(
+      monthly_savings_vs_off_peak * 12,
+      2
+    ),
+    
+    annual_savings_vs_peak = round(
+      monthly_savings_vs_peak * 12,
+      2
+    ),
+    
+    additional_annual_cost_vs_subway = round(
+      additional_cost_vs_subway * 12,
+      2
+    )
+  )
+
+
+# Validate monthly pass expenditure comparisons
+
+stopifnot(
+  nrow(chart5_pass_comparison) == 3,
+  
+  all(
+    chart5_pass_comparison$monthly_savings_vs_off_peak > 0
+  ),
+  
+  all(
+    chart5_pass_comparison$monthly_savings_vs_peak > 0
+  ),
+  
+  all(
+    chart5_pass_comparison$additional_cost_vs_subway > 0
+  )
+)
+
+
+print(
+  chart5_pass_comparison,
+  width = Inf
+)
+
+
+# 6.6. Establish subway expenditure benchmark ---------------
+
+# The subway benchmark represents the hypothetical
+# expenditure associated with 44 one-way subway trips
+# per month at the historical fare of $2.90 per trip.
+
+chart5_monthly_trips <- 44
+
+chart5_subway_fare <- 2.90
+
+chart5_subway_benchmark <- round(
+  chart5_monthly_trips * chart5_subway_fare,
+  2
+)
+
+
+# Validate benchmark against processed transportation data
+
+chart5_benchmark_validation <- chart5_transport_summary %>%
+  filter(
+    scenario_id == "S0"
+  ) %>%
+  summarise(
+    fare_zones = n_distinct(
+      rail_zone
+    ),
+    
+    minimum_cost = min(
+      monthly_transportation_cost
+    ),
+    
+    maximum_cost = max(
+      monthly_transportation_cost
+    ),
+    
+    valid_benchmark = all(
+      near(
+        monthly_transportation_cost,
+        chart5_subway_benchmark
+      )
+    )
+  )
+
+
+stopifnot(
+  near(
+    chart5_subway_benchmark,
+    127.60
+  ),
+  
+  chart5_benchmark_validation$fare_zones == 3,
+  
+  chart5_benchmark_validation$valid_benchmark
+)
+
+
+print(chart5_benchmark_validation)
+
+
+# 6.7. Calculate additional commuting expenditure -----------
+
+# Calculate additional monthly transportation expenditure
+# relative to the hypothetical subway benchmark.
+#
+# Retain the original total transportation expenditure
+# and annualized expenditure for supporting documentation.
+
+chart5_additional_cost_data <- chart5_transport_summary %>%
+  filter(
+    scenario_id != "S0"
+  ) %>%
+  mutate(
+    subway_benchmark = chart5_subway_benchmark,
+    
+    additional_cost = round(
+      monthly_transportation_cost - subway_benchmark,
+      2
+    ),
+    
+    additional_annual_cost = round(
+      additional_cost * 12,
+      2
+    ),
+    
+    additional_cost_pct = (
+      additional_cost / subway_benchmark
+    ) * 100,
+    
+    additional_cost_label = paste0(
+      "+",
+      scales::dollar(
+        additional_cost,
+        accuracy = 0.01
+      )
+    )
+  )
+
+
+# Validate calculated additional transportation expenditure
+
+chart5_additional_cost_validation <-
+  chart5_additional_cost_data %>%
+  group_by(
+    rail_zone
+  ) %>%
+  summarise(
+    fare_scenarios = n_distinct(
+      scenario_id
+    ),
+    
+    minimum_additional_cost = min(
+      additional_cost
+    ),
+    
+    maximum_additional_cost = max(
+      additional_cost
+    ),
+    
+    valid_additional_cost = all(
+      near(
+        additional_cost,
+        additional_monthly_cost
+      )
+    ),
+    
+    positive_additional_cost = all(
+      additional_cost > 0
+    ),
+    
+    .groups = "drop"
+  )
+
+
+stopifnot(
+  nrow(chart5_additional_cost_data) == 18,
+  
+  n_distinct(
+    chart5_additional_cost_data$rail_zone
+  ) == 3,
+  
+  n_distinct(
+    chart5_additional_cost_data$scenario_id
+  ) == 6,
+  
+  !anyNA(
+    chart5_additional_cost_data$additional_cost
+  ),
+  
+  all(
+    chart5_additional_cost_validation$fare_scenarios == 6
+  ),
+  
+  all(
+    chart5_additional_cost_validation$valid_additional_cost
+  ),
+  
+  all(
+    chart5_additional_cost_validation$positive_additional_cost
+  )
+)
+
+
+print(chart5_additional_cost_validation)
+
+
+# 6.8. Prepare final visualization data ---------------------
+
+# Establish scenario display order from left to right
+
+chart5_scenario_order <- c(
+  "S3",
+  "S1",
+  "S2",
+  "S6",
+  "S4",
+  "S5"
+)
+
+
+# Establish descriptive fare scenario labels
+#
+# Use multiline labels to prevent overlapping scenario
+# descriptions along the horizontal axis.
+
+chart5_scenario_labels <- c(
+  "S3" = "Monthly\npass",
+  
+  "S1" = "Off-peak\ntickets",
+  
+  "S2" = "Peak\ntickets",
+  
+  "S6" = "Monthly pass\n+ subway",
+  
+  "S4" = "Off-peak tickets\n+ subway",
+  
+  "S5" = "Peak tickets\n+ subway"
+)
+
+
+# Establish commuter rail fare zone order
+
+chart5_zone_order <- c(
+  "Metro-North Zone 2",
+  "LIRR Zone 3",
+  "LIRR Zone 4"
+)
+
+
+# Establish horizontal spacing between fare scenario groups
+
+chart5_scenario_spacing <- 4
+
+
+# Establish horizontal spacing between individual fare zones
+#
+# Explicit numeric offsets ensure that observations
+# with identical expenditure values remain separated.
+
+chart5_zone_offsets <- c(
+  "Metro-North Zone 2" = -1,
+  "LIRR Zone 3" = 0,
+  "LIRR Zone 4" = 1
+)
+
+
+# Establish vertical spacing between points and labels
+
+chart5_label_offset <- 12
+
+
+# Prepare vertical lollipop chart data
+
+chart5_cost_plot_data <- chart5_additional_cost_data %>%
+  mutate(
+    scenario_label = factor(
+      scenario_id,
+      levels = chart5_scenario_order,
+      labels = unname(
+        chart5_scenario_labels[
+          chart5_scenario_order
+        ]
+      )
+    ),
+    
+    rail_zone = factor(
+      rail_zone,
+      levels = chart5_zone_order
+    ),
+    
+    scenario_position = as.numeric(
+      scenario_label
+    ) * chart5_scenario_spacing,
+    
+    zone_offset = unname(
+      chart5_zone_offsets[
+        as.character(rail_zone)
+      ]
+    ),
+    
+    plot_position = scenario_position +
+      zone_offset,
+    
+    label_position = additional_cost +
+      chart5_label_offset
+  ) %>%
+  arrange(
+    scenario_position,
+    rail_zone
+  )
+
+
+# Validate visualization data and plot positions
+
+chart5_plot_validation <- chart5_cost_plot_data %>%
+  group_by(
+    scenario_id,
+    scenario_label
+  ) %>%
+  summarise(
+    fare_zones = n_distinct(
+      rail_zone
+    ),
+    
+    observations = n(),
+    
+    unique_plot_positions = n_distinct(
+      plot_position
+    ),
+    
+    minimum_horizontal_spacing = min(
+      diff(
+        sort(plot_position)
+      )
+    ),
+    
+    minimum_additional_cost = min(
+      additional_cost
+    ),
+    
+    maximum_additional_cost = max(
+      additional_cost
+    ),
+    
+    .groups = "drop"
+  )
+
+
+stopifnot(
+  nrow(chart5_cost_plot_data) == 18,
+  
+  nrow(chart5_plot_validation) == 6,
+  
+  !anyNA(
+    chart5_cost_plot_data$scenario_label
+  ),
+  
+  !anyNA(
+    chart5_cost_plot_data$rail_zone
+  ),
+  
+  !anyNA(
+    chart5_cost_plot_data$plot_position
+  ),
+  
+  all(
+    chart5_plot_validation$fare_zones == 3
+  ),
+  
+  all(
+    chart5_plot_validation$observations == 3
+  ),
+  
+  all(
+    chart5_plot_validation$unique_plot_positions == 3
+  ),
+  
+  all(
+    near(
+      chart5_plot_validation$minimum_horizontal_spacing,
+      1
+    )
+  ),
+  
+  n_distinct(
+    chart5_cost_plot_data$plot_position
+  ) == 18
+)
+
+
+print(chart5_plot_validation)
+
+
+# Display prepared visualization data
+
+print(
+  chart5_cost_plot_data %>%
+    select(
+      rail_zone,
+      scenario_id,
+      scenario_label,
+      monthly_transportation_cost,
+      subway_benchmark,
+      additional_cost,
+      additional_annual_cost,
+      plot_position,
+      label_position
+    ),
+  n = Inf,
+  width = Inf
+)
+
+
+# 6.9. Establish chart design and supporting text -----------
+
+# Establish commuter rail fare zone colors
+
+chart5_zone_colors <- c(
+  "Metro-North Zone 2" = "#0072B2",
+  "LIRR Zone 3" = "#E69F00",
+  "LIRR Zone 4" = "#737373"
+)
+
+
+# Establish fare zone legend labels
+
+chart5_zone_labels <- c(
+  "Metro-North Zone 2" =
+    "Metro-North Zone 2 (14 tracts)",
+  
+  "LIRR Zone 3" =
+    "LIRR Zone 3 (62 tracts)",
+  
+  "LIRR Zone 4" =
+    "LIRR Zone 4 (1 tract)"
+)
+
+
+# Establish horizontal axis positions
+
+chart5_x_breaks <- seq_along(
+  chart5_scenario_order
+) * chart5_scenario_spacing
+
+
+# Establish horizontal axis limits
+#
+# Include additional space before the first scenario
+# and after the final scenario.
+
+chart5_x_limits <- c(
+  0.5,
+  length(chart5_scenario_order) + 0.5
+) * chart5_scenario_spacing
+
+
+# Establish vertical expenditure axis
+#
+# Reserve sufficient space above the maximum additional
+# transportation expenditure for rotated dollar labels.
+
+chart5_y_max <- 720
+
+chart5_y_breaks <- seq(
+  0,
+  600,
+  100
+)
+
+
+# Establish subtle separators between fare scenario groups
+
+chart5_group_separators <- tibble(
+  separator_position = seq(
+    1.5,
+    length(chart5_scenario_order) - 0.5,
+    1
+  ) * chart5_scenario_spacing
+)
+
+
+# Establish chart title and subtitle
+
+chart5_title <- paste0(
+  "Commuter rail access comes ",
+  "at an additional cost"
+)
+
+chart5_subtitle <- paste0(
+  "Additional monthly expenditure above ",
+  "the $127.60 subway benchmark"
+)
+
+
+# Establish methodological notes and source attribution
+
+chart5_caption <- paste0(
+  "Notes: Transportation expenditure assumes ",
+  "44 one-way trips per month. ",
+  "The subway benchmark is hypothetical.\n",
+  
+  "Analysis covers 77 census tracts newly accessible ",
+  "through commuter rail, representing 232,367 residents.\n",
+  
+  "Monthly passes and individual tickets reflect ",
+  "the fare schedules used in the underlying analysis.\n",
+  
+  "Source: Author's commuter rail accessibility ",
+  "and affordability analysis."
+)
+
+
+# Establish publication dimensions
+#
+# Use a landscape canvas to provide sufficient
+# horizontal spacing for all 18 lollipops.
+
+chart5_export_width <- 16
+
+chart5_export_height <- 10
+
+
+# Validate visualization settings
+
+stopifnot(
+  all(
+    chart5_zone_order %in%
+      names(chart5_zone_colors)
+  ),
+  
+  all(
+    chart5_zone_order %in%
+      names(chart5_zone_labels)
+  ),
+  
+  min(
+    chart5_cost_plot_data$plot_position
+  ) > chart5_x_limits[1],
+  
+  max(
+    chart5_cost_plot_data$plot_position
+  ) < chart5_x_limits[2],
+  
+  max(
+    chart5_cost_plot_data$label_position
+  ) < chart5_y_max,
+  
+  chart5_scenario_spacing >
+    (
+      max(chart5_zone_offsets) -
+        min(chart5_zone_offsets)
+    )
+)
+
+
+message(
+  "Chart 5 visualization data prepared and validated."
+)
+
+
+# 6.10. Construct final chart -------------------------------
+
+# Construct a vertical grouped lollipop chart illustrating
+# additional monthly transportation expenditure across
+# six commuter rail fare scenarios and three fare zones.
+#
+# Maintain sufficient horizontal spacing between
+# individual fare zones and rotate expenditure labels
+# vertically to prevent overlapping annotations.
+
+chart5 <- ggplot(
+  chart5_cost_plot_data
+) +
+  
+  # Separate individual fare scenario groups
+  
+  geom_vline(
+    data = chart5_group_separators,
+    aes(
+      xintercept = separator_position
+    ),
+    color = "#E5E5E5",
+    linewidth = 0.4,
+    linetype = "dashed"
+  ) +
+  
+  # Establish the zero additional expenditure benchmark
+  
+  geom_hline(
+    yintercept = 0,
+    color = "#888888",
+    linewidth = 0.6
+  ) +
+  
+  # Construct vertical lollipop stems
+  
+  geom_segment(
+    aes(
+      x = plot_position,
+      xend = plot_position,
+      y = 0,
+      yend = additional_cost,
+      color = rail_zone
+    ),
+    linewidth = 1.1,
+    alpha = 0.85,
+    lineend = "round",
+    show.legend = FALSE
+  ) +
+  
+  # Display additional transportation expenditure points
+  
+  geom_point(
+    aes(
+      x = plot_position,
+      y = additional_cost,
+      color = rail_zone
+    ),
+    size = 4
+  ) +
+  
+  # Annotate additional monthly expenditure
+  #
+  # Rotate annotations by 90 degrees to ensure that
+  # identical and similar expenditure values remain
+  # independently readable.
+  
+  geom_text(
+    aes(
+      x = plot_position,
+      y = label_position,
+      label = additional_cost_label
+    ),
+    angle = 90,
+    hjust = 0,
+    vjust = 0.5,
+    size = 4.5,
+    fontface = "bold",
+    color = "#222222"
+  ) +
+  
+  # Establish commuter rail fare zone colors and labels
+  
+  scale_color_manual(
+    values = chart5_zone_colors,
+    breaks = chart5_zone_order,
+    labels = unname(
+      chart5_zone_labels[
+        chart5_zone_order
+      ]
+    )
+  ) +
+  
+  # Establish fare scenario labels and horizontal spacing
+  
+  scale_x_continuous(
+    breaks = chart5_x_breaks,
+    
+    labels = unname(
+      chart5_scenario_labels[
+        chart5_scenario_order
+      ]
+    ),
+    
+    limits = chart5_x_limits,
+    
+    expand = expansion(
+      mult = c(0, 0)
+    )
+  ) +
+  
+  # Establish additional monthly expenditure axis
+  
+  scale_y_continuous(
+    breaks = chart5_y_breaks,
+    
+    labels = scales::label_dollar(
+      accuracy = 1
+    ),
+    
+    limits = c(
+      0,
+      chart5_y_max
+    ),
+    
+    expand = expansion(
+      mult = c(0, 0)
+    )
+  ) +
+  
+  # Establish legend layout
+  
+  guides(
+    color = guide_legend(
+      nrow = 1,
+      byrow = TRUE,
+      override.aes = list(
+        size = 4.5,
+        alpha = 1
+      )
+    )
+  ) +
+  
+  # Establish chart annotations
+  
+  labs(
+    title = chart5_title,
+    subtitle = chart5_subtitle,
+    x = NULL,
+    y = "Additional monthly transportation cost",
+    color = NULL,
+    caption = chart5_caption
+  ) +
+  
+  # Establish publication-ready visualization theme
+  
+  theme_minimal(
+    base_size = 13
+  ) +
+  
+  theme(
+    plot.title.position = "plot",
+    
+    plot.title = element_text(
+      size = 25,
+      face = "bold",
+      color = "#222222",
+      margin = margin(
+        b = 10
+      )
+    ),
+    
+    plot.subtitle = element_text(
+      size = 14,
+      color = "#555555",
+      margin = margin(
+        b = 20
+      )
+    ),
+    
+    axis.title.x = element_blank(),
+    
+    axis.title.y = element_text(
+      size = 12.5,
+      color = "#555555",
+      margin = margin(
+        r = 16
+      )
+    ),
+    
+    axis.text.x = element_text(
+      size = 13,
+      face = "bold",
+      color = "#333333",
+      lineheight = 1.15,
+      margin = margin(
+        t = 12
+      )
+    ),
+    
+    axis.text.y = element_text(
+      size = 12,
+      color = "#555555",
+      margin = margin(
+        r = 8
+      )
+    ),
+    
+    axis.ticks = element_blank(),
+    
+    panel.grid.major.x = element_blank(),
+    
+    panel.grid.major.y = element_line(
+      color = "#E8E8E8",
+      linewidth = 0.4
+    ),
+    
+    panel.grid.minor = element_blank(),
+    
+    panel.background = element_rect(
+      fill = "white",
+      color = NA
+    ),
+    
+    plot.background = element_rect(
+      fill = "white",
+      color = NA
+    ),
+    
+    legend.position = "top",
+    
+    legend.justification = "left",
+    
+    legend.title = element_blank(),
+    
+    legend.text = element_text(
+      size = 12,
+      color = "#333333"
+    ),
+    
+    legend.key.width = grid::unit(
+      0.5,
+      "cm"
+    ),
+    
+    legend.key.height = grid::unit(
+      0.5,
+      "cm"
+    ),
+    
+    legend.spacing.x = grid::unit(
+      0.35,
+      "cm"
+    ),
+    
+    legend.margin = margin(
+      t = 0,
+      r = 0,
+      b = 20,
+      l = 0
+    ),
+    
+    plot.caption.position = "plot",
+    
+    plot.caption = element_text(
+      size = 10.5,
+      color = "#555555",
+      hjust = 0,
+      lineheight = 1.3,
+      margin = margin(
+        t = 22
+      )
+    ),
+    
+    plot.margin = margin(
+      25,
+      30,
+      25,
+      25
+    )
+  )
+
+
+# Display final chart
+
+print(chart5)
+
+
+# 6.11. Export final chart and supporting data ---------------
+
+# Validate availability of the original export function
+
+stopifnot(
+  exists(
+    "save_final_chart",
+    mode = "function"
+  )
+)
+
+
+# Export publication-ready chart
+
+save_final_chart(
+  plot = chart5,
+  filename = "05_commuter_rail_additional_cost.png",
+  width = chart5_export_width,
+  height = chart5_export_height
+)
+
+
+# Export final visualization data
+
+write_csv(
+  chart5_cost_plot_data,
+  "data_processed/nyc_final_chart05_additional_cost.csv"
+)
+
+
+# Export complete transportation expenditure data
+
+write_csv(
+  chart5_transport_summary,
+  "data_processed/nyc_final_chart05_transportation_cost.csv"
+)
+
+
+# Export transportation expenditure comparison
+
+write_csv(
+  chart5_transport_comparison,
+  "data_processed/nyc_final_chart05_transportation_comparison.csv"
+)
+
+
+# Export monthly commuter rail pass comparison
+
+write_csv(
+  chart5_pass_comparison,
+  "data_processed/nyc_final_chart05_monthly_pass.csv"
+)
+
+
+# Export geographic coverage validation
+
+write_csv(
+  chart5_geographic_coverage,
+  "documentation/chart05_coverage_validation.csv"
+)
+
+
+# Export scenario validation
+
+write_csv(
+  chart5_scenario_validation,
+  "documentation/chart05_scenario_validation.csv"
+)
+
+
+# Export transportation expenditure validation
+
+write_csv(
+  chart5_transport_validation,
+  "documentation/chart05_transport_validation.csv"
+)
+
+
+# Export subway benchmark validation
+
+write_csv(
+  chart5_benchmark_validation,
+  "documentation/chart05_benchmark_validation.csv"
+)
+
+
+# Export additional transportation expenditure validation
+
+write_csv(
+  chart5_additional_cost_validation,
+  "documentation/chart05_additional_cost_validation.csv"
+)
+
+
+# Export final visualization validation
+
+write_csv(
+  chart5_plot_validation,
+  "documentation/chart05_plot_validation.csv"
+)
+
+
+# Establish exported file inventory
+
+chart5_export_files <- c(
+  "charts/final/05_commuter_rail_additional_cost.png",
+  
+  "data_processed/nyc_final_chart05_additional_cost.csv",
+  
+  "data_processed/nyc_final_chart05_transportation_cost.csv",
+  
+  "data_processed/nyc_final_chart05_transportation_comparison.csv",
+  
+  "data_processed/nyc_final_chart05_monthly_pass.csv",
+  
+  "documentation/chart05_coverage_validation.csv",
+  
+  "documentation/chart05_scenario_validation.csv",
+  
+  "documentation/chart05_transport_validation.csv",
+  
+  "documentation/chart05_benchmark_validation.csv",
+  
+  "documentation/chart05_additional_cost_validation.csv",
+  
+  "documentation/chart05_plot_validation.csv"
+)
+
+
+# Validate exported files
+
+stopifnot(
+  all(
+    file.exists(
+      chart5_export_files
+    )
+  ),
+  
+  all(
+    file.size(
+      chart5_export_files
+    ) > 0
+  )
+)
+
+
+# Display final transportation expenditure comparison
+
+print(
+  chart5_transport_comparison,
+  width = Inf
+)
+
+
+# Display monthly commuter rail pass comparison
+
+print(
+  chart5_pass_comparison,
+  width = Inf
+)
+
+
+# Display additional monthly expenditure by fare scenario
+
+print(
+  chart5_cost_plot_data %>%
+    select(
+      rail_zone,
+      scenario_label,
+      monthly_transportation_cost,
+      subway_benchmark,
+      additional_cost,
+      additional_annual_cost
+    ),
+  n = Inf,
+  width = Inf
+)
+
+
+# Display final analytical results
+
+cat(
+  "\n",
+  "==============================================\n",
+  "CHART 5: ADDITIONAL COMMUTING COSTS COMPLETED\n",
+  "==============================================\n",
+  
+  "Newly accessible census tracts: ",
+  chart5_geographic_coverage$census_tracts,
+  "\n",
+  
+  "Population within newly accessible tracts: ",
+  format(
+    chart5_geographic_coverage$population,
+    big.mark = ","
+  ),
+  "\n",
+  
+  "Commuter rail fare zones: ",
+  n_distinct(
+    chart5_cost_plot_data$rail_zone
+  ),
+  "\n",
+  
+  "Total fare scenarios retained: ",
+  n_distinct(
+    chart5_transport_summary$scenario_id
+  ),
+  "\n",
+  
+  "Fare scenarios visualized: ",
+  n_distinct(
+    chart5_cost_plot_data$scenario_id
+  ),
+  "\n",
+  
+  "Monthly subway benchmark: ",
+  scales::dollar(
+    chart5_subway_benchmark,
+    accuracy = 0.01
+  ),
+  "\n",
+  
+  "Minimum additional monthly cost: ",
+  scales::dollar(
+    min(
+      chart5_cost_plot_data$additional_cost
+    ),
+    accuracy = 0.01
+  ),
+  "\n",
+  
+  "Maximum additional monthly cost: ",
+  scales::dollar(
+    max(
+      chart5_cost_plot_data$additional_cost
+    ),
+    accuracy = 0.01
+  ),
+  "\n",
+  
+  "Chart orientation: Vertical grouped lollipop\n",
+  
+  "Horizontal spacing between individual fare zones: ",
+  min(
+    chart5_plot_validation$minimum_horizontal_spacing
+  ),
+  "\n",
+  
+  "Horizontal spacing between scenario centers: ",
+  chart5_scenario_spacing,
+  "\n",
+  
+  "Exported files: ",
+  length(
+    chart5_export_files
+  ),
+  "\n",
+  
+  "Chart dimensions: ",
+  chart5_export_width,
+  " x ",
+  chart5_export_height,
+  " inches\n",
+  
+  "Chart resolution: 300 DPI\n",
+  
+  "Chart location:\n",
+  "charts/final/05_commuter_rail_additional_cost.png\n",
+  
+  "==============================================\n",
+  sep = ""
+)
+
+
+message(
+  "Final Chart 5 completed and exported."
+)
+
+
+# Open the exported publication-ready image
+#
+# Inspect the full-resolution chart rather than the
+# compressed RStudio plotting pane.
+
+if (interactive()) {
+  browseURL(
+    normalizePath(
+      "charts/final/05_commuter_rail_additional_cost.png"
+    )
+  )
+}
+
+# 7. Chart 6: Financial consequences of higher fares --------
+
+# Examine the financial consequences of higher commuter
+# rail transportation expenditure in census tracts newly
+# accessible through commuter rail.
+#
+# Compare modeled monthly budget deficits under solo
+# and shared housing arrangements.
+#
+# Distinguish between census tracts already experiencing
+# modeled deficits under the hypothetical subway benchmark,
+# census tracts entering new deficits under higher fares,
+# and census tracts remaining without modeled deficits.
+#
+# Construct a horizontal stacked bar chart with separate
+# panels for solo and shared housing arrangements.
+
+
+# 7.1. Load processed commuter rail financial datasets ------
+
+chart6_financial <- read_csv(
+  "data_processed/nyc_commuter_financial_impact_summary.csv",
+  show_col_types = FALSE
+)
+
+chart6_transport <- read_csv(
+  "data_processed/nyc_commuter_transportation_cost_summary.csv",
+  show_col_types = FALSE
+)
+
+chart6_scenarios <- read_csv(
+  "data_processed/transportation_scenario_lookup.csv",
+  show_col_types = FALSE
+)
+
+
+# Display imported dataset dimensions
+
+print(dim(chart6_financial))
+
+print(dim(chart6_transport))
+
+print(dim(chart6_scenarios))
+
+
+# Display imported financial variables
+
+print(names(chart6_financial))
+
+
+# 7.2. Validate source datasets -----------------------------
+
+# Establish required financial impact variables
+
+chart6_required_variables <- c(
+  "housing",
+  "scenario_id",
+  "scenario",
+  "census_tracts",
+  "population",
+  "baseline_deficit_tracts",
+  "scenario_deficit_tracts",
+  "newly_deficit_tracts",
+  "worsened_deficit_tracts",
+  "resilience_decline_tracts",
+  "resilience_decline_pct",
+  "median_monthly_savings_loss",
+  "median_additional_budget_shortfall"
+)
+
+
+# Validate required variables and dataset dimensions
+
+stopifnot(
+  all(
+    chart6_required_variables %in%
+      names(chart6_financial)
+  ),
+  
+  nrow(chart6_financial) == 14,
+  
+  n_distinct(
+    chart6_financial$housing
+  ) == 2,
+  
+  n_distinct(
+    chart6_financial$scenario_id
+  ) == 7,
+  
+  setequal(
+    unique(chart6_financial$housing),
+    c(
+      "Solo housing",
+      "Shared housing"
+    )
+  ),
+  
+  setequal(
+    unique(chart6_financial$scenario_id),
+    paste0("S", 0:6)
+  ),
+  
+  !anyNA(
+    chart6_financial$baseline_deficit_tracts
+  ),
+  
+  !anyNA(
+    chart6_financial$scenario_deficit_tracts
+  ),
+  
+  !anyNA(
+    chart6_financial$newly_deficit_tracts
+  )
+)
+
+
+# Validate housing and fare scenario combinations
+
+chart6_scenario_validation <- chart6_financial %>%
+  count(
+    housing,
+    scenario_id,
+    name = "observations"
+  )
+
+
+stopifnot(
+  nrow(chart6_scenario_validation) == 14,
+  
+  all(
+    chart6_scenario_validation$observations == 1
+  )
+)
+
+
+print(
+  chart6_scenario_validation,
+  n = Inf
+)
+
+
+# 7.3. Establish geographic and financial coverage ----------
+
+# Establish geographic coverage using the hypothetical
+# subway expenditure benchmark.
+#
+# Avoid duplicating geographic observations across
+# multiple transportation scenarios.
+
+chart6_geographic_coverage <- chart6_transport %>%
+  filter(
+    scenario_id == "S0"
+  ) %>%
+  summarise(
+    fare_zones = n(),
+    
+    census_tracts = sum(
+      census_tracts
+    ),
+    
+    population = sum(
+      population
+    )
+  )
+
+
+# Establish available financial coverage separately
+# for each housing arrangement.
+
+chart6_financial_coverage <- chart6_financial %>%
+  distinct(
+    housing,
+    census_tracts,
+    population
+  )
+
+
+# Validate geographic and financial coverage
+
+stopifnot(
+  chart6_geographic_coverage$census_tracts == 77,
+  
+  chart6_geographic_coverage$population == 232367,
+  
+  nrow(chart6_financial_coverage) == 2,
+  
+  all(
+    chart6_financial_coverage$census_tracts == 76
+  ),
+  
+  all(
+    chart6_financial_coverage$population == 231922
+  )
+)
+
+
+# Calculate financial data availability
+
+chart6_coverage_validation <- chart6_financial_coverage %>%
+  mutate(
+    geographic_tracts =
+      chart6_geographic_coverage$census_tracts,
+    
+    geographic_population =
+      chart6_geographic_coverage$population,
+    
+    excluded_tracts =
+      geographic_tracts - census_tracts,
+    
+    excluded_population =
+      geographic_population - population,
+    
+    financial_coverage_pct =
+      100 * census_tracts / geographic_tracts,
+    
+    population_coverage_pct =
+      100 * population / geographic_population
+  )
+
+
+stopifnot(
+  all(
+    chart6_coverage_validation$excluded_tracts == 1
+  ),
+  
+  all(
+    chart6_coverage_validation$excluded_population == 445
+  )
+)
+
+
+print(
+  chart6_coverage_validation,
+  width = Inf
+)
+
+
+message(
+  "Chart 6 geographic and financial coverage validated."
+)
+
+
+# 7.4. Establish modeled financial outcome categories -------
+
+# Distinguish three mutually exclusive financial outcomes:
+#
+# 1. Baseline deficit:
+#    Census tracts already experiencing modeled budget
+#    deficits under the hypothetical subway benchmark.
+#
+# 2. New deficit:
+#    Census tracts entering modeled budget deficits
+#    under higher transportation expenditure.
+#
+# 3. No deficit:
+#    Census tracts remaining without modeled budget
+#    deficits under the corresponding fare scenario.
+
+
+chart6_data <- chart6_financial %>%
+  mutate(
+    existing_deficit_tracts =
+      baseline_deficit_tracts,
+    
+    no_deficit_tracts =
+      census_tracts - scenario_deficit_tracts,
+    
+    existing_deficit_rate =
+      100 * existing_deficit_tracts / census_tracts,
+    
+    newly_deficit_rate =
+      100 * newly_deficit_tracts / census_tracts,
+    
+    no_deficit_rate =
+      100 * no_deficit_tracts / census_tracts,
+    
+    total_deficit_rate =
+      100 * scenario_deficit_tracts / census_tracts,
+    
+    deficit_increase_pp =
+      total_deficit_rate - existing_deficit_rate,
+    
+    relative_deficit_increase_pct = if_else(
+      existing_deficit_tracts > 0,
+      
+      100 * newly_deficit_tracts /
+        existing_deficit_tracts,
+      
+      NA_real_
+    )
+  )
+
+
+# Validate financial outcome classifications
+
+chart6_aggregation_validation <- chart6_data %>%
+  mutate(
+    total_classified_tracts =
+      existing_deficit_tracts +
+      newly_deficit_tracts +
+      no_deficit_tracts,
+    
+    total_classified_rate =
+      existing_deficit_rate +
+      newly_deficit_rate +
+      no_deficit_rate,
+    
+    valid_deficit_count =
+      existing_deficit_tracts +
+      newly_deficit_tracts ==
+      scenario_deficit_tracts,
+    
+    valid_tract_count =
+      total_classified_tracts == census_tracts,
+    
+    valid_percentage = near(
+      total_classified_rate,
+      100
+    ),
+    
+    valid_deficit_increase = near(
+      deficit_increase_pp,
+      newly_deficit_rate
+    )
+  ) %>%
+  select(
+    housing,
+    scenario_id,
+    census_tracts,
+    existing_deficit_tracts,
+    newly_deficit_tracts,
+    no_deficit_tracts,
+    total_classified_tracts,
+    total_classified_rate,
+    valid_deficit_count,
+    valid_tract_count,
+    valid_percentage,
+    valid_deficit_increase
+  )
+
+
+stopifnot(
+  all(
+    chart6_data$existing_deficit_tracts >= 0
+  ),
+  
+  all(
+    chart6_data$newly_deficit_tracts >= 0
+  ),
+  
+  all(
+    chart6_data$no_deficit_tracts >= 0
+  ),
+  
+  all(
+    chart6_data$scenario_deficit_tracts <=
+      chart6_data$census_tracts
+  ),
+  
+  all(
+    chart6_aggregation_validation$valid_deficit_count
+  ),
+  
+  all(
+    chart6_aggregation_validation$valid_tract_count
+  ),
+  
+  all(
+    chart6_aggregation_validation$valid_percentage
+  ),
+  
+  all(
+    chart6_aggregation_validation$valid_deficit_increase
+  )
+)
+
+
+print(
+  chart6_aggregation_validation,
+  n = Inf,
+  width = Inf
+)
+
+
+# 7.5. Validate hypothetical subway benchmark ---------------
+
+# Establish baseline modeled financial outcomes for
+# solo and shared housing arrangements.
+
+chart6_baseline_summary <- chart6_data %>%
+  filter(
+    scenario_id == "S0"
+  ) %>%
+  select(
+    housing,
+    census_tracts,
+    population,
+    existing_deficit_tracts,
+    newly_deficit_tracts,
+    scenario_deficit_tracts,
+    no_deficit_tracts,
+    total_deficit_rate
+  )
+
+
+# Validate baseline financial outcomes
+
+stopifnot(
+  nrow(chart6_baseline_summary) == 2,
+  
+  all(
+    chart6_baseline_summary$newly_deficit_tracts == 0
+  ),
+  
+  all(
+    chart6_baseline_summary$existing_deficit_tracts ==
+      chart6_baseline_summary$scenario_deficit_tracts
+  ),
+  
+  chart6_baseline_summary$scenario_deficit_tracts[
+    chart6_baseline_summary$housing == "Solo housing"
+  ] == 36,
+  
+  chart6_baseline_summary$scenario_deficit_tracts[
+    chart6_baseline_summary$housing == "Shared housing"
+  ] == 8
+)
+
+
+# Validate consistent baseline deficit counts across
+# all transportation scenarios.
+
+chart6_baseline_validation <- chart6_data %>%
+  group_by(
+    housing
+  ) %>%
+  summarise(
+    fare_scenarios = n_distinct(
+      scenario_id
+    ),
+    
+    baseline_deficit_counts = n_distinct(
+      existing_deficit_tracts
+    ),
+    
+    baseline_deficit_tracts = first(
+      existing_deficit_tracts
+    ),
+    
+    baseline_deficit_rate = first(
+      existing_deficit_rate
+    ),
+    
+    .groups = "drop"
+  )
+
+
+stopifnot(
+  all(
+    chart6_baseline_validation$fare_scenarios == 7
+  ),
+  
+  all(
+    chart6_baseline_validation$baseline_deficit_counts == 1
+  )
+)
+
+
+print(
+  chart6_baseline_summary,
+  width = Inf
+)
+
+print(
+  chart6_baseline_validation,
+  width = Inf
+)
+
+
+# 7.6. Compare solo and shared housing outcomes --------------
+
+# Prepare complete financial outcome summary by
+# housing arrangement and transportation scenario.
+
+chart6_housing_summary <- chart6_data %>%
+  select(
+    housing,
+    scenario_id,
+    scenario,
+    census_tracts,
+    population,
+    existing_deficit_tracts,
+    newly_deficit_tracts,
+    scenario_deficit_tracts,
+    no_deficit_tracts,
+    existing_deficit_rate,
+    newly_deficit_rate,
+    no_deficit_rate,
+    total_deficit_rate,
+    deficit_increase_pp,
+    relative_deficit_increase_pct,
+    worsened_deficit_tracts,
+    resilience_decline_tracts,
+    resilience_decline_pct,
+    median_monthly_savings_loss,
+    median_additional_budget_shortfall
+  )
+
+
+# Compare financial outcomes between solo and shared
+# housing arrangements under identical fare scenarios.
+
+chart6_housing_comparison <- chart6_housing_summary %>%
+  mutate(
+    housing_type = case_when(
+      housing == "Solo housing" ~ "solo",
+      
+      housing == "Shared housing" ~ "shared",
+      
+      TRUE ~ NA_character_
+    )
+  ) %>%
+  select(
+    scenario_id,
+    scenario,
+    housing_type,
+    scenario_deficit_tracts,
+    newly_deficit_tracts,
+    total_deficit_rate,
+    deficit_increase_pp,
+    resilience_decline_tracts
+  ) %>%
+  pivot_wider(
+    names_from = housing_type,
+    
+    values_from = c(
+      scenario_deficit_tracts,
+      newly_deficit_tracts,
+      total_deficit_rate,
+      deficit_increase_pp,
+      resilience_decline_tracts
+    ),
+    
+    names_glue = "{.value}_{housing_type}"
+  ) %>%
+  mutate(
+    housing_deficit_gap_tracts =
+      scenario_deficit_tracts_solo -
+      scenario_deficit_tracts_shared,
+    
+    housing_deficit_gap_pp =
+      total_deficit_rate_solo -
+      total_deficit_rate_shared
+  )
+
+
+# Validate housing arrangement comparisons
+
+chart6_housing_validation <- chart6_housing_comparison %>%
+  mutate(
+    valid_deficit_comparison =
+      scenario_deficit_tracts_solo >=
+      scenario_deficit_tracts_shared,
+    
+    valid_deficit_rate_comparison =
+      total_deficit_rate_solo >=
+      total_deficit_rate_shared
+  )
+
+
+stopifnot(
+  nrow(chart6_housing_summary) == 14,
+  
+  nrow(chart6_housing_comparison) == 7,
+  
+  !anyNA(
+    chart6_housing_comparison$housing_deficit_gap_tracts
+  ),
+  
+  all(
+    chart6_housing_validation$valid_deficit_comparison
+  ),
+  
+  all(
+    chart6_housing_validation$valid_deficit_rate_comparison
+  )
+)
+
+
+print(
+  chart6_housing_summary,
+  n = Inf,
+  width = Inf
+)
+
+
+print(
+  chart6_housing_comparison,
+  n = Inf,
+  width = Inf
+)
+
+
+message(
+  "Chart 6 housing arrangement comparisons validated."
+)
+
+
+# 7.7. Compare financial benefits of monthly passes ---------
+
+# Compare modeled financial outcomes under individual
+# peak ticket purchases and monthly commuter rail passes.
+#
+# Conduct comparisons separately for commuter rail-only
+# journeys and journeys requiring additional subway travel.
+
+chart6_pass_financial_comparison <- chart6_data %>%
+  filter(
+    scenario_id %in% c(
+      "S2",
+      "S3",
+      "S5",
+      "S6"
+    )
+  ) %>%
+  select(
+    housing,
+    scenario_id,
+    scenario_deficit_tracts,
+    total_deficit_rate
+  ) %>%
+  pivot_wider(
+    names_from = scenario_id,
+    
+    values_from = c(
+      scenario_deficit_tracts,
+      total_deficit_rate
+    ),
+    
+    names_glue = "{.value}_{scenario_id}"
+  ) %>%
+  mutate(
+    avoided_deficit_tracts_rail_only =
+      scenario_deficit_tracts_S2 -
+      scenario_deficit_tracts_S3,
+    
+    avoided_deficit_rate_pp_rail_only =
+      total_deficit_rate_S2 -
+      total_deficit_rate_S3,
+    
+    avoided_deficit_tracts_with_subway =
+      scenario_deficit_tracts_S5 -
+      scenario_deficit_tracts_S6,
+    
+    avoided_deficit_rate_pp_with_subway =
+      total_deficit_rate_S5 -
+      total_deficit_rate_S6
+  )
+
+
+# Validate monthly pass financial comparisons
+
+stopifnot(
+  nrow(chart6_pass_financial_comparison) == 2,
+  
+  all(
+    chart6_pass_financial_comparison$
+      avoided_deficit_tracts_rail_only >= 0
+  ),
+  
+  all(
+    chart6_pass_financial_comparison$
+      avoided_deficit_tracts_with_subway >= 0
+  )
+)
+
+
+print(
+  chart6_pass_financial_comparison,
+  width = Inf
+)
+
+
+# 7.8. Establish principal analytical findings --------------
+
+# Retain the hypothetical subway benchmark, monthly
+# commuter rail passes, individual peak tickets and
+# corresponding scenarios requiring subway travel.
+
+chart6_key_findings <- chart6_data %>%
+  filter(
+    scenario_id %in% c(
+      "S0",
+      "S2",
+      "S3",
+      "S5",
+      "S6"
+    )
+  ) %>%
+  select(
+    housing,
+    scenario_id,
+    scenario,
+    census_tracts,
+    existing_deficit_tracts,
+    newly_deficit_tracts,
+    scenario_deficit_tracts,
+    total_deficit_rate,
+    deficit_increase_pp,
+    worsened_deficit_tracts,
+    resilience_decline_tracts,
+    resilience_decline_pct
+  )
+
+
+# Identify the fare scenario with the highest modeled
+# deficit rate for each housing arrangement.
+
+chart6_highest_deficit <- chart6_data %>%
+  group_by(
+    housing
+  ) %>%
+  slice_max(
+    order_by = total_deficit_rate,
+    n = 1,
+    with_ties = FALSE
+  ) %>%
+  ungroup() %>%
+  select(
+    housing,
+    scenario_id,
+    scenario,
+    census_tracts,
+    existing_deficit_tracts,
+    newly_deficit_tracts,
+    scenario_deficit_tracts,
+    existing_deficit_rate,
+    total_deficit_rate,
+    deficit_increase_pp
+  )
+
+
+# Validate principal analytical findings
+
+stopifnot(
+  nrow(chart6_highest_deficit) == 2,
+  
+  all(
+    chart6_highest_deficit$scenario_id == "S5"
+  ),
+  
+  chart6_highest_deficit$scenario_deficit_tracts[
+    chart6_highest_deficit$housing == "Solo housing"
+  ] == 54,
+  
+  chart6_highest_deficit$newly_deficit_tracts[
+    chart6_highest_deficit$housing == "Solo housing"
+  ] == 18,
+  
+  chart6_highest_deficit$scenario_deficit_tracts[
+    chart6_highest_deficit$housing == "Shared housing"
+  ] == 15,
+  
+  chart6_highest_deficit$newly_deficit_tracts[
+    chart6_highest_deficit$housing == "Shared housing"
+  ] == 7
+)
+
+
+print(
+  chart6_key_findings,
+  n = Inf,
+  width = Inf
+)
+
+
+print(
+  chart6_highest_deficit,
+  width = Inf
+)
+
+
+# 7.9. Prepare final visualization data ---------------------
+
+# Establish fare scenario display order.
+#
+# Maintain the same order used in Chart 5 while
+# including the hypothetical subway benchmark.
+
+chart6_scenario_order <- c(
+  "S0",
+  "S3",
+  "S1",
+  "S2",
+  "S6",
+  "S4",
+  "S5"
+)
+
+
+# Establish descriptive fare scenario labels
+
+chart6_scenario_labels <- c(
+  "S0" = "Subway benchmark",
+  
+  "S3" = "Monthly pass",
+  
+  "S1" = "Off-peak tickets",
+  
+  "S2" = "Peak tickets",
+  
+  "S6" = "Monthly pass + subway",
+  
+  "S4" = "Off-peak tickets + subway",
+  
+  "S5" = "Peak tickets + subway"
+)
+
+
+# Establish housing arrangement display order
+
+chart6_housing_order <- c(
+  "Solo housing",
+  "Shared housing"
+)
+
+
+# Establish financial outcome display order
+
+chart6_outcome_order <- c(
+  "Baseline deficit",
+  "New deficit",
+  "No deficit"
+)
+
+
+# Establish vertical spacing between individual bars
+
+chart6_scenario_spacing <- 1.5
+
+
+# Establish individual bar thickness
+#
+# Maintain sufficient white space between bars
+# to improve readability.
+
+chart6_bar_width <- 0.80
+
+
+# Prepare financial outcome data in long format
+
+chart6_plot_data <- chart6_data %>%
+  select(
+    housing,
+    scenario_id,
+    scenario,
+    census_tracts,
+    existing_deficit_tracts,
+    newly_deficit_tracts,
+    no_deficit_tracts,
+    total_deficit_rate
+  ) %>%
+  pivot_longer(
+    cols = c(
+      existing_deficit_tracts,
+      newly_deficit_tracts,
+      no_deficit_tracts
+    ),
+    
+    names_to = "financial_outcome",
+    
+    values_to = "tract_count"
+  ) %>%
+  mutate(
+    tract_rate =
+      100 * tract_count / census_tracts,
+    
+    scenario_label = factor(
+      scenario_id,
+      
+      levels = rev(
+        chart6_scenario_order
+      ),
+      
+      labels = unname(
+        chart6_scenario_labels[
+          rev(chart6_scenario_order)
+        ]
+      )
+    ),
+    
+    scenario_position =
+      as.numeric(scenario_label) *
+      chart6_scenario_spacing,
+    
+    housing = factor(
+      housing,
+      levels = chart6_housing_order
+    ),
+    
+    financial_outcome = factor(
+      financial_outcome,
+      
+      levels = c(
+        "existing_deficit_tracts",
+        "newly_deficit_tracts",
+        "no_deficit_tracts"
+      ),
+      
+      labels = chart6_outcome_order
+    )
+  ) %>%
+  arrange(
+    housing,
+    desc(scenario_position),
+    financial_outcome
+  )
+
+
+# Prepare total modeled deficit percentage annotations
+
+chart6_deficit_labels <- chart6_plot_data %>%
+  distinct(
+    housing,
+    scenario_id,
+    scenario_label,
+    scenario_position,
+    total_deficit_rate
+  ) %>%
+  mutate(
+    deficit_label = scales::percent(
+      total_deficit_rate / 100,
+      accuracy = 0.1
+    ),
+    
+    label_position = 103
+  )
+
+
+# Prepare annotations for newly occurring modeled deficits
+#
+# Position annotations at the center of each red segment.
+
+chart6_new_deficit_labels <- chart6_data %>%
+  filter(
+    newly_deficit_tracts > 0
+  ) %>%
+  mutate(
+    scenario_label = factor(
+      scenario_id,
+      
+      levels = rev(
+        chart6_scenario_order
+      ),
+      
+      labels = unname(
+        chart6_scenario_labels[
+          rev(chart6_scenario_order)
+        ]
+      )
+    ),
+    
+    scenario_position =
+      as.numeric(scenario_label) *
+      chart6_scenario_spacing,
+    
+    housing = factor(
+      housing,
+      levels = chart6_housing_order
+    ),
+    
+    label_position =
+      existing_deficit_rate +
+      newly_deficit_rate / 2,
+    
+    new_deficit_label = paste0(
+      "+",
+      newly_deficit_tracts
+    )
+  )
+
+
+# Validate final visualization data
+
+chart6_plot_validation <- chart6_plot_data %>%
+  group_by(
+    housing,
+    scenario_id
+  ) %>%
+  summarise(
+    outcome_categories = n_distinct(
+      financial_outcome
+    ),
+    
+    total_tracts = sum(
+      tract_count
+    ),
+    
+    total_rate = sum(
+      tract_rate
+    ),
+    
+    valid_tract_count =
+      total_tracts == 76,
+    
+    valid_percentage = near(
+      total_rate,
+      100
+    ),
+    
+    .groups = "drop"
+  )
+
+
+stopifnot(
+  nrow(chart6_plot_data) == 42,
+  
+  nrow(chart6_deficit_labels) == 14,
+  
+  nrow(chart6_new_deficit_labels) == 10,
+  
+  nrow(chart6_plot_validation) == 14,
+  
+  !anyNA(
+    chart6_plot_data$scenario_position
+  ),
+  
+  !anyNA(
+    chart6_plot_data$financial_outcome
+  ),
+  
+  !anyNA(
+    chart6_plot_data$housing
+  ),
+  
+  all(
+    chart6_plot_validation$outcome_categories == 3
+  ),
+  
+  all(
+    chart6_plot_validation$valid_tract_count
+  ),
+  
+  all(
+    chart6_plot_validation$valid_percentage
+  ),
+  
+  chart6_scenario_spacing > chart6_bar_width
+)
+
+
+print(
+  chart6_plot_validation,
+  n = Inf,
+  width = Inf
+)
+
+
+print(
+  chart6_plot_data,
+  n = Inf,
+  width = Inf
+)
+
+
+message(
+  "Chart 6 visualization data prepared and validated."
+)
+
+
+# 7.10. Establish chart design and supporting text ----------
+
+# Establish financial outcome colors
+#
+# Use neutral gray for existing modeled deficits,
+# red for newly occurring modeled deficits and
+# light gray for tracts remaining without deficits.
+
+chart6_outcome_colors <- c(
+  "Baseline deficit" = "#969DA5",
+  
+  "New deficit" = "#C74740",
+  
+  "No deficit" = "#E6E8EB"
+)
+
+
+# Establish horizontal percentage axis
+
+chart6_x_breaks <- c(
+  0,
+  25,
+  50,
+  75,
+  100
+)
+
+
+# Reserve additional space for percentage annotations
+# positioned outside the stacked bars.
+
+chart6_x_limits <- c(
+  0,
+  120
+)
+
+
+# Establish vertical scenario axis positions
+
+chart6_y_breaks <- seq_along(
+  chart6_scenario_order
+) * chart6_scenario_spacing
+
+
+# Establish vertical axis limits
+
+chart6_y_limits <- c(
+  0.5,
+  length(chart6_scenario_order) + 0.5
+) * chart6_scenario_spacing
+
+
+# Establish chart title and subtitle
+
+chart6_title <- paste0(
+  "Higher commuter rail fares push more ",
+  "modeled budgets into deficit"
+)
+
+chart6_subtitle <- paste0(
+  "Financial outcomes under solo and shared housing ",
+  "in newly rail-accessible NYC census tracts"
+)
+
+
+# Establish methodological notes and source attribution
+
+chart6_caption <- paste0(
+  "Notes: Financial analysis covers 76 of 77 newly ",
+  "rail-accessible census tracts, representing ",
+  "231,922 residents.\n",
+  
+  "The subway benchmark represents hypothetical ",
+  "monthly transportation expenditure of $127.60. ",
+  "Fare scenarios assume 44 one-way trips per month.\n",
+  
+  "Red segments and positive annotations indicate ",
+  "additional census tracts entering modeled budget ",
+  "deficits relative to the subway benchmark.\n",
+  
+  "Percentages indicate total modeled deficit rates. ",
+  "Financial outcomes represent tract-level budget ",
+  "models, not observed individual household outcomes.\n",
+  
+  "Source: Author's commuter rail accessibility ",
+  "and affordability analysis."
+)
+
+
+# Establish publication dimensions
+#
+# Use a wide landscape canvas to provide sufficient
+# space for both housing arrangement panels and
+# percentage annotations.
+
+chart6_export_width <- 16
+
+chart6_export_height <- 10
+
+
+# Validate visualization settings
+
+stopifnot(
+  all(
+    chart6_outcome_order %in%
+      names(chart6_outcome_colors)
+  ),
+  
+  max(
+    chart6_deficit_labels$label_position
+  ) < chart6_x_limits[2],
+  
+  min(
+    chart6_plot_data$scenario_position
+  ) > chart6_y_limits[1],
+  
+  max(
+    chart6_plot_data$scenario_position
+  ) < chart6_y_limits[2]
+)
+
+
+# 7.11. Construct final chart -------------------------------
+
+# Construct a horizontal stacked bar chart illustrating
+# modeled financial outcomes under seven transportation
+# scenarios and two housing arrangements.
+#
+# Use separate panels to communicate the differences
+# between solo and shared housing arrangements.
+#
+# Maintain generous spacing between individual bars
+# and between the two housing arrangement panels.
+
+chart6 <- ggplot(
+  chart6_plot_data,
+  
+  aes(
+    x = tract_rate,
+    y = scenario_position,
+    fill = financial_outcome,
+    group = financial_outcome
+  )
+) +
+  
+  # Construct horizontal stacked bars
+  
+  geom_col(
+    position = position_stack(
+      reverse = TRUE
+    ),
+    
+    orientation = "y",
+    
+    width = chart6_bar_width
+  ) +
+  
+  # Annotate newly occurring modeled deficits
+  
+  geom_text(
+    data = chart6_new_deficit_labels,
+    
+    aes(
+      x = label_position,
+      y = scenario_position,
+      label = new_deficit_label
+    ),
+    
+    inherit.aes = FALSE,
+    
+    color = "white",
+    
+    fontface = "bold",
+    
+    size = 4
+  ) +
+  
+  # Display total modeled deficit percentages
+  
+  geom_text(
+    data = chart6_deficit_labels,
+    
+    aes(
+      x = label_position,
+      y = scenario_position,
+      label = deficit_label
+    ),
+    
+    inherit.aes = FALSE,
+    
+    hjust = 0,
+    
+    vjust = 0.5,
+    
+    fontface = "bold",
+    
+    color = "#333333",
+    
+    size = 4.5
+  ) +
+  
+  # Separate solo and shared housing arrangements
+  
+  facet_wrap(
+    ~ housing,
+    
+    nrow = 1
+  ) +
+  
+  # Establish financial outcome colors
+  
+  scale_fill_manual(
+    values = chart6_outcome_colors,
+    
+    breaks = chart6_outcome_order,
+    
+    drop = FALSE
+  ) +
+  
+  # Establish horizontal percentage axis
+  
+  scale_x_continuous(
+    breaks = chart6_x_breaks,
+    
+    labels = scales::label_percent(
+      scale = 1,
+      accuracy = 1
+    ),
+    
+    limits = chart6_x_limits,
+    
+    expand = expansion(
+      mult = c(0, 0)
+    )
+  ) +
+  
+  # Establish vertical fare scenario axis
+  
+  scale_y_continuous(
+    breaks = chart6_y_breaks,
+    
+    labels = unname(
+      chart6_scenario_labels[
+        rev(chart6_scenario_order)
+      ]
+    ),
+    
+    limits = chart6_y_limits,
+    
+    expand = expansion(
+      mult = c(0, 0)
+    )
+  ) +
+  
+  # Establish legend layout
+  
+  guides(
+    fill = guide_legend(
+      nrow = 1,
+      
+      byrow = TRUE
+    )
+  ) +
+  
+  # Establish chart annotations
+  
+  labs(
+    title = chart6_title,
+    
+    subtitle = chart6_subtitle,
+    
+    x = "Share of census tracts",
+    
+    y = NULL,
+    
+    fill = NULL,
+    
+    caption = chart6_caption
+  ) +
+  
+  # Establish publication-ready visualization theme
+  
+  theme_minimal(
+    base_size = 13
+  ) +
+  
+  theme(
+    plot.title.position = "plot",
+    
+    plot.title = element_text(
+      size = 23,
+      
+      face = "bold",
+      
+      color = "#222222",
+      
+      margin = margin(
+        b = 10
+      )
+    ),
+    
+    plot.subtitle = element_text(
+      size = 13,
+      
+      color = "#555555",
+      
+      margin = margin(
+        b = 20
+      )
+    ),
+    
+    axis.title.x = element_text(
+      size = 12,
+      
+      color = "#555555",
+      
+      margin = margin(
+        t = 16
+      )
+    ),
+    
+    axis.title.y = element_blank(),
+    
+    axis.text.x = element_text(
+      size = 11,
+      
+      color = "#555555"
+    ),
+    
+    axis.text.y = element_text(
+      size = 12,
+      
+      color = "#333333",
+      
+      face = "bold",
+      
+      margin = margin(
+        r = 12
+      )
+    ),
+    
+    axis.ticks = element_blank(),
+    
+    panel.grid.major.x = element_blank(),
+    
+    panel.grid.major.y = element_blank(),
+    
+    panel.grid.minor = element_blank(),
+    
+    panel.background = element_rect(
+      fill = "white",
+      
+      color = NA
+    ),
+    
+    plot.background = element_rect(
+      fill = "white",
+      
+      color = NA
+    ),
+    
+    strip.background = element_blank(),
+    
+    strip.text = element_text(
+      size = 16,
+      
+      face = "bold",
+      
+      color = "#222222",
+      
+      margin = margin(
+        t = 8,
+        b = 18
+      )
+    ),
+    
+    panel.spacing.x = grid::unit(
+      1.2,
+      "cm"
+    ),
+    
+    legend.position = "top",
+    
+    legend.justification = "left",
+    
+    legend.title = element_blank(),
+    
+    legend.text = element_text(
+      size = 12,
+      
+      color = "#333333"
+    ),
+    
+    legend.key.width = grid::unit(
+      0.6,
+      "cm"
+    ),
+    
+    legend.key.height = grid::unit(
+      0.5,
+      "cm"
+    ),
+    
+    legend.spacing.x = grid::unit(
+      0.35,
+      "cm"
+    ),
+    
+    legend.margin = margin(
+      t = 0,
+      r = 0,
+      b = 15,
+      l = 0
+    ),
+    
+    plot.caption.position = "plot",
+    
+    plot.caption = element_text(
+      size = 10,
+      
+      color = "#555555",
+      
+      hjust = 0,
+      
+      lineheight = 1.3,
+      
+      margin = margin(
+        t = 20
+      )
+    ),
+    
+    plot.margin = margin(
+      25,
+      30,
+      25,
+      25
+    )
+  )
+
+
+# Display final chart
+
+print(chart6)
+
+
+# 7.12. Export final chart and supporting data ---------------
+
+# Validate availability of the original export function
+
+stopifnot(
+  exists(
+    "save_final_chart",
+    mode = "function"
+  )
+)
+
+
+# Export publication-ready chart
+
+save_final_chart(
+  plot = chart6,
+  
+  filename = "06_commuter_rail_financial_consequences.png",
+  
+  width = chart6_export_width,
+  
+  height = chart6_export_height
+)
+
+
+# Export final visualization data
+
+write_csv(
+  chart6_plot_data,
+  
+  "data_processed/nyc_final_chart06_financial_outcomes.csv"
+)
+
+
+# Export complete housing arrangement summary
+
+write_csv(
+  chart6_housing_summary,
+  
+  "data_processed/nyc_final_chart06_housing_summary.csv"
+)
+
+
+# Export housing arrangement comparison
+
+write_csv(
+  chart6_housing_comparison,
+  
+  "data_processed/nyc_final_chart06_housing_comparison.csv"
+)
+
+
+# Export monthly pass financial comparison
+
+write_csv(
+  chart6_pass_financial_comparison,
+  
+  "data_processed/nyc_final_chart06_pass_comparison.csv"
+)
+
+
+# Export principal analytical findings
+
+write_csv(
+  chart6_key_findings,
+  
+  "data_processed/nyc_final_chart06_key_findings.csv"
+)
+
+
+# Export highest modeled deficit scenarios
+
+write_csv(
+  chart6_highest_deficit,
+  
+  "data_processed/nyc_final_chart06_highest_deficit.csv"
+)
+
+
+# Export baseline financial outcome summary
+
+write_csv(
+  chart6_baseline_summary,
+  
+  "data_processed/nyc_final_chart06_baseline_summary.csv"
+)
+
+
+# Export geographic and financial coverage validation
+
+write_csv(
+  chart6_coverage_validation,
+  
+  "documentation/chart06_coverage_validation.csv"
+)
+
+
+# Export housing and scenario validation
+
+write_csv(
+  chart6_scenario_validation,
+  
+  "documentation/chart06_scenario_validation.csv"
+)
+
+
+# Export financial outcome aggregation validation
+
+write_csv(
+  chart6_aggregation_validation,
+  
+  "documentation/chart06_aggregation_validation.csv"
+)
+
+
+# Export baseline financial validation
+
+write_csv(
+  chart6_baseline_validation,
+  
+  "documentation/chart06_baseline_validation.csv"
+)
+
+
+# Export housing arrangement validation
+
+write_csv(
+  chart6_housing_validation,
+  
+  "documentation/chart06_housing_validation.csv"
+)
+
+
+# Export final visualization validation
+
+write_csv(
+  chart6_plot_validation,
+  
+  "documentation/chart06_plot_validation.csv"
+)
+
+
+# Establish exported file inventory
+
+chart6_export_files <- c(
+  "charts/final/06_commuter_rail_financial_consequences.png",
+  
+  "data_processed/nyc_final_chart06_financial_outcomes.csv",
+  
+  "data_processed/nyc_final_chart06_housing_summary.csv",
+  
+  "data_processed/nyc_final_chart06_housing_comparison.csv",
+  
+  "data_processed/nyc_final_chart06_pass_comparison.csv",
+  
+  "data_processed/nyc_final_chart06_key_findings.csv",
+  
+  "data_processed/nyc_final_chart06_highest_deficit.csv",
+  
+  "data_processed/nyc_final_chart06_baseline_summary.csv",
+  
+  "documentation/chart06_coverage_validation.csv",
+  
+  "documentation/chart06_scenario_validation.csv",
+  
+  "documentation/chart06_aggregation_validation.csv",
+  
+  "documentation/chart06_baseline_validation.csv",
+  
+  "documentation/chart06_housing_validation.csv",
+  
+  "documentation/chart06_plot_validation.csv"
+)
+
+
+# Validate exported files
+
+stopifnot(
+  all(
+    file.exists(
+      chart6_export_files
+    )
+  ),
+  
+  all(
+    file.size(
+      chart6_export_files
+    ) > 0
+  )
+)
+
+
+# Display final housing arrangement comparisons
+
+print(
+  chart6_housing_comparison %>%
+    select(
+      scenario,
+      scenario_deficit_tracts_solo,
+      scenario_deficit_tracts_shared,
+      newly_deficit_tracts_solo,
+      newly_deficit_tracts_shared,
+      total_deficit_rate_solo,
+      total_deficit_rate_shared,
+      housing_deficit_gap_pp
+    ),
+  
+  n = Inf,
+  
+  width = Inf
+)
+
+
+# Display financial benefits of monthly commuter rail passes
+
+print(
+  chart6_pass_financial_comparison,
+  
+  width = Inf
+)
+
+
+# Display highest modeled deficit scenarios
+
+print(
+  chart6_highest_deficit,
+  
+  width = Inf
+)
+
+
+# 7.13. Display final analytical results ---------------------
+
+# Extract solo housing benchmark
+
+chart6_solo_baseline <- chart6_data %>%
+  filter(
+    housing == "Solo housing",
+    
+    scenario_id == "S0"
+  )
+
+
+# Extract shared housing benchmark
+
+chart6_shared_baseline <- chart6_data %>%
+  filter(
+    housing == "Shared housing",
+    
+    scenario_id == "S0"
+  )
+
+
+# Extract highest-cost solo housing scenario
+
+chart6_solo_peak_subway <- chart6_data %>%
+  filter(
+    housing == "Solo housing",
+    
+    scenario_id == "S5"
+  )
+
+
+# Extract highest-cost shared housing scenario
+
+chart6_shared_peak_subway <- chart6_data %>%
+  filter(
+    housing == "Shared housing",
+    
+    scenario_id == "S5"
+  )
+
+
+# Display final analytical results
+
+cat(
+  "\n",
+  "==============================================\n",
+  "CHART 6: FINANCIAL CONSEQUENCES COMPLETED\n",
+  "==============================================\n",
+  
+  "Newly accessible census tracts: ",
+  chart6_geographic_coverage$census_tracts,
+  "\n",
+  
+  "Population within newly accessible tracts: ",
+  format(
+    chart6_geographic_coverage$population,
+    big.mark = ","
+  ),
+  "\n",
+  
+  "Census tracts with available financial data: ",
+  unique(
+    chart6_financial_coverage$census_tracts
+  ),
+  "\n",
+  
+  "Population represented in financial analysis: ",
+  format(
+    unique(
+      chart6_financial_coverage$population
+    ),
+    big.mark = ","
+  ),
+  "\n",
+  
+  "Housing arrangements: ",
+  n_distinct(
+    chart6_data$housing
+  ),
+  "\n",
+  
+  "Transportation scenarios: ",
+  n_distinct(
+    chart6_data$scenario_id
+  ),
+  "\n",
+  
+  "\n",
+  "SOLO HOUSING\n",
+  "----------------------------------------------\n",
+  
+  "Baseline deficit tracts: ",
+  chart6_solo_baseline$scenario_deficit_tracts,
+  "\n",
+  
+  "Baseline deficit rate: ",
+  round(
+    chart6_solo_baseline$total_deficit_rate,
+    1
+  ),
+  "%\n",
+  
+  "Peak tickets + subway deficit tracts: ",
+  chart6_solo_peak_subway$scenario_deficit_tracts,
+  "\n",
+  
+  "Peak tickets + subway deficit rate: ",
+  round(
+    chart6_solo_peak_subway$total_deficit_rate,
+    1
+  ),
+  "%\n",
+  
+  "Newly deficit tracts: ",
+  chart6_solo_peak_subway$newly_deficit_tracts,
+  "\n",
+  
+  "Deficit rate increase: ",
+  round(
+    chart6_solo_peak_subway$deficit_increase_pp,
+    1
+  ),
+  " percentage points\n",
+  
+  "\n",
+  "SHARED HOUSING\n",
+  "----------------------------------------------\n",
+  
+  "Baseline deficit tracts: ",
+  chart6_shared_baseline$scenario_deficit_tracts,
+  "\n",
+  
+  "Baseline deficit rate: ",
+  round(
+    chart6_shared_baseline$total_deficit_rate,
+    1
+  ),
+  "%\n",
+  
+  "Peak tickets + subway deficit tracts: ",
+  chart6_shared_peak_subway$scenario_deficit_tracts,
+  "\n",
+  
+  "Peak tickets + subway deficit rate: ",
+  round(
+    chart6_shared_peak_subway$total_deficit_rate,
+    1
+  ),
+  "%\n",
+  
+  "Newly deficit tracts: ",
+  chart6_shared_peak_subway$newly_deficit_tracts,
+  "\n",
+  
+  "Deficit rate increase: ",
+  round(
+    chart6_shared_peak_subway$deficit_increase_pp,
+    1
+  ),
+  " percentage points\n",
+  
+  "\n",
+  "EXPORT SUMMARY\n",
+  "----------------------------------------------\n",
+  
+  "Exported files: ",
+  length(
+    chart6_export_files
+  ),
+  "\n",
+  
+  "Chart dimensions: ",
+  chart6_export_width,
+  " x ",
+  chart6_export_height,
+  " inches\n",
+  
+  "Chart resolution: 300 DPI\n",
+  
+  "Chart location:\n",
+  "charts/final/06_commuter_rail_financial_consequences.png\n",
+  
+  "==============================================\n",
+  
+  sep = ""
+)
+
+
+message(
+  "Final Chart 6 completed and exported."
+)
+
+
+# Open exported publication-ready image
+
+if (interactive()) {
+  browseURL(
+    normalizePath(
+      "charts/final/06_commuter_rail_financial_consequences.png"
+    )
+  )
+}
+
+# 8. Chart 7 - Cumulative Urban Disadvantage Across HVI Levels --------
+
+# 8.1. Import required datasets --------
+
+library(tidyverse)
+library(scales)
+library(patchwork)
+
+chart7_source <- read_csv(
+  "data_processed/nyc_tract_final_indicators.csv",
+  col_types = cols(
+    geoid = col_character(),
+    .default = col_guess()),
+  guess_max = 2325)
+
+chart7_environmental_source <- read_csv(
+  "data_processed/nyc_tract_validated_environmental_indicators.csv",
+  col_types = cols(
+    geoid = col_character(),
+    .default = col_guess()))
+
+# Review source datasets
+
+dim(chart7_source)
+dim(chart7_environmental_source)
+
+names(chart7_source)
+names(chart7_environmental_source)
+
+# Validate source datasets
+
+stopifnot(
+  nrow(chart7_source) == 2325,
+  nrow(chart7_environmental_source) == 2325,
+  !anyNA(chart7_source$geoid),
+  !anyNA(chart7_environmental_source$geoid),
+  !anyDuplicated(chart7_source$geoid),
+  !anyDuplicated(chart7_environmental_source$geoid),
+  setequal(
+    chart7_source$geoid,
+    chart7_environmental_source$geoid))
+
+
+# 8.2. Validate required analytical variables --------
+
+chart7_required_variables <- c(
+  "geoid",
+  "population",
+  "hvi_score",
+  "hvi_assignment_reliable",
+  "affordability_eligible",
+  "median_earnings",
+  "median_gross_rent",
+  "monthly_net_earnings",
+  "monthly_housing_solo",
+  "after_tax_fare_burden_pct",
+  "monthly_residual_after_transit_solo",
+  "monthly_residual_after_transit_shared",
+  "financial_deficit_solo",
+  "financial_deficit_shared",
+  "geographic_disadvantage",
+  "limited_rail_proximity")
+
+chart7_environmental_variables <- c(
+  "geoid",
+  "tract_surface_temp_mean_f",
+  "tract_air_temp_mean_f",
+  "surface_air_temp_difference_f",
+  "surface_temp_coverage_pct",
+  "air_temp_coverage_pct",
+  "surface_temp_coverage_reliable",
+  "air_temp_coverage_reliable",
+  "environmental_observation_date",
+  "environmental_temperature_unit_status")
+
+# Identify missing variables
+
+setdiff(
+  chart7_required_variables,
+  names(chart7_source))
+
+setdiff(
+  chart7_environmental_variables,
+  names(chart7_environmental_source))
+
+# Confirm required variables
+
+stopifnot(
+  all(chart7_required_variables %in%
+        names(chart7_source)),
+  
+  all(chart7_environmental_variables %in%
+        names(chart7_environmental_source)),
+  
+  all(chart7_source$hvi_score %in% 1:5 |
+        is.na(chart7_source$hvi_score)),
+  
+  identical(
+    chart7_source$geographic_disadvantage,
+    chart7_source$limited_rail_proximity))
+
+# Validate geographic disadvantage
+
+chart7_geographic_validation <- chart7_source %>%
+  summarise(
+    total_tracts = n(),
+    
+    within_rail_coverage = sum(
+      geographic_disadvantage == FALSE,
+      na.rm = TRUE),
+    
+    outside_rail_coverage = sum(
+      geographic_disadvantage == TRUE,
+      na.rm = TRUE),
+    
+    missing_classification = sum(
+      is.na(geographic_disadvantage)))
+
+chart7_geographic_validation %>%
+  print(width = Inf)
+
+stopifnot(
+  chart7_geographic_validation$total_tracts == 2325,
+  chart7_geographic_validation$within_rail_coverage == 1547,
+  chart7_geographic_validation$outside_rail_coverage == 778,
+  chart7_geographic_validation$missing_classification == 0)
+
+
+# 8.3. Integrate validated environmental indicators --------
+
+chart7_integrated <- chart7_source %>%
+  select(all_of(chart7_required_variables)) %>%
+  left_join(
+    chart7_environmental_source %>%
+      select(all_of(chart7_environmental_variables)),
+    by = "geoid",
+    relationship = "one-to-one")
+
+# Validate integrated dataset
+
+stopifnot(
+  nrow(chart7_integrated) == 2325,
+  !anyDuplicated(chart7_integrated$geoid),
+  !anyNA(chart7_integrated$geoid),
+  setequal(
+    chart7_integrated$geoid,
+    chart7_source$geoid))
+
+# Review environmental observation date
+
+chart7_integrated %>%
+  distinct(
+    environmental_observation_date,
+    environmental_temperature_unit_status) %>%
+  print(width = Inf)
+
+stopifnot(
+  !anyNA(
+    chart7_integrated$environmental_observation_date),
+  
+  all(
+    as.Date(
+      chart7_integrated$environmental_observation_date) ==
+      as.Date("2023-09-02")))
+
+# Validate environmental measurements
+
+chart7_environmental_validation <- chart7_integrated %>%
+  summarise(
+    total_tracts = n(),
+    
+    missing_surface_temperature = sum(
+      is.na(tract_surface_temp_mean_f)),
+    
+    missing_air_temperature = sum(
+      is.na(tract_air_temp_mean_f)),
+    
+    reliable_surface_temperature = sum(
+      surface_temp_coverage_reliable == TRUE,
+      na.rm = TRUE),
+    
+    reliable_air_temperature = sum(
+      air_temp_coverage_reliable == TRUE,
+      na.rm = TRUE),
+    
+    mean_surface_temp_f = mean(
+      tract_surface_temp_mean_f,
+      na.rm = TRUE),
+    
+    median_surface_temp_f = median(
+      tract_surface_temp_mean_f,
+      na.rm = TRUE),
+    
+    minimum_surface_temp_f = min(
+      tract_surface_temp_mean_f,
+      na.rm = TRUE),
+    
+    maximum_surface_temp_f = max(
+      tract_surface_temp_mean_f,
+      na.rm = TRUE),
+    
+    mean_air_temp_f = mean(
+      tract_air_temp_mean_f,
+      na.rm = TRUE),
+    
+    median_air_temp_f = median(
+      tract_air_temp_mean_f,
+      na.rm = TRUE),
+    
+    minimum_air_temp_f = min(
+      tract_air_temp_mean_f,
+      na.rm = TRUE),
+    
+    maximum_air_temp_f = max(
+      tract_air_temp_mean_f,
+      na.rm = TRUE),
+    
+    mean_surface_air_difference_f = mean(
+      surface_air_temp_difference_f,
+      na.rm = TRUE))
+
+chart7_environmental_validation %>%
+  print(width = Inf)
+
+stopifnot(
+  chart7_environmental_validation$missing_surface_temperature == 0,
+  
+  chart7_environmental_validation$missing_air_temperature == 0,
+  
+  chart7_environmental_validation$reliable_surface_temperature == 2325,
+  
+  chart7_environmental_validation$reliable_air_temperature == 2325,
+  
+  all(abs(
+    chart7_integrated$surface_air_temp_difference_f -
+      (
+        chart7_integrated$tract_surface_temp_mean_f -
+          chart7_integrated$tract_air_temp_mean_f
+      )) < 0.000001))
+
+
+# 8.4. Define HVI classifications --------
+
+chart7_hvi_lookup <- tibble(
+  hvi_score = 1:5,
+  
+  hvi_group = c(
+    "Lowest",
+    "Low",
+    "Moderate",
+    "High",
+    "Highest"),
+  
+  hvi_description = c(
+    "Lowest relative heat vulnerability",
+    "Low relative heat vulnerability",
+    "Moderate relative heat vulnerability",
+    "High relative heat vulnerability",
+    "Highest relative heat vulnerability"),
+  
+  hvi_color = c(
+    "#FEE8C8",
+    "#FDBB84",
+    "#FC8D59",
+    "#E34A33",
+    "#B30000"))
+
+chart7_hvi_components <- tribble(
+  ~component, ~description,
+  
+  "Surface temperature",
+  "Exposure to elevated surface temperatures",
+  
+  "Vegetation",
+  "Availability of vegetation and natural cooling",
+  
+  "Air conditioning",
+  "Household access to indoor cooling",
+  
+  "Income",
+  "Economic resources available to cope with extreme heat",
+  
+  "Racial inequity",
+  "Structural inequities associated with heat vulnerability")
+
+chart7_hvi_lookup %>%
+  print(width = Inf)
+
+chart7_hvi_components %>%
+  print(width = Inf)
+
+
+# 8.5. Define common analytical sample --------
+
+chart7_complete_variables <- c(
+  "population",
+  "median_earnings",
+  "median_gross_rent",
+  "monthly_net_earnings",
+  "monthly_housing_solo",
+  "after_tax_fare_burden_pct",
+  "monthly_residual_after_transit_solo",
+  "monthly_residual_after_transit_shared",
+  "financial_deficit_solo",
+  "financial_deficit_shared",
+  "geographic_disadvantage",
+  "tract_surface_temp_mean_f",
+  "tract_air_temp_mean_f",
+  "surface_air_temp_difference_f")
+
+chart7_numeric_variables <- c(
+  "population",
+  "median_earnings",
+  "median_gross_rent",
+  "monthly_net_earnings",
+  "monthly_housing_solo",
+  "after_tax_fare_burden_pct",
+  "monthly_residual_after_transit_solo",
+  "monthly_residual_after_transit_shared",
+  "tract_surface_temp_mean_f",
+  "tract_air_temp_mean_f",
+  "surface_air_temp_difference_f")
+
+# Define analytical eligibility flags
+
+chart7_integrated <- chart7_integrated %>%
+  mutate(
+    chart7_reliable_hvi_flag =
+      !is.na(hvi_assignment_reliable) &
+      hvi_assignment_reliable == TRUE &
+      hvi_score %in% 1:5,
+    
+    chart7_affordability_flag =
+      !is.na(affordability_eligible) &
+      affordability_eligible == TRUE,
+    
+    chart7_environmental_flag =
+      !is.na(surface_temp_coverage_reliable) &
+      surface_temp_coverage_reliable == TRUE &
+      !is.na(air_temp_coverage_reliable) &
+      air_temp_coverage_reliable == TRUE &
+      is.finite(tract_surface_temp_mean_f) &
+      is.finite(tract_air_temp_mean_f),
+    
+    chart7_joint_eligibility_flag =
+      chart7_reliable_hvi_flag &
+      chart7_affordability_flag &
+      chart7_environmental_flag,
+    
+    chart7_complete_case_flag = if_all(
+      all_of(chart7_complete_variables),
+      ~ !is.na(.x)),
+    
+    chart7_finite_values_flag = if_all(
+      all_of(chart7_numeric_variables),
+      ~ is.finite(.x)),
+    
+    chart7_valid_financial_flag =
+      coalesce(population > 0, FALSE) &
+      coalesce(median_earnings > 0, FALSE) &
+      coalesce(monthly_net_earnings > 0, FALSE) &
+      coalesce(monthly_housing_solo >= 0, FALSE) &
+      coalesce(after_tax_fare_burden_pct >= 0, FALSE),
+    
+    chart7_final_sample_flag =
+      chart7_joint_eligibility_flag &
+      chart7_complete_case_flag &
+      chart7_finite_values_flag &
+      chart7_valid_financial_flag)
+
+# Summarize analytical coverage
+
+chart7_coverage_summary <- chart7_integrated %>%
+  group_by(hvi_score) %>%
+  summarise(
+    total_tracts = n(),
+    
+    total_population = sum(
+      population,
+      na.rm = TRUE),
+    
+    reliable_hvi_tracts = sum(
+      chart7_reliable_hvi_flag),
+    
+    affordability_eligible_tracts = sum(
+      chart7_affordability_flag),
+    
+    reliable_environmental_tracts = sum(
+      chart7_environmental_flag),
+    
+    jointly_eligible_tracts = sum(
+      chart7_joint_eligibility_flag),
+    
+    final_analytical_tracts = sum(
+      chart7_final_sample_flag),
+    
+    additional_complete_case_exclusions =
+      sum(chart7_joint_eligibility_flag) -
+      sum(chart7_final_sample_flag),
+    
+    final_analytical_population = sum(
+      population[chart7_final_sample_flag],
+      na.rm = TRUE),
+    
+    .groups = "drop") %>%
+  mutate(
+    tract_coverage_pct =
+      final_analytical_tracts /
+      total_tracts * 100,
+    
+    population_coverage_pct = if_else(
+      total_population > 0,
+      final_analytical_population /
+        total_population * 100,
+      NA_real_)) %>%
+  arrange(hvi_score)
+
+chart7_coverage_summary %>%
+  print(n = Inf, width = Inf)
+
+# Validate analytical coverage
+
+stopifnot(
+  !anyNA(
+    chart7_integrated$chart7_final_sample_flag),
+  
+  sum(
+    chart7_coverage_summary$total_tracts) == 2325,
+  
+  sum(
+    chart7_coverage_summary$reliable_hvi_tracts) == 2287,
+  
+  sum(
+    chart7_coverage_summary$affordability_eligible_tracts) == 2175,
+  
+  sum(
+    chart7_coverage_summary$reliable_environmental_tracts) == 2325,
+  
+  all(
+    chart7_coverage_summary$jointly_eligible_tracts <=
+      chart7_coverage_summary$reliable_hvi_tracts),
+  
+  all(
+    chart7_coverage_summary$jointly_eligible_tracts <=
+      chart7_coverage_summary$affordability_eligible_tracts),
+  
+  all(
+    chart7_coverage_summary$jointly_eligible_tracts >=
+      pmax(
+        0,
+        chart7_coverage_summary$reliable_hvi_tracts +
+          chart7_coverage_summary$affordability_eligible_tracts -
+          chart7_coverage_summary$total_tracts)),
+  
+  all(
+    chart7_coverage_summary$additional_complete_case_exclusions >= 0))
+
+# Prepare final analytical sample
+
+chart7_data <- chart7_integrated %>%
+  filter(chart7_final_sample_flag) %>%
+  left_join(
+    chart7_hvi_lookup,
+    by = "hvi_score",
+    relationship = "many-to-one") %>%
+  mutate(
+    hvi_group = factor(
+      hvi_group,
+      levels = chart7_hvi_lookup$hvi_group),
+    
+    solo_housing_burden_pct =
+      monthly_housing_solo /
+      monthly_net_earnings * 100,
+    
+    surface_temperature_c =
+      (tract_surface_temp_mean_f - 32) * 5 / 9,
+    
+    air_temperature_c =
+      (tract_air_temp_mean_f - 32) * 5 / 9,
+    
+    surface_air_difference_c =
+      surface_air_temp_difference_f * 5 / 9)
+
+# Validate final analytical sample
+
+stopifnot(
+  nrow(chart7_data) > 0,
+  
+  nrow(chart7_data) ==
+    sum(
+      chart7_coverage_summary$final_analytical_tracts),
+  
+  !anyDuplicated(chart7_data$geoid),
+  
+  setequal(
+    unique(chart7_data$hvi_score),
+    1:5),
+  
+  all(
+    chart7_data$hvi_assignment_reliable == TRUE),
+  
+  all(
+    chart7_data$affordability_eligible == TRUE),
+  
+  all(
+    chart7_data$surface_temp_coverage_reliable == TRUE),
+  
+  all(
+    chart7_data$air_temp_coverage_reliable == TRUE),
+  
+  all(
+    is.finite(chart7_data$solo_housing_burden_pct)),
+  
+  all(
+    chart7_data$financial_deficit_solo ==
+      (chart7_data$monthly_residual_after_transit_solo < 0)),
+  
+  all(
+    chart7_data$financial_deficit_shared ==
+      (chart7_data$monthly_residual_after_transit_shared < 0)))
+
+dim(chart7_data)
+
+chart7_data %>%
+  count(hvi_score, hvi_group) %>%
+  print(n = Inf)
+
+
+# 8.6. Calculate environmental conditions by HVI --------
+
+# Prepare environmental-only analytical sample
+
+chart7_environmental_sample <- chart7_integrated %>%
+  filter(
+    chart7_reliable_hvi_flag,
+    chart7_environmental_flag) %>%
+  left_join(
+    chart7_hvi_lookup,
+    by = "hvi_score",
+    relationship = "many-to-one")
+
+stopifnot(
+  nrow(chart7_environmental_sample) == 2287,
+  !anyDuplicated(chart7_environmental_sample$geoid))
+
+# Calculate environmental indicators by HVI category
+
+chart7_environmental_summary <- chart7_environmental_sample %>%
+  group_by(hvi_score, hvi_group) %>%
+  summarise(
+    census_tracts = n(),
+    
+    population = sum(
+      population,
+      na.rm = TRUE),
+    
+    mean_surface_temp_f = mean(
+      tract_surface_temp_mean_f),
+    
+    median_surface_temp_f = median(
+      tract_surface_temp_mean_f),
+    
+    minimum_surface_temp_f = min(
+      tract_surface_temp_mean_f),
+    
+    maximum_surface_temp_f = max(
+      tract_surface_temp_mean_f),
+    
+    surface_temp_q25_f = quantile(
+      tract_surface_temp_mean_f,
+      0.25,
+      names = FALSE),
+    
+    surface_temp_q75_f = quantile(
+      tract_surface_temp_mean_f,
+      0.75,
+      names = FALSE),
+    
+    mean_air_temp_f = mean(
+      tract_air_temp_mean_f),
+    
+    median_air_temp_f = median(
+      tract_air_temp_mean_f),
+    
+    minimum_air_temp_f = min(
+      tract_air_temp_mean_f),
+    
+    maximum_air_temp_f = max(
+      tract_air_temp_mean_f),
+    
+    air_temp_q25_f = quantile(
+      tract_air_temp_mean_f,
+      0.25,
+      names = FALSE),
+    
+    air_temp_q75_f = quantile(
+      tract_air_temp_mean_f,
+      0.75,
+      names = FALSE),
+    
+    mean_surface_air_difference_f = mean(
+      surface_air_temp_difference_f),
+    
+    .groups = "drop") %>%
+  mutate(
+    mean_surface_temp_c =
+      (mean_surface_temp_f - 32) * 5 / 9,
+    
+    mean_air_temp_c =
+      (mean_air_temp_f - 32) * 5 / 9,
+    
+    mean_surface_air_difference_c =
+      mean_surface_air_difference_f * 5 / 9) %>%
+  arrange(hvi_score)
+
+chart7_environmental_summary %>%
+  print(n = Inf, width = Inf)
+
+
+# 8.7. Calculate cumulative disadvantage by HVI --------
+
+chart7_hvi_summary <- chart7_data %>%
+  group_by(hvi_score, hvi_group) %>%
+  summarise(
+    census_tracts = n(),
+    
+    population = sum(
+      population,
+      na.rm = TRUE),
+    
+    mean_surface_temp_f = mean(
+      tract_surface_temp_mean_f),
+    
+    median_surface_temp_f = median(
+      tract_surface_temp_mean_f),
+    
+    surface_temp_q25_f = quantile(
+      tract_surface_temp_mean_f,
+      0.25,
+      names = FALSE),
+    
+    surface_temp_q75_f = quantile(
+      tract_surface_temp_mean_f,
+      0.75,
+      names = FALSE),
+    
+    mean_air_temp_f = mean(
+      tract_air_temp_mean_f),
+    
+    median_air_temp_f = median(
+      tract_air_temp_mean_f),
+    
+    air_temp_q25_f = quantile(
+      tract_air_temp_mean_f,
+      0.25,
+      names = FALSE),
+    
+    air_temp_q75_f = quantile(
+      tract_air_temp_mean_f,
+      0.75,
+      names = FALSE),
+    
+    mean_surface_air_difference_f = mean(
+      surface_air_temp_difference_f),
+    
+    median_annual_earnings = median(
+      median_earnings),
+    
+    median_monthly_net_earnings = median(
+      monthly_net_earnings),
+    
+    median_monthly_rent = median(
+      median_gross_rent),
+    
+    median_solo_housing_burden_pct = median(
+      solo_housing_burden_pct),
+    
+    geographic_disadvantage_tracts = sum(
+      geographic_disadvantage == TRUE),
+    
+    geographic_disadvantage_pct = mean(
+      geographic_disadvantage == TRUE) * 100,
+    
+    median_after_tax_fare_burden_pct = median(
+      after_tax_fare_burden_pct),
+    
+    solo_deficit_tracts = sum(
+      financial_deficit_solo == TRUE),
+    
+    solo_deficit_pct = mean(
+      financial_deficit_solo == TRUE) * 100,
+    
+    shared_deficit_tracts = sum(
+      financial_deficit_shared == TRUE),
+    
+    shared_deficit_pct = mean(
+      financial_deficit_shared == TRUE) * 100,
+    
+    median_monthly_balance_solo = median(
+      monthly_residual_after_transit_solo),
+    
+    median_monthly_balance_shared = median(
+      monthly_residual_after_transit_shared),
+    
+    .groups = "drop") %>%
+  mutate(
+    mean_surface_temp_c =
+      (mean_surface_temp_f - 32) * 5 / 9,
+    
+    mean_air_temp_c =
+      (mean_air_temp_f - 32) * 5 / 9,
+    
+    mean_surface_air_difference_c =
+      mean_surface_air_difference_f * 5 / 9) %>%
+  arrange(hvi_score)
+
+# Review HVI summary
+
+chart7_hvi_summary %>%
+  print(n = Inf, width = Inf)
+
+# Validate HVI summary
+
+stopifnot(
+  nrow(chart7_hvi_summary) == 5,
+  
+  identical(
+    as.integer(chart7_hvi_summary$hvi_score),
+    1:5),
+  
+  sum(chart7_hvi_summary$census_tracts) ==
+    nrow(chart7_data),
+  
+  sum(chart7_hvi_summary$population) ==
+    sum(chart7_data$population),
+  
+  all(between(
+    chart7_hvi_summary$geographic_disadvantage_pct,
+    0, 100)),
+  
+  all(between(
+    chart7_hvi_summary$solo_deficit_pct,
+    0, 100)),
+  
+  all(between(
+    chart7_hvi_summary$shared_deficit_pct,
+    0, 100)),
+  
+  all(
+    chart7_hvi_summary$solo_deficit_pct >=
+      chart7_hvi_summary$shared_deficit_pct))
+
+
+# 8.8. Prepare publication indicators --------
+
+chart7_indicator_lookup <- tribble(
+  ~indicator, ~indicator_label, ~dimension, ~measurement, ~panel,
+  
+  "mean_surface_temp_f",
+  "Mean surface temperature",
+  "Environmental exposure",
+  "Degrees Fahrenheit", "A",
+  
+  "mean_air_temp_f",
+  "Mean air temperature",
+  "Environmental exposure",
+  "Degrees Fahrenheit", "B",
+  
+  "median_annual_earnings",
+  "Median annual personal earnings",
+  "Economic conditions",
+  "US dollars per year", "C",
+  
+  "geographic_disadvantage_pct",
+  "Outside subway / SIR coverage",
+  "Geographic accessibility",
+  "Percentage of census tracts", "D",
+  
+  "median_after_tax_fare_burden_pct",
+  "After-tax subway fare burden",
+  "Transportation affordability",
+  "Percentage of net earnings", "E",
+  
+  "solo_deficit_pct",
+  "Modeled budget deficits - solo housing",
+  "Financial resilience",
+  "Percentage of census tracts", "F",
+  
+  "shared_deficit_pct",
+  "Modeled budget deficits - shared housing",
+  "Financial resilience",
+  "Percentage of census tracts", "F")
+
+chart7_plot_data <- chart7_hvi_summary %>%
+  select(
+    hvi_score,
+    hvi_group,
+    census_tracts,
+    population,
+    all_of(chart7_indicator_lookup$indicator)) %>%
+  pivot_longer(
+    cols = all_of(chart7_indicator_lookup$indicator),
+    names_to = "indicator",
+    values_to = "value") %>%
+  left_join(
+    chart7_indicator_lookup,
+    by = "indicator",
+    relationship = "many-to-one") %>%
+  arrange(panel, indicator, hvi_score)
+
+# Validate publication indicators
+
+stopifnot(
+  nrow(chart7_plot_data) == 35,
+  all(is.finite(chart7_plot_data$value)),
+  !anyNA(chart7_plot_data$indicator_label))
+
+chart7_plot_data %>%
+  print(n = Inf, width = Inf)
+
+
+# 8.9. Compare HVI categories --------
+
+chart7_endpoint_comparison <- chart7_plot_data %>%
+  filter(hvi_score %in% c(1, 5)) %>%
+  select(
+    indicator,
+    indicator_label,
+    dimension,
+    measurement,
+    hvi_score,
+    value) %>%
+  pivot_wider(
+    names_from = hvi_score,
+    values_from = value,
+    names_prefix = "hvi_") %>%
+  mutate(
+    absolute_difference = hvi_5 - hvi_1,
+    
+    difference_unit = case_when(
+      measurement == "Degrees Fahrenheit" ~
+        "Degrees Fahrenheit",
+      
+      measurement == "US dollars per year" ~
+        "US dollars per year",
+      
+      str_detect(measurement, "^Percentage") ~
+        "Percentage points",
+      
+      TRUE ~ measurement),
+    
+    comparison_direction = case_when(
+      absolute_difference > 0 ~ "Higher in HVI 5",
+      absolute_difference < 0 ~ "Lower in HVI 5",
+      TRUE ~ "No difference"))
+
+chart7_endpoint_comparison %>%
+  print(n = Inf, width = Inf)
+
+# Identify highest and lowest indicator values
+
+chart7_indicator_extremes <- chart7_plot_data %>%
+  group_by(
+    indicator,
+    indicator_label,
+    measurement) %>%
+  filter(
+    near(value, min(value)) |
+      near(value, max(value))) %>%
+  mutate(
+    extreme_type = case_when(
+      near(min(value), max(value)) ~
+        "Constant across categories",
+      
+      near(value, min(value)) ~
+        "Lowest observed value",
+      
+      near(value, max(value)) ~
+        "Highest observed value")) %>%
+  ungroup() %>%
+  select(
+    indicator,
+    indicator_label,
+    measurement,
+    hvi_score,
+    hvi_group,
+    value,
+    extreme_type)
+
+chart7_indicator_extremes %>%
+  print(n = Inf, width = Inf)
+
+# Compare common and environmental-only samples
+
+chart7_environmental_sample_comparison <-
+  chart7_environmental_summary %>%
+  select(
+    hvi_score,
+    environmental_only_tracts = census_tracts,
+    environmental_only_surface_temp_f = mean_surface_temp_f,
+    environmental_only_air_temp_f = mean_air_temp_f) %>%
+  left_join(
+    chart7_hvi_summary %>%
+      select(
+        hvi_score,
+        common_sample_tracts = census_tracts,
+        common_sample_surface_temp_f = mean_surface_temp_f,
+        common_sample_air_temp_f = mean_air_temp_f),
+    by = "hvi_score",
+    relationship = "one-to-one") %>%
+  mutate(
+    excluded_tracts =
+      environmental_only_tracts -
+      common_sample_tracts,
+    
+    surface_temp_difference_f =
+      common_sample_surface_temp_f -
+      environmental_only_surface_temp_f,
+    
+    air_temp_difference_f =
+      common_sample_air_temp_f -
+      environmental_only_air_temp_f)
+
+chart7_environmental_sample_comparison %>%
+  print(n = Inf, width = Inf)
+
+stopifnot(
+  all(
+    chart7_environmental_sample_comparison$excluded_tracts >= 0))
+
+
+# 8.10. Define chart formatting --------
+
+chart7_sample_size <- nrow(chart7_data)
+
+chart7_sample_population <- sum(
+  chart7_data$population,
+  na.rm = TRUE)
+
+chart7_axis_labels <- paste0(
+  "HVI ",
+  chart7_hvi_lookup$hvi_score,
+  "\n",
+  chart7_hvi_lookup$hvi_group)
+
+chart7_sample_labels <- paste0(
+  "HVI ",
+  chart7_hvi_summary$hvi_score,
+  ": n = ",
+  comma(chart7_hvi_summary$census_tracts),
+  collapse = "  |  ")
+
+# Define chart colors
+
+chart7_color_surface <- "#B84D3D"
+chart7_color_air <- "#0072B2"
+chart7_color_earnings <- "#426B56"
+chart7_color_geographic <- "#737373"
+chart7_color_fare <- "#D08A35"
+chart7_color_solo <- "#B84D3D"
+chart7_color_shared <- "#0072B2"
+
+# Define common panel theme
+
+chart7_theme <- theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(
+      size = 17,
+      face = "bold",
+      color = "#222222",
+      margin = margin(b = 6)),
+    
+    plot.subtitle = element_text(
+      size = 11.5,
+      color = "#555555",
+      margin = margin(b = 16)),
+    
+    plot.title.position = "plot",
+    
+    axis.title = element_blank(),
+    
+    axis.text.x = element_text(
+      size = 11,
+      face = "bold",
+      color = "#222222",
+      lineheight = 1.1,
+      margin = margin(t = 10)),
+    
+    axis.text.y = element_text(
+      size = 11,
+      color = "#555555"),
+    
+    panel.grid.major.x = element_blank(),
+    
+    panel.grid.major.y = element_line(
+      color = "#E8E8E8",
+      linewidth = 0.4),
+    
+    panel.grid.minor = element_blank(),
+    
+    axis.ticks = element_blank(),
+    
+    legend.position = "bottom",
+    
+    legend.title = element_blank(),
+    
+    legend.text = element_text(
+      size = 11),
+    
+    plot.background = element_rect(
+      fill = "white",
+      color = NA),
+    
+    plot.margin = margin(
+      22, 22, 22, 22))
+
+# Define common HVI axis
+
+chart7_x_scale <- scale_x_continuous(
+  breaks = 1:5,
+  labels = chart7_axis_labels,
+  limits = c(0.5, 5.5),
+  expand = expansion(mult = 0))
+
+# Define numerical label formatting
+
+chart7_label_size <- 4
+
+chart7_point_size <- 3.8
+
+chart7_line_width <- 1.2
+
+chart7_label_vjust <- 0
+
+# Define corrected numerical label offsets
+
+chart7_temperature_label_offset <- 1
+
+chart7_geographic_label_offset <- 8
+
+chart7_financial_label_offset <- 8
+
+chart7_relative_label_offset <- 0.07
+
+# Define temperature label positions
+
+chart7_temperature_plot_data <- chart7_hvi_summary %>%
+  mutate(
+    surface_label_position = pmax(
+      mean_surface_temp_f,
+      surface_temp_q75_f) +
+      chart7_temperature_label_offset,
+    
+    air_label_position = pmax(
+      mean_air_temp_f,
+      air_temp_q75_f) +
+      chart7_temperature_label_offset)
+
+# Define common temperature scale
+
+chart7_temperature_values <- c(
+  chart7_temperature_plot_data$mean_surface_temp_f,
+  chart7_temperature_plot_data$mean_air_temp_f,
+  chart7_temperature_plot_data$surface_temp_q25_f,
+  chart7_temperature_plot_data$surface_temp_q75_f,
+  chart7_temperature_plot_data$air_temp_q25_f,
+  chart7_temperature_plot_data$air_temp_q75_f,
+  chart7_temperature_plot_data$surface_label_position,
+  chart7_temperature_plot_data$air_label_position)
+
+chart7_temperature_lower <- floor(
+  (min(chart7_temperature_values) - 2) / 5) * 5
+
+chart7_temperature_upper <- ceiling(
+  (max(chart7_temperature_values) + 2) / 5) * 5
+
+chart7_temperature_scale <- scale_y_continuous(
+  limits = c(
+    chart7_temperature_lower,
+    chart7_temperature_upper),
+  
+  breaks = seq(
+    chart7_temperature_lower,
+    chart7_temperature_upper,
+    by = 5),
+  
+  labels = label_number(
+    suffix = "°F"),
+  
+  expand = expansion(mult = 0))
+
+
+# 8.11. Create HVI explanatory graphic --------
+
+chart7_hvi_header_data <- chart7_hvi_lookup %>%
+  mutate(
+    label = paste0(
+      "HVI ",
+      hvi_score,
+      "\n",
+      hvi_group),
+    
+    label_color = if_else(
+      hvi_score >= 4,
+      "#FFFFFF",
+      "#222222"))
+
+chart7_hvi_header <- ggplot(
+  chart7_hvi_header_data,
+  aes(x = hvi_score, y = 1)) +
+  
+  geom_tile(
+    aes(fill = hvi_color),
+    width = 0.97,
+    height = 0.85) +
+  
+  geom_text(
+    aes(
+      label = label,
+      color = label_color),
+    size = 5,
+    fontface = "bold",
+    lineheight = 1.1) +
+  
+  scale_fill_identity() +
+  
+  scale_color_identity() +
+  
+  scale_x_continuous(
+    limits = c(0.5, 5.5),
+    expand = expansion(mult = 0)) +
+  
+  scale_y_continuous(
+    limits = c(0.5, 1.5),
+    expand = expansion(mult = 0)) +
+  
+  labs(
+    title = "Understanding the Heat Vulnerability Index",
+    
+    subtitle = paste0(
+      "The HVI combines surface temperature, vegetation, ",
+      "air conditioning access, income and racial inequities.\n",
+      "The five categories represent relative heat vulnerability, ",
+      "not fixed temperature thresholds.")) +
+  
+  theme_void() +
+  
+  theme(
+    plot.title = element_text(
+      size = 18,
+      face = "bold",
+      color = "#222222",
+      margin = margin(b = 8)),
+    
+    plot.subtitle = element_text(
+      size = 12,
+      color = "#555555",
+      lineheight = 1.3,
+      margin = margin(b = 14)),
+    
+    plot.margin = margin(
+      15, 22, 15, 22),
+    
+    plot.background = element_rect(
+      fill = "white",
+      color = NA))
+
+print(chart7_hvi_header)
+
+
+# 8.12. Create environmental temperature panels --------
+
+# Panel A - Surface temperature
+
+chart7_panel_a <- ggplot(
+  chart7_temperature_plot_data,
+  aes(
+    x = hvi_score,
+    y = mean_surface_temp_f)) +
+  
+  geom_linerange(
+    aes(
+      ymin = surface_temp_q25_f,
+      ymax = surface_temp_q75_f),
+    color = chart7_color_surface,
+    linewidth = 3.5,
+    alpha = 0.25) +
+  
+  geom_line(
+    color = chart7_color_surface,
+    linewidth = chart7_line_width) +
+  
+  geom_point(
+    color = chart7_color_surface,
+    size = chart7_point_size) +
+  
+  geom_text(
+    aes(
+      y = surface_label_position,
+      label = paste0(
+        number(
+          mean_surface_temp_f,
+          accuracy = 0.1),
+        "°F")),
+    color = chart7_color_surface,
+    size = chart7_label_size,
+    fontface = "bold",
+    vjust = chart7_label_vjust) +
+  
+  chart7_x_scale +
+  
+  chart7_temperature_scale +
+  
+  labs(
+    title = "A. Surface temperature",
+    
+    subtitle =
+      "Mean tract surface temperature on September 2, 2023") +
+  
+  chart7_theme
+
+# Panel B - Air temperature
+
+chart7_panel_b <- ggplot(
+  chart7_temperature_plot_data,
+  aes(
+    x = hvi_score,
+    y = mean_air_temp_f)) +
+  
+  geom_linerange(
+    aes(
+      ymin = air_temp_q25_f,
+      ymax = air_temp_q75_f),
+    color = chart7_color_air,
+    linewidth = 3.5,
+    alpha = 0.25) +
+  
+  geom_line(
+    color = chart7_color_air,
+    linewidth = chart7_line_width) +
+  
+  geom_point(
+    color = chart7_color_air,
+    size = chart7_point_size) +
+  
+  geom_text(
+    aes(
+      y = air_label_position,
+      label = paste0(
+        number(
+          mean_air_temp_f,
+          accuracy = 0.1),
+        "°F")),
+    color = chart7_color_air,
+    size = chart7_label_size,
+    fontface = "bold",
+    vjust = chart7_label_vjust) +
+  
+  chart7_x_scale +
+  
+  chart7_temperature_scale +
+  
+  labs(
+    title = "B. Air temperature",
+    
+    subtitle =
+      "Mean tract air temperature on September 2, 2023") +
+  
+  chart7_theme
+
+print(chart7_panel_a)
+print(chart7_panel_b)
+
+
+# 8.13. Create economic and geographic panels --------
+
+# Panel C - Annual personal earnings
+
+chart7_earnings_upper <- ceiling(
+  max(chart7_hvi_summary$median_annual_earnings) *
+    1.3 / 10000) * 10000
+
+chart7_earnings_label_offset <-
+  chart7_earnings_upper *
+  chart7_relative_label_offset
+
+chart7_panel_c <- ggplot(
+  chart7_hvi_summary,
+  aes(
+    x = hvi_score,
+    y = median_annual_earnings)) +
+  
+  geom_line(
+    color = chart7_color_earnings,
+    linewidth = chart7_line_width) +
+  
+  geom_point(
+    color = chart7_color_earnings,
+    size = chart7_point_size) +
+  
+  geom_text(
+    aes(
+      label = dollar(
+        median_annual_earnings,
+        accuracy = 1)),
+    color = chart7_color_earnings,
+    size = chart7_label_size,
+    fontface = "bold",
+    nudge_y = chart7_earnings_label_offset,
+    vjust = chart7_label_vjust) +
+  
+  chart7_x_scale +
+  
+  scale_y_continuous(
+    limits = c(
+      0,
+      chart7_earnings_upper),
+    
+    breaks = breaks_pretty(n = 5),
+    
+    labels = label_number(
+      prefix = "$",
+      scale = 0.001,
+      suffix = "k"),
+    
+    expand = expansion(mult = 0)) +
+  
+  labs(
+    title = "C. Annual personal earnings",
+    
+    subtitle =
+      "Median of census tract median annual earnings") +
+  
+  chart7_theme
+
+# Panel D - Geographic accessibility
+
+chart7_panel_d <- ggplot(
+  chart7_hvi_summary,
+  aes(
+    x = hvi_score,
+    y = geographic_disadvantage_pct)) +
+  
+  geom_line(
+    color = chart7_color_geographic,
+    linewidth = chart7_line_width) +
+  
+  geom_point(
+    color = chart7_color_geographic,
+    size = chart7_point_size) +
+  
+  geom_text(
+    aes(
+      label = percent(
+        geographic_disadvantage_pct / 100,
+        accuracy = 0.1)),
+    color = chart7_color_geographic,
+    size = chart7_label_size,
+    fontface = "bold",
+    nudge_y = chart7_geographic_label_offset,
+    vjust = chart7_label_vjust) +
+  
+  chart7_x_scale +
+  
+  scale_y_continuous(
+    limits = c(0, 115),
+    breaks = seq(0, 100, by = 25),
+    labels = label_number(suffix = "%"),
+    expand = expansion(mult = 0)) +
+  
+  labs(
+    title = "D. Limited subway accessibility",
+    
+    subtitle =
+      "Share of tracts outside half-mile subway / SIR coverage") +
+  
+  chart7_theme
+
+print(chart7_panel_c)
+print(chart7_panel_d)
+
+
+# 8.14. Create transportation and financial panels --------
+
+# Panel E - Subway fare burden
+
+chart7_fare_upper <- max(
+  1,
+  ceiling(
+    max(
+      chart7_hvi_summary$median_after_tax_fare_burden_pct) *
+      1.3))
+
+chart7_fare_label_offset <-
+  chart7_fare_upper *
+  chart7_relative_label_offset
+
+chart7_panel_e <- ggplot(
+  chart7_hvi_summary,
+  aes(
+    x = hvi_score,
+    y = median_after_tax_fare_burden_pct)) +
+  
+  geom_line(
+    color = chart7_color_fare,
+    linewidth = chart7_line_width) +
+  
+  geom_point(
+    color = chart7_color_fare,
+    size = chart7_point_size) +
+  
+  geom_text(
+    aes(
+      label = percent(
+        median_after_tax_fare_burden_pct / 100,
+        accuracy = 0.1)),
+    color = chart7_color_fare,
+    size = chart7_label_size,
+    fontface = "bold",
+    nudge_y = chart7_fare_label_offset,
+    vjust = chart7_label_vjust) +
+  
+  chart7_x_scale +
+  
+  scale_y_continuous(
+    limits = c(
+      0,
+      chart7_fare_upper),
+    
+    breaks = breaks_pretty(n = 5),
+    
+    labels = label_number(
+      suffix = "%"),
+    
+    expand = expansion(mult = 0)) +
+  
+  labs(
+    title = "E. Subway fare burden",
+    
+    subtitle =
+      "Median subway expenditure as a share of net earnings") +
+  
+  chart7_theme
+
+# Prepare financial deficit comparison
+
+chart7_financial_plot_data <- chart7_hvi_summary %>%
+  select(
+    hvi_score,
+    hvi_group,
+    solo_deficit_pct,
+    shared_deficit_pct) %>%
+  pivot_longer(
+    cols = c(
+      solo_deficit_pct,
+      shared_deficit_pct),
+    names_to = "housing_scenario",
+    values_to = "deficit_pct") %>%
+  mutate(
+    housing_scenario = recode(
+      housing_scenario,
+      solo_deficit_pct = "Solo housing",
+      shared_deficit_pct = "Shared housing"),
+    
+    housing_scenario = factor(
+      housing_scenario,
+      levels = c(
+        "Solo housing",
+        "Shared housing")),
+    
+    deficit_label = percent(
+      deficit_pct / 100,
+      accuracy = 0.1),
+    
+    label_position =
+      deficit_pct +
+      chart7_financial_label_offset)
+
+# Validate financial deficit comparison
+
+stopifnot(
+  nrow(chart7_financial_plot_data) == 10,
+  
+  all(between(
+    chart7_financial_plot_data$deficit_pct,
+    0, 100)),
+  
+  all(
+    chart7_financial_plot_data$label_position >
+      chart7_financial_plot_data$deficit_pct))
+
+# Panel F - Modeled budget deficits
+
+chart7_panel_f <- ggplot(
+  chart7_financial_plot_data,
+  aes(
+    x = hvi_score,
+    y = deficit_pct,
+    color = housing_scenario,
+    group = housing_scenario)) +
+  
+  geom_line(
+    linewidth = chart7_line_width) +
+  
+  geom_point(
+    size = chart7_point_size) +
+  
+  geom_text(
+    aes(
+      y = label_position,
+      label = deficit_label),
+    size = chart7_label_size,
+    fontface = "bold",
+    vjust = chart7_label_vjust,
+    show.legend = FALSE) +
+  
+  chart7_x_scale +
+  
+  scale_y_continuous(
+    limits = c(0, 115),
+    breaks = seq(0, 100, by = 25),
+    labels = label_number(suffix = "%"),
+    expand = expansion(mult = 0)) +
+  
+  scale_color_manual(
+    values = c(
+      "Solo housing" = chart7_color_solo,
+      "Shared housing" = chart7_color_shared)) +
+  
+  labs(
+    title = "F. Modeled budget deficits",
+    
+    subtitle =
+      "Share of tracts with negative monthly budget balances",
+    
+    color = NULL) +
+  
+  chart7_theme +
+  
+  theme(
+    legend.position = "bottom",
+    
+    legend.margin = margin(t = 8),
+    
+    legend.spacing.x = grid::unit(
+      0.4, "cm"))
+
+print(chart7_panel_e)
+print(chart7_panel_f)
+
+
+# 8.15. Assemble final publication chart --------
+
+chart7_title <-
+  "When heat vulnerability meets urban disadvantage"
+
+chart7_subtitle <- paste0(
+  "Environmental exposure, economic conditions, subway accessibility ",
+  "and financial resilience\n",
+  "across five heat vulnerability categories in New York City")
+
+chart7_sample_text <- paste0(
+  "Common analytical sample: ",
+  comma(chart7_sample_size),
+  " census tracts | Population represented: ",
+  comma(chart7_sample_population))
+
+chart7_caption <- paste0(
+  chart7_sample_text,
+  "\n",
+  chart7_sample_labels,
+  "\n\n",
+  
+  "Notes: Temperature observations represent September 2, 2023, ",
+  "rather than long-term summer averages or official HVI thresholds.\n",
+  
+  "Panels A and B show unweighted means of tract mean temperatures. ",
+  "Vertical ranges show the middle 50% of tract values.\n",
+  
+  "Panel C shows the median of tract median personal earnings. ",
+  "Income is already a component of HVI.\n",
+  
+  "Panel D uses half-mile straight-line proximity to subway and ",
+  "Staten Island Railway entrances.\n",
+  
+  "Panel E uses modeled subway expenditure relative to monthly net earnings. ",
+  "Panel F shows modeled tract-level deficits, not observed household deficits.\n",
+  
+  "Sources: ACS 2020-2024 five-year estimates; NYC DOHMH Heat Vulnerability Index; ",
+  "NYC urban heat raster data; MTA; author's calculations.")
+
+# Define final chart layout
+
+chart7_layout <- "
+AA
+BC
+DE
+FG
+"
+
+chart7 <- wrap_plots(
+  A = chart7_hvi_header,
+  B = chart7_panel_a,
+  C = chart7_panel_b,
+  D = chart7_panel_c,
+  E = chart7_panel_d,
+  F = chart7_panel_e,
+  G = chart7_panel_f,
+  
+  design = chart7_layout,
+  
+  heights = c(
+    0.85,
+    2.3,
+    2.3,
+    2.5)) +
+  
+  plot_annotation(
+    title = chart7_title,
+    subtitle = chart7_subtitle,
+    caption = chart7_caption,
+    
+    theme = theme(
+      plot.title = element_text(
+        size = 28,
+        face = "bold",
+        color = "#222222",
+        margin = margin(b = 10)),
+      
+      plot.subtitle = element_text(
+        size = 14,
+        color = "#555555",
+        lineheight = 1.3,
+        margin = margin(b = 20)),
+      
+      plot.caption = element_text(
+        size = 10.5,
+        color = "#555555",
+        hjust = 0,
+        lineheight = 1.35,
+        margin = margin(t = 20)),
+      
+      plot.background = element_rect(
+        fill = "white",
+        color = NA),
+      
+      plot.margin = margin(
+        30, 30, 30, 30)))
+
+print(chart7)
+
+
+# 8.16. Create supplementary temperature distribution --------
+
+chart7_temperature_distribution <- chart7_environmental_sample %>%
+  select(
+    geoid,
+    hvi_score,
+    hvi_group,
+    tract_surface_temp_mean_f,
+    tract_air_temp_mean_f) %>%
+  pivot_longer(
+    cols = c(
+      tract_surface_temp_mean_f,
+      tract_air_temp_mean_f),
+    names_to = "temperature_type",
+    values_to = "temperature_f") %>%
+  mutate(
+    temperature_type = recode(
+      temperature_type,
+      tract_surface_temp_mean_f = "Surface temperature",
+      tract_air_temp_mean_f = "Air temperature"),
+    
+    temperature_type = factor(
+      temperature_type,
+      levels = c(
+        "Surface temperature",
+        "Air temperature")))
+
+stopifnot(
+  nrow(chart7_temperature_distribution) == 2287 * 2,
+  
+  all(is.finite(
+    chart7_temperature_distribution$temperature_f)))
+
+# Create supplementary temperature boxplots
+
+chart7_temperature_boxplot <- ggplot(
+  chart7_temperature_distribution,
+  aes(
+    x = factor(hvi_score),
+    y = temperature_f,
+    fill = factor(hvi_score))) +
+  
+  geom_boxplot(
+    width = 0.65,
+    linewidth = 0.5,
+    outlier.size = 1.1,
+    outlier.alpha = 0.35) +
+  
+  facet_wrap(
+    ~ temperature_type,
+    nrow = 1,
+    scales = "fixed") +
+  
+  scale_fill_manual(
+    values = setNames(
+      chart7_hvi_lookup$hvi_color,
+      chart7_hvi_lookup$hvi_score)) +
+  
+  scale_x_discrete(
+    labels = chart7_axis_labels) +
+  
+  scale_y_continuous(
+    labels = label_number(suffix = "°F"),
+    breaks = breaks_pretty(n = 7)) +
+  
+  labs(
+    title =
+      "Observed temperatures across heat vulnerability levels",
+    
+    subtitle =
+      "Distribution of census tract mean temperatures on September 2, 2023",
+    
+    caption = paste0(
+      "Sample: ",
+      comma(nrow(chart7_environmental_sample)),
+      " census tracts with reliable HVI assignments and temperature measurements.\n",
+      
+      "Boxes show the middle 50% of tract values; center lines show medians. ",
+      "Whiskers extend to observations within 1.5 times the interquartile range.\n",
+      
+      "Observed temperatures do not define the official HVI categories.\n",
+      
+      "Sources: NYC DOHMH Heat Vulnerability Index; NYC urban heat raster data; ",
+      "author's calculations.")) +
+  
+  chart7_theme +
+  
+  theme(
+    plot.title = element_text(
+      size = 21,
+      face = "bold"),
+    
+    plot.subtitle = element_text(
+      size = 12),
+    
+    strip.text = element_text(
+      size = 14,
+      face = "bold",
+      margin = margin(b = 10)),
+    
+    panel.spacing = grid::unit(
+      1.5, "cm"),
+    
+    legend.position = "none",
+    
+    plot.caption = element_text(
+      size = 9.5,
+      color = "#555555",
+      hjust = 0,
+      lineheight = 1.25,
+      margin = margin(t = 15)),
+    
+    plot.caption.position = "plot",
+    
+    plot.margin = margin(
+      25, 25, 25, 25))
+
+print(chart7_temperature_boxplot)
+
+
+# 8.17. Export final charts and supporting datasets --------
+
+# Confirm output directories
+
+dir.create(
+  "charts/final",
+  recursive = TRUE,
+  showWarnings = FALSE)
+
+dir.create(
+  "documentation",
+  recursive = TRUE,
+  showWarnings = FALSE)
+
+# Restore chart export function if required
+
+if (!exists("save_final_chart", mode = "function")) {
+  
+  save_final_chart <- function(
+    plot,
+    filename,
+    width = 11,
+    height = 8) {
+    
+    ggsave(
+      filename = file.path(
+        "charts/final",
+        filename),
+      plot = plot,
+      width = width,
+      height = height,
+      units = "in",
+      dpi = 300,
+      bg = "white")
+  }
+}
+
+# Export publication charts
+
+save_final_chart(
+  plot = chart7,
+  filename = "07_cumulative_urban_disadvantage_hvi.png",
+  width = 16,
+  height = 17)
+
+save_final_chart(
+  plot = chart7_temperature_boxplot,
+  filename = "07a_temperature_distribution_by_hvi.png",
+  width = 13,
+  height = 7.5)
+
+save_final_chart(
+  plot = chart7_hvi_header,
+  filename = "07b_hvi_classification_guide.png",
+  width = 12,
+  height = 3)
+
+# Export analytical summaries
+
+write_csv(
+  chart7_hvi_summary,
+  "data_processed/nyc_final_chart07_hvi_summary.csv",
+  na = "")
+
+write_csv(
+  chart7_plot_data,
+  "data_processed/nyc_final_chart07_plot_data.csv",
+  na = "")
+
+write_csv(
+  chart7_environmental_summary,
+  "data_processed/nyc_final_chart07_environmental_summary.csv",
+  na = "")
+
+write_csv(
+  chart7_endpoint_comparison,
+  "data_processed/nyc_final_chart07_hvi_comparison.csv",
+  na = "")
+
+write_csv(
+  chart7_indicator_extremes,
+  "data_processed/nyc_final_chart07_indicator_extremes.csv",
+  na = "")
+
+write_csv(
+  chart7_financial_plot_data,
+  "data_processed/nyc_final_chart07_financial_comparison.csv",
+  na = "")
+
+write_csv(
+  chart7_temperature_distribution,
+  "data_processed/nyc_final_chart07_temperature_distribution.csv",
+  na = "")
+
+# Export analytical samples
+
+write_csv(
+  chart7_data,
+  "data_processed/nyc_final_chart07_analytical_sample.csv",
+  na = "")
+
+write_csv(
+  chart7_environmental_sample %>%
+    select(
+      geoid,
+      population,
+      hvi_score,
+      hvi_group,
+      tract_surface_temp_mean_f,
+      tract_air_temp_mean_f,
+      surface_air_temp_difference_f,
+      surface_temp_coverage_reliable,
+      air_temp_coverage_reliable,
+      environmental_observation_date),
+  "data_processed/nyc_final_chart07_environmental_sample.csv",
+  na = "")
+
+# Export indicator definitions
+
+write_csv(
+  chart7_hvi_lookup,
+  "documentation/chart07_hvi_classification.csv",
+  na = "")
+
+write_csv(
+  chart7_hvi_components,
+  "documentation/chart07_hvi_components.csv",
+  na = "")
+
+write_csv(
+  chart7_indicator_lookup,
+  "documentation/chart07_indicator_definitions.csv",
+  na = "")
+
+# Export validation documentation
+
+write_csv(
+  chart7_geographic_validation,
+  "documentation/chart07_geographic_validation.csv",
+  na = "")
+
+write_csv(
+  chart7_environmental_validation,
+  "documentation/chart07_environmental_validation.csv",
+  na = "")
+
+write_csv(
+  chart7_coverage_summary,
+  "documentation/chart07_coverage_validation.csv",
+  na = "")
+
+write_csv(
+  chart7_environmental_sample_comparison,
+  "documentation/chart07_environmental_sample_comparison.csv",
+  na = "")
+
+
+# 8.18. Document Chart 7 methodology --------
+
+chart7_methodology <- c(
+  "# Chart 7 - Cumulative Urban Disadvantage Across HVI Levels",
+  "",
+  "## Purpose",
+  "",
+  "Compare environmental exposure, economic conditions, geographic accessibility, transportation affordability and financial resilience across five NYC Heat Vulnerability Index categories.",
+  "",
+  "## Source datasets",
+  "",
+  "- data_processed/nyc_tract_final_indicators.csv",
+  "- data_processed/nyc_tract_validated_environmental_indicators.csv",
+  "",
+  "## Heat Vulnerability Index",
+  "",
+  "The HVI combines surface temperature, vegetation, air conditioning access, income and racial inequities.",
+  "",
+  "- HVI 1: Lowest relative heat vulnerability.",
+  "- HVI 2: Low relative heat vulnerability.",
+  "- HVI 3: Moderate relative heat vulnerability.",
+  "- HVI 4: High relative heat vulnerability.",
+  "- HVI 5: Highest relative heat vulnerability.",
+  "",
+  "HVI categories represent relative vulnerability and are not fixed temperature thresholds.",
+  "",
+  "## Analytical sample",
+  "",
+  paste0(
+    "- Original census tract universe: ",
+    comma(nrow(chart7_integrated)),
+    " tracts."),
+  
+  paste0(
+    "- Environmental-only sample: ",
+    comma(nrow(chart7_environmental_sample)),
+    " tracts."),
+  
+  paste0(
+    "- Common analytical sample: ",
+    comma(chart7_sample_size),
+    " tracts."),
+  
+  paste0(
+    "- Population represented by the common sample: ",
+    comma(chart7_sample_population),
+    "."),
+  "",
+  "The common analytical sample requires reliable HVI assignments, affordability eligibility, reliable temperature measurements and complete finite analytical variables.",
+  "",
+  "All six main panels use the same analytical sample. The supplementary temperature distribution uses all reliably assigned HVI tracts with reliable environmental observations.",
+  "",
+  "## Environmental measurements",
+  "",
+  "- Observation date: September 2, 2023.",
+  "- Temperature units: Fahrenheit, as recorded in the validated environmental dataset.",
+  "- Surface and air temperature indicators were previously extracted and validated in 08_supplementary_data_integration.R.",
+  "- All 2,325 census tracts have reliable surface and air temperature observations.",
+  "",
+  "Temperature observations represent a single observation date and do not reproduce the official HVI calculation.",
+  "",
+  "## HVI geographic assignment",
+  "",
+  "HVI classifications were assigned from ZCTAs to census tracts using the largest geographic overlap. Reliable assignments require at least 50 percent tract area overlap.",
+  "",
+  "## Indicator aggregation",
+  "",
+  "- Surface temperature: unweighted mean of census tract mean surface temperatures.",
+  "- Air temperature: unweighted mean of census tract mean air temperatures.",
+  "- Temperature ranges: 25th to 75th percentiles of tract mean temperatures.",
+  "- Annual personal earnings: median of census tract median annual earnings.",
+  "- Geographic disadvantage: percentage of tracts outside original half-mile subway and SIR proximity coverage.",
+  "- Subway fare burden: median modeled subway expenditure as a percentage of monthly net earnings.",
+  "- Financial deficits: percentage of tracts with negative modeled monthly balances under solo and shared housing scenarios.",
+  "",
+  "## Visualization methodology",
+  "",
+  "- Six panels present indicators in their original measurement units.",
+  "- HVI categories are displayed in ascending order from 1 to 5.",
+  "- Surface and air temperature panels use identical vertical scales.",
+  "- Temperature ranges represent the middle 50 percent of tract mean temperatures, not confidence intervals.",
+  "- Numerical labels use geom_text without background boxes.",
+  "- Numerical labels retain the corresponding series colors.",
+  "- All numerical labels use bottom-aligned vertical justification.",
+  "- Temperature labels are positioned one degree Fahrenheit above the upper quartile or mean, whichever is greater.",
+  "- Earnings and fare burden labels are offset by seven percent of their respective vertical axis ranges.",
+  "- Geographic accessibility and financial deficit labels are offset by eight percentage points.",
+  "- Financial deficit labels are positioned above their respective series to avoid overlap with the horizontal axis.",
+  "- Label positions are graphical adjustments and do not modify analytical values.",
+  "- The final publication chart is exported at 16 by 17 inches and 300 DPI.",
+  "",
+  "## Supplementary indicators",
+  "",
+  "Housing burden, median rent, monthly residual income and surface-air temperature differences are retained in the supporting datasets.",
+  "",
+  "## Excluded environmental indicators",
+  "",
+  "- Air heat index: physical interpretation requires further verification.",
+  "- Tree canopy: raw raster available, but validated tract-level coverage has not been confirmed.",
+  "- Cool roof coverage: raw raster available, but validated tract-level coverage has not been confirmed.",
+  "- NTA environmental attributes: withheld because of geographic attribution concerns identified in Script 08.",
+  "",
+  "## Limitations",
+  "",
+  "- Temperature observations represent one date rather than long-term summer conditions.",
+  "- HVI categories are ordinal classifications. Connecting lines are visual guides rather than continuous vulnerability measurements.",
+  "- Income is already an HVI component; earnings comparisons provide socioeconomic context rather than independent validation.",
+  "- Census tract statistics are unweighted unless otherwise stated.",
+  "- Population totals describe geographic sample coverage and are not analytical weights.",
+  "- Geographic accessibility uses straight-line proximity rather than pedestrian network distance.",
+  "- Financial deficits represent modeled tract-level outcomes rather than observed individual or household financial hardship.",
+  "- Group-level comparisons do not establish causation or demonstrate simultaneous disadvantage within every census tract.",
+  "",
+  "## Reproducibility",
+  "",
+  "All results are generated from previously validated datasets using Section 8 of scripts/10_final_visualization.R. No additional raster extraction or data acquisition is required.")
+
+writeLines(
+  chart7_methodology,
+  "documentation/chart07_hvi_methodology.md")
+
+
+# 8.19. Validate exported files --------
+
+chart7_export_files <- c(
+  "charts/final/07_cumulative_urban_disadvantage_hvi.png",
+  "charts/final/07a_temperature_distribution_by_hvi.png",
+  "charts/final/07b_hvi_classification_guide.png",
+  "data_processed/nyc_final_chart07_hvi_summary.csv",
+  "data_processed/nyc_final_chart07_plot_data.csv",
+  "data_processed/nyc_final_chart07_environmental_summary.csv",
+  "data_processed/nyc_final_chart07_hvi_comparison.csv",
+  "data_processed/nyc_final_chart07_indicator_extremes.csv",
+  "data_processed/nyc_final_chart07_financial_comparison.csv",
+  "data_processed/nyc_final_chart07_temperature_distribution.csv",
+  "data_processed/nyc_final_chart07_analytical_sample.csv",
+  "data_processed/nyc_final_chart07_environmental_sample.csv",
+  "documentation/chart07_hvi_classification.csv",
+  "documentation/chart07_hvi_components.csv",
+  "documentation/chart07_indicator_definitions.csv",
+  "documentation/chart07_geographic_validation.csv",
+  "documentation/chart07_environmental_validation.csv",
+  "documentation/chart07_coverage_validation.csv",
+  "documentation/chart07_environmental_sample_comparison.csv",
+  "documentation/chart07_hvi_methodology.md")
+
+chart7_export_validation <- tibble(
+  file_path = chart7_export_files,
+  
+  exists = file.exists(
+    chart7_export_files),
+  
+  file_size_kb = round(
+    file.size(chart7_export_files) / 1024,
+    2))
+
+chart7_export_validation %>%
+  print(n = Inf, width = Inf)
+
+stopifnot(
+  all(chart7_export_validation$exists),
+  all(file.size(chart7_export_files) > 0))
+
+# Reimport publication datasets
+
+chart7_publication_check <- read_csv(
+  "data_processed/nyc_final_chart07_plot_data.csv",
+  show_col_types = FALSE)
+
+chart7_summary_check <- read_csv(
+  "data_processed/nyc_final_chart07_hvi_summary.csv",
+  show_col_types = FALSE)
+
+# Validate exported analytical values
+
+stopifnot(
+  nrow(chart7_publication_check) == 35,
+  
+  nrow(chart7_summary_check) == 5,
+  
+  isTRUE(all.equal(
+    chart7_publication_check$value,
+    chart7_plot_data$value,
+    tolerance = 0.000001)),
+  
+  isTRUE(all.equal(
+    chart7_summary_check$mean_surface_temp_f,
+    chart7_hvi_summary$mean_surface_temp_f,
+    tolerance = 0.000001)),
+  
+  isTRUE(all.equal(
+    chart7_summary_check$mean_air_temp_f,
+    chart7_hvi_summary$mean_air_temp_f,
+    tolerance = 0.000001)))
+
+# Validate corrected graphical label positions
+
+stopifnot(
+  chart7_label_vjust == 0,
+  
+  all(
+    chart7_temperature_plot_data$surface_label_position >
+      chart7_temperature_plot_data$surface_temp_q75_f),
+  
+  all(
+    chart7_temperature_plot_data$air_label_position >
+      chart7_temperature_plot_data$air_temp_q75_f),
+  
+  all(
+    chart7_temperature_plot_data$surface_label_position <
+      chart7_temperature_upper),
+  
+  all(
+    chart7_temperature_plot_data$air_label_position <
+      chart7_temperature_upper),
+  
+  all(
+    chart7_hvi_summary$median_annual_earnings +
+      chart7_earnings_label_offset <
+      chart7_earnings_upper),
+  
+  all(
+    chart7_hvi_summary$geographic_disadvantage_pct +
+      chart7_geographic_label_offset < 115),
+  
+  all(
+    chart7_hvi_summary$median_after_tax_fare_burden_pct +
+      chart7_fare_label_offset <
+      chart7_fare_upper),
+  
+  all(
+    chart7_financial_plot_data$label_position >
+      chart7_financial_plot_data$deficit_pct),
+  
+  all(
+    chart7_financial_plot_data$label_position < 115))
+
+# Export validation documentation
+
+write_csv(
+  chart7_export_validation,
+  "documentation/chart07_export_validation.csv",
+  na = "")
+
+
+# 8.20. Review final analytical findings --------
+
+# Review sample coverage
+
+chart7_coverage_summary %>%
+  print(n = Inf, width = Inf)
+
+# Review environmental conditions across HVI categories
+
+chart7_environmental_summary %>%
+  select(
+    hvi_score,
+    hvi_group,
+    census_tracts,
+    mean_surface_temp_f,
+    mean_surface_temp_c,
+    mean_air_temp_f,
+    mean_air_temp_c,
+    mean_surface_air_difference_f) %>%
+  print(n = Inf, width = Inf)
+
+# Review cumulative disadvantage indicators
+
+chart7_hvi_summary %>%
+  select(
+    hvi_score,
+    hvi_group,
+    census_tracts,
+    population,
+    mean_surface_temp_f,
+    mean_air_temp_f,
+    median_annual_earnings,
+    median_solo_housing_burden_pct,
+    geographic_disadvantage_pct,
+    median_after_tax_fare_burden_pct,
+    solo_deficit_pct,
+    shared_deficit_pct,
+    median_monthly_balance_solo,
+    median_monthly_balance_shared) %>%
+  print(n = Inf, width = Inf)
+
+# Review HVI 1 and HVI 5 comparison
+
+chart7_endpoint_comparison %>%
+  select(
+    indicator_label,
+    hvi_1,
+    hvi_5,
+    absolute_difference,
+    difference_unit,
+    comparison_direction) %>%
+  print(n = Inf, width = Inf)
+
+# Review environmental sample sensitivity
+
+chart7_environmental_sample_comparison %>%
+  print(n = Inf, width = Inf)
+
+# Review individual HVI profiles
+
+for (i in 1:5) {
+  
+  chart7_current_hvi <- chart7_hvi_summary %>%
+    filter(hvi_score == i)
+  
+  cat(
+    "\nHVI ",
+    i,
+    " - ",
+    as.character(chart7_current_hvi$hvi_group),
+    " relative vulnerability\n",
+    sep = "")
+  
+  cat(
+    "Census tracts: ",
+    comma(chart7_current_hvi$census_tracts),
+    "\n",
+    sep = "")
+  
+  cat(
+    "Population: ",
+    comma(chart7_current_hvi$population),
+    "\n",
+    sep = "")
+  
+  cat(
+    "Mean surface temperature: ",
+    number(
+      chart7_current_hvi$mean_surface_temp_f,
+      accuracy = 0.1),
+    " F / ",
+    number(
+      chart7_current_hvi$mean_surface_temp_c,
+      accuracy = 0.1),
+    " C\n",
+    sep = "")
+  
+  cat(
+    "Mean air temperature: ",
+    number(
+      chart7_current_hvi$mean_air_temp_f,
+      accuracy = 0.1),
+    " F / ",
+    number(
+      chart7_current_hvi$mean_air_temp_c,
+      accuracy = 0.1),
+    " C\n",
+    sep = "")
+  
+  cat(
+    "Median annual personal earnings: ",
+    dollar(
+      chart7_current_hvi$median_annual_earnings,
+      accuracy = 1),
+    "\n",
+    sep = "")
+  
+  cat(
+    "Median solo housing burden: ",
+    percent(
+      chart7_current_hvi$median_solo_housing_burden_pct / 100,
+      accuracy = 0.1),
+    "\n",
+    sep = "")
+  
+  cat(
+    "Outside subway / SIR coverage: ",
+    percent(
+      chart7_current_hvi$geographic_disadvantage_pct / 100,
+      accuracy = 0.1),
+    "\n",
+    sep = "")
+  
+  cat(
+    "Median subway fare burden: ",
+    percent(
+      chart7_current_hvi$median_after_tax_fare_burden_pct / 100,
+      accuracy = 0.1),
+    "\n",
+    sep = "")
+  
+  cat(
+    "Solo housing deficits: ",
+    percent(
+      chart7_current_hvi$solo_deficit_pct / 100,
+      accuracy = 0.1),
+    "\n",
+    sep = "")
+  
+  cat(
+    "Shared housing deficits: ",
+    percent(
+      chart7_current_hvi$shared_deficit_pct / 100,
+      accuracy = 0.1),
+    "\n",
+    sep = "")
+  
+  cat(
+    "Median monthly balance - solo housing: ",
+    dollar(
+      chart7_current_hvi$median_monthly_balance_solo,
+      accuracy = 1),
+    "\n",
+    sep = "")
+  
+  cat(
+    "Median monthly balance - shared housing: ",
+    dollar(
+      chart7_current_hvi$median_monthly_balance_shared,
+      accuracy = 1),
+    "\n",
+    sep = "")
+}
+
+# Confirm final chart exports
+
+chart7_export_validation %>%
+  print(n = Inf, width = Inf)
+
+cat(
+  "\nFinal analytical sample: ",
+  comma(chart7_sample_size),
+  " census tracts\n",
+  sep = "")
+
+cat(
+  "Population represented: ",
+  comma(chart7_sample_population),
+  "\n",
+  sep = "")
+
+message(
+  "Chart 7 - Cumulative urban disadvantage across HVI levels completed.")
+
+browseURL(normalizePath(
+  "charts/final/07_cumulative_urban_disadvantage_hvi.png"))
+
+
+
+# ============================================================
+# SECTION 9 - FULL PRECISION CORRECTION
+# ============================================================
+
+# 1. Locate existing visualization script ---------------------
+
+chart8_script_path <-
+  "scripts/10_final_visualization.R"
+
+stopifnot(
+  file.exists(chart8_script_path)
+)
+
+chart8_script_original <- readLines(
+  chart8_script_path,
+  warn = FALSE,
+  encoding = "UTF-8"
+)
+
+
+# 2. Locate Section 9.8 and Section 9.9 -----------------------
+
+chart8_start <- grep(
+  "^# 9\\.8\\. Prepare transportation indicators",
+  chart8_script_original
+)
+
+chart8_end <- grep(
+  "^# 9\\.9\\. Prepare environmental indicators",
+  chart8_script_original
+)
+
+stopifnot(
+  length(chart8_start) == 1,
+  length(chart8_end) == 1,
+  chart8_start < chart8_end
+)
+
+
+# 3. Prepare corrected Section 9.8 ---------------------------
+
+chart8_corrected_transportation <- r"{
+
+# 9.8. Prepare transportation indicators ---------------------
+
+# Use original full-precision analytical indicators.
+# Rounded values are used only for tooltip presentation.
+#
+# Original network: NYC Subway and Staten Island Railway.
+# Supplementary network: LIRR and Metro-North Railroad.
+
+
+# 9.8.1. Prepare transportation attributes -------------------
+
+chart8_transportation <- chart8_compact %>%
+  select(
+    geoid,
+
+    nearest_rail_station,
+    nearest_rail_complex,
+    nearest_rail_mode_label,
+    nearest_rail_routes,
+
+    rail_proximity_category
+  )
+
+
+# 9.8.2. Import full-precision numerical indicators -----------
+
+chart8_transportation_numeric_fields <- c(
+  "geoid",
+  "nearest_rail_entrance_miles",
+  "nearest_subway_entrance_miles",
+  "rail_entrances_half_mile",
+  "rail_complexes_half_mile",
+  "rail_coverage_pct",
+  "pct_public_transit",
+  "pct_subway",
+  "pct_bus",
+  "pct_commuter_rail",
+  "pct_long_transit",
+  "pct_no_vehicle"
+)
+
+stopifnot(
+  all(
+    chart8_transportation_numeric_fields %in%
+      names(chart8_source)
+  )
+)
+
+chart8_transportation_numeric <- chart8_source %>%
+  select(
+    all_of(
+      chart8_transportation_numeric_fields
+    )
+  )
+
+chart8_transportation <- chart8_transportation %>%
+  left_join(
+    chart8_transportation_numeric,
+    by = "geoid",
+    relationship = "one-to-one"
+  ) %>%
+  mutate(
+
+    subway_sir_coverage_pct =
+      rail_coverage_pct,
+
+    subway_sir_distance_miles =
+      nearest_rail_entrance_miles
+  )
+
+
+# 9.8.3. Integrate commuter rail indicators -------------------
+
+chart8_transportation <- chart8_transportation %>%
+  left_join(
+    chart8_supplementary,
+    by = "geoid",
+    relationship = "one-to-one"
+  )
+
+
+# 9.8.4. Validate original and expanded distances -------------
+
+chart8_transportation <- chart8_transportation %>%
+  mutate(
+
+    expected_expanded_distance = pmin(
+      subway_sir_distance_miles,
+      nearest_commuter_station_miles
+    ),
+
+    expanded_distance_difference =
+      nearest_expanded_rail_miles -
+      expected_expanded_distance
+  )
+
+chart8_distance_validation <- chart8_transportation %>%
+  summarise(
+
+    total_tracts = n(),
+
+    unique_geoids =
+      n_distinct(geoid),
+
+    missing_original_distances =
+      sum(is.na(subway_sir_distance_miles)),
+
+    missing_commuter_distances =
+      sum(is.na(nearest_commuter_station_miles)),
+
+    missing_expanded_distances =
+      sum(is.na(nearest_expanded_rail_miles)),
+
+    negative_original_distances =
+      sum(subway_sir_distance_miles < 0),
+
+    negative_commuter_distances =
+      sum(nearest_commuter_station_miles < 0),
+
+    negative_expanded_distances =
+      sum(nearest_expanded_rail_miles < 0),
+
+    maximum_distance_difference =
+      max(
+        abs(expanded_distance_difference)
+      ),
+
+    distance_consistency = all(
+      abs(expanded_distance_difference) < 1e-6
+    ),
+
+    no_distance_increase = all(
+      nearest_expanded_rail_miles <=
+        subway_sir_distance_miles + 1e-6
+    )
+  )
+
+print(
+  chart8_distance_validation,
+  width = Inf
+)
+
+stopifnot(
+
+  chart8_distance_validation$total_tracts == 2325,
+
+  chart8_distance_validation$unique_geoids == 2325,
+
+  chart8_distance_validation$missing_original_distances == 0,
+
+  chart8_distance_validation$missing_commuter_distances == 0,
+
+  chart8_distance_validation$missing_expanded_distances == 0,
+
+  chart8_distance_validation$negative_original_distances == 0,
+
+  chart8_distance_validation$negative_commuter_distances == 0,
+
+  chart8_distance_validation$negative_expanded_distances == 0,
+
+  chart8_distance_validation$distance_consistency,
+
+  chart8_distance_validation$no_distance_increase
+)
+
+
+# 9.8.5. Calculate expanded accessibility indicators ---------
+
+chart8_transportation <- chart8_transportation %>%
+  mutate(
+
+    distance_reduction_miles = pmax(
+      subway_sir_distance_miles -
+        nearest_expanded_rail_miles,
+      0
+    ),
+
+    distance_reduction_pct = if_else(
+
+      subway_sir_distance_miles > 0,
+
+      100 * distance_reduction_miles /
+        subway_sir_distance_miles,
+
+      NA_real_
+    ),
+
+    subway_sir_within_half_mile =
+      subway_sir_distance_miles <= 0.5,
+
+    expanded_network_within_half_mile =
+      nearest_expanded_rail_miles <= 0.5,
+
+    commuter_rail_within_half_mile =
+      nearest_commuter_station_miles <= 0.5,
+
+    reconstructed_newly_covered =
+      !subway_sir_within_half_mile &
+      commuter_rail_within_half_mile
+  )
+
+
+# 9.8.6. Validate network accessibility -----------------------
+
+chart8_accessibility_validation <-
+  chart8_transportation %>%
+  summarise(
+
+    total_tracts = n(),
+
+    original_network_covered = sum(
+      subway_sir_within_half_mile
+    ),
+
+    original_network_uncovered = sum(
+      !subway_sir_within_half_mile
+    ),
+
+    commuter_rail_covered = sum(
+      commuter_rail_within_half_mile
+    ),
+
+    expanded_network_covered = sum(
+      expanded_network_within_half_mile
+    ),
+
+    expanded_network_uncovered = sum(
+      !expanded_network_within_half_mile
+    ),
+
+    newly_covered_tracts = sum(
+      newly_covered_by_commuter_rail
+    ),
+
+    reconstructed_newly_covered_tracts = sum(
+      reconstructed_newly_covered
+    ),
+
+    newly_covered_consistency = all(
+      reconstructed_newly_covered ==
+        newly_covered_by_commuter_rail
+    ),
+
+    expanded_threshold_consistency = all(
+      expanded_network_within_half_mile ==
+        (
+          subway_sir_within_half_mile |
+          commuter_rail_within_half_mile
+        )
+    ),
+
+    expanded_disadvantage_consistency = all(
+      expanded_geographic_disadvantage ==
+        !expanded_network_within_half_mile
+    ),
+
+    coverage_percentage_valid = all(
+      between(
+        subway_sir_coverage_pct,
+        0,
+        100 + 1e-6
+      ),
+      na.rm = TRUE
+    ),
+
+    distance_reduction_valid = all(
+      between(
+        distance_reduction_pct,
+        0,
+        100 + 1e-6
+      ),
+      na.rm = TRUE
+    )
+  )
+
+print(
+  chart8_accessibility_validation,
+  width = Inf
+)
+
+stopifnot(
+
+  chart8_accessibility_validation$total_tracts == 2325,
+
+  chart8_accessibility_validation$original_network_covered == 1547,
+
+  chart8_accessibility_validation$original_network_uncovered == 778,
+
+  chart8_accessibility_validation$commuter_rail_covered == 272,
+
+  chart8_accessibility_validation$expanded_network_covered == 1624,
+
+  chart8_accessibility_validation$expanded_network_uncovered == 701,
+
+  chart8_accessibility_validation$newly_covered_tracts == 77,
+
+  chart8_accessibility_validation$reconstructed_newly_covered_tracts == 77,
+
+  chart8_accessibility_validation$newly_covered_consistency,
+
+  chart8_accessibility_validation$expanded_threshold_consistency,
+
+  chart8_accessibility_validation$expanded_disadvantage_consistency,
+
+  chart8_accessibility_validation$coverage_percentage_valid,
+
+  chart8_accessibility_validation$distance_reduction_valid
+)
+
+
+# 9.8.7. Validate Springfield Gardens case study --------------
+
+chart8_transportation %>%
+  filter(
+    geoid == "36081029400"
+  ) %>%
+  select(
+    geoid,
+    nearest_rail_station,
+    subway_sir_distance_miles,
+    subway_sir_coverage_pct,
+    nearest_commuter_station,
+    nearest_commuter_mode,
+    nearest_commuter_station_miles,
+    nearest_expanded_rail_miles,
+    distance_reduction_miles,
+    distance_reduction_pct,
+    expanded_network_within_half_mile
+  ) %>%
+  print(width = Inf)
+
+
+# 9.8.8. Export transportation validation --------------------
+
+dir.create(
+  "documentation",
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+write_csv(
+  chart8_distance_validation,
+  "documentation/chart08_distance_validation.csv"
+)
+
+write_csv(
+  chart8_accessibility_validation,
+  "documentation/chart08_accessibility_validation.csv"
+)
+
+message(
+  "Section 9.8 completed using full-precision data."
+)
+
+
+}"
+
+
+# 4. Replace Section 9.8 -------------------------------------
+
+chart8_script_corrected <- c(
+  
+  chart8_script_original[
+    seq_len(chart8_start - 1)
+  ],
+  
+  strsplit(
+    chart8_corrected_transportation,
+    "\n",
+    fixed = TRUE
+  )[[1]],
+  
+  chart8_script_original[
+    chart8_end:length(chart8_script_original)
+  ]
+)
+
+
+# 5. Correct population formatting ---------------------------
+
+chart8_script_corrected <- gsub(
+  
+  '{{FORMAT(population,"0,0")}}',
+  
+  '{{population_label}}',
+  
+  chart8_script_corrected,
+  
+  fixed = TRUE
+)
+
+
+# 6. Validate corrected R syntax -----------------------------
+
+invisible(
+  parse(
+    text = chart8_script_corrected
+  )
+)
+
+message(
+  "Corrected script syntax validated."
+)
+
+
+# 7. Create backup of existing script ------------------------
+
+chart8_backup_path <- paste0(
+  
+  "scripts/10_final_visualization_backup_",
+  
+  format(
+    Sys.time(),
+    "%Y%m%d_%H%M%S"
+  ),
+  
+  ".R"
+)
+
+stopifnot(
+  file.copy(
+    chart8_script_path,
+    chart8_backup_path,
+    overwrite = FALSE
+  )
+)
+
+message(
+  "Backup created: ",
+  chart8_backup_path
+)
+
+
+# 8. Save complete corrected visualization script ------------
+
+writeLines(
+  chart8_script_corrected,
+  chart8_script_path,
+  useBytes = TRUE
+)
+
+message(
+  "Complete visualization script updated."
+)
+
+
+
+# ============================================================
+# SECTION 9 - FULL PRECISION CORRECTION
+# ============================================================
+
+# 1. Locate existing visualization script ---------------------
+
+chart8_script_path <-
+  "scripts/10_final_visualization.R"
+
+stopifnot(
+  file.exists(chart8_script_path)
+)
+
+chart8_script_original <- readLines(
+  chart8_script_path,
+  warn = FALSE,
+  encoding = "UTF-8"
+)
+
+
+# 2. Locate Section 9.8 and Section 9.9 -----------------------
+
+chart8_start <- grep(
+  "^# 9\\.8\\. Prepare transportation indicators",
+  chart8_script_original
+)
+
+chart8_end <- grep(
+  "^# 9\\.9\\. Prepare environmental indicators",
+  chart8_script_original
+)
+
+stopifnot(
+  length(chart8_start) == 1,
+  length(chart8_end) == 1,
+  chart8_start < chart8_end
+)
+
+
+# 3. Prepare corrected Section 9.8 ---------------------------
+
+chart8_corrected_transportation <- r"{
+
+# 9.8. Prepare transportation indicators ---------------------
+
+# Use original full-precision analytical indicators.
+# Rounded values are used only for tooltip presentation.
+#
+# Original network: NYC Subway and Staten Island Railway.
+# Supplementary network: LIRR and Metro-North Railroad.
+
+
+# 9.8.1. Prepare transportation attributes -------------------
+
+chart8_transportation <- chart8_compact %>%
+  select(
+    geoid,
+
+    nearest_rail_station,
+    nearest_rail_complex,
+    nearest_rail_mode_label,
+    nearest_rail_routes,
+
+    rail_proximity_category
+  )
+
+
+# 9.8.2. Import full-precision numerical indicators -----------
+
+chart8_transportation_numeric_fields <- c(
+  "geoid",
+  "nearest_rail_entrance_miles",
+  "nearest_subway_entrance_miles",
+  "rail_entrances_half_mile",
+  "rail_complexes_half_mile",
+  "rail_coverage_pct",
+  "pct_public_transit",
+  "pct_subway",
+  "pct_bus",
+  "pct_commuter_rail",
+  "pct_long_transit",
+  "pct_no_vehicle"
+)
+
+stopifnot(
+  all(
+    chart8_transportation_numeric_fields %in%
+      names(chart8_source)
+  )
+)
+
+chart8_transportation_numeric <- chart8_source %>%
+  select(
+    all_of(
+      chart8_transportation_numeric_fields
+    )
+  )
+
+chart8_transportation <- chart8_transportation %>%
+  left_join(
+    chart8_transportation_numeric,
+    by = "geoid",
+    relationship = "one-to-one"
+  ) %>%
+  mutate(
+
+    subway_sir_coverage_pct =
+      rail_coverage_pct,
+
+    subway_sir_distance_miles =
+      nearest_rail_entrance_miles
+  )
+
+
+# 9.8.3. Integrate commuter rail indicators -------------------
+
+chart8_transportation <- chart8_transportation %>%
+  left_join(
+    chart8_supplementary,
+    by = "geoid",
+    relationship = "one-to-one"
+  )
+
+
+# 9.8.4. Validate original and expanded distances -------------
+
+chart8_transportation <- chart8_transportation %>%
+  mutate(
+
+    expected_expanded_distance = pmin(
+      subway_sir_distance_miles,
+      nearest_commuter_station_miles
+    ),
+
+    expanded_distance_difference =
+      nearest_expanded_rail_miles -
+      expected_expanded_distance
+  )
+
+chart8_distance_validation <- chart8_transportation %>%
+  summarise(
+
+    total_tracts = n(),
+
+    unique_geoids =
+      n_distinct(geoid),
+
+    missing_original_distances =
+      sum(is.na(subway_sir_distance_miles)),
+
+    missing_commuter_distances =
+      sum(is.na(nearest_commuter_station_miles)),
+
+    missing_expanded_distances =
+      sum(is.na(nearest_expanded_rail_miles)),
+
+    negative_original_distances =
+      sum(subway_sir_distance_miles < 0),
+
+    negative_commuter_distances =
+      sum(nearest_commuter_station_miles < 0),
+
+    negative_expanded_distances =
+      sum(nearest_expanded_rail_miles < 0),
+
+    maximum_distance_difference =
+      max(
+        abs(expanded_distance_difference)
+      ),
+
+    distance_consistency = all(
+      abs(expanded_distance_difference) < 1e-6
+    ),
+
+    no_distance_increase = all(
+      nearest_expanded_rail_miles <=
+        subway_sir_distance_miles + 1e-6
+    )
+  )
+
+print(
+  chart8_distance_validation,
+  width = Inf
+)
+
+stopifnot(
+
+  chart8_distance_validation$total_tracts == 2325,
+
+  chart8_distance_validation$unique_geoids == 2325,
+
+  chart8_distance_validation$missing_original_distances == 0,
+
+  chart8_distance_validation$missing_commuter_distances == 0,
+
+  chart8_distance_validation$missing_expanded_distances == 0,
+
+  chart8_distance_validation$negative_original_distances == 0,
+
+  chart8_distance_validation$negative_commuter_distances == 0,
+
+  chart8_distance_validation$negative_expanded_distances == 0,
+
+  chart8_distance_validation$distance_consistency,
+
+  chart8_distance_validation$no_distance_increase
+)
+
+
+# 9.8.5. Calculate expanded accessibility indicators ---------
+
+chart8_transportation <- chart8_transportation %>%
+  mutate(
+
+    distance_reduction_miles = pmax(
+      subway_sir_distance_miles -
+        nearest_expanded_rail_miles,
+      0
+    ),
+
+    distance_reduction_pct = if_else(
+
+      subway_sir_distance_miles > 0,
+
+      100 * distance_reduction_miles /
+        subway_sir_distance_miles,
+
+      NA_real_
+    ),
+
+    subway_sir_within_half_mile =
+      subway_sir_distance_miles <= 0.5,
+
+    expanded_network_within_half_mile =
+      nearest_expanded_rail_miles <= 0.5,
+
+    commuter_rail_within_half_mile =
+      nearest_commuter_station_miles <= 0.5,
+
+    reconstructed_newly_covered =
+      !subway_sir_within_half_mile &
+      commuter_rail_within_half_mile
+  )
+
+
+# 9.8.6. Validate network accessibility -----------------------
+
+chart8_accessibility_validation <-
+  chart8_transportation %>%
+  summarise(
+
+    total_tracts = n(),
+
+    original_network_covered = sum(
+      subway_sir_within_half_mile
+    ),
+
+    original_network_uncovered = sum(
+      !subway_sir_within_half_mile
+    ),
+
+    commuter_rail_covered = sum(
+      commuter_rail_within_half_mile
+    ),
+
+    expanded_network_covered = sum(
+      expanded_network_within_half_mile
+    ),
+
+    expanded_network_uncovered = sum(
+      !expanded_network_within_half_mile
+    ),
+
+    newly_covered_tracts = sum(
+      newly_covered_by_commuter_rail
+    ),
+
+    reconstructed_newly_covered_tracts = sum(
+      reconstructed_newly_covered
+    ),
+
+    newly_covered_consistency = all(
+      reconstructed_newly_covered ==
+        newly_covered_by_commuter_rail
+    ),
+
+    expanded_threshold_consistency = all(
+      expanded_network_within_half_mile ==
+        (
+          subway_sir_within_half_mile |
+          commuter_rail_within_half_mile
+        )
+    ),
+
+    expanded_disadvantage_consistency = all(
+      expanded_geographic_disadvantage ==
+        !expanded_network_within_half_mile
+    ),
+
+    coverage_percentage_valid = all(
+      between(
+        subway_sir_coverage_pct,
+        0,
+        100 + 1e-6
+      ),
+      na.rm = TRUE
+    ),
+
+    distance_reduction_valid = all(
+      between(
+        distance_reduction_pct,
+        0,
+        100 + 1e-6
+      ),
+      na.rm = TRUE
+    )
+  )
+
+print(
+  chart8_accessibility_validation,
+  width = Inf
+)
+
+stopifnot(
+
+  chart8_accessibility_validation$total_tracts == 2325,
+
+  chart8_accessibility_validation$original_network_covered == 1547,
+
+  chart8_accessibility_validation$original_network_uncovered == 778,
+
+  chart8_accessibility_validation$commuter_rail_covered == 272,
+
+  chart8_accessibility_validation$expanded_network_covered == 1624,
+
+  chart8_accessibility_validation$expanded_network_uncovered == 701,
+
+  chart8_accessibility_validation$newly_covered_tracts == 77,
+
+  chart8_accessibility_validation$reconstructed_newly_covered_tracts == 77,
+
+  chart8_accessibility_validation$newly_covered_consistency,
+
+  chart8_accessibility_validation$expanded_threshold_consistency,
+
+  chart8_accessibility_validation$expanded_disadvantage_consistency,
+
+  chart8_accessibility_validation$coverage_percentage_valid,
+
+  chart8_accessibility_validation$distance_reduction_valid
+)
+
+
+# 9.8.7. Validate Springfield Gardens case study --------------
+
+chart8_transportation %>%
+  filter(
+    geoid == "36081029400"
+  ) %>%
+  select(
+    geoid,
+    nearest_rail_station,
+    subway_sir_distance_miles,
+    subway_sir_coverage_pct,
+    nearest_commuter_station,
+    nearest_commuter_mode,
+    nearest_commuter_station_miles,
+    nearest_expanded_rail_miles,
+    distance_reduction_miles,
+    distance_reduction_pct,
+    expanded_network_within_half_mile
+  ) %>%
+  print(width = Inf)
+
+
+# 9.8.8. Export transportation validation --------------------
+
+dir.create(
+  "documentation",
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+write_csv(
+  chart8_distance_validation,
+  "documentation/chart08_distance_validation.csv"
+)
+
+write_csv(
+  chart8_accessibility_validation,
+  "documentation/chart08_accessibility_validation.csv"
+)
+
+message(
+  "Section 9.8 completed using full-precision data."
+)
+
+
+}"
+
+
+# 4. Replace Section 9.8 -------------------------------------
+
+chart8_script_corrected <- c(
+  
+  chart8_script_original[
+    seq_len(chart8_start - 1)
+  ],
+  
+  strsplit(
+    chart8_corrected_transportation,
+    "\n",
+    fixed = TRUE
+  )[[1]],
+  
+  chart8_script_original[
+    chart8_end:length(chart8_script_original)
+  ]
+)
+
+
+# 5. Correct population formatting ---------------------------
+
+chart8_script_corrected <- gsub(
+  
+  '{{FORMAT(population,"0,0")}}',
+  
+  '{{population_label}}',
+  
+  chart8_script_corrected,
+  
+  fixed = TRUE
+)
+
+
+# 6. Validate corrected R syntax -----------------------------
+
+invisible(
+  parse(
+    text = chart8_script_corrected
+  )
+)
+
+message(
+  "Corrected script syntax validated."
+)
+
+
+# 7. Create backup of existing script ------------------------
+
+chart8_backup_path <- paste0(
+  
+  "scripts/10_final_visualization_backup_",
+  
+  format(
+    Sys.time(),
+    "%Y%m%d_%H%M%S"
+  ),
+  
+  ".R"
+)
+
+stopifnot(
+  file.copy(
+    chart8_script_path,
+    chart8_backup_path,
+    overwrite = FALSE
+  )
+)
+
+message(
+  "Backup created: ",
+  chart8_backup_path
+)
+
+
+# 8. Save complete corrected visualization script ------------
+
+writeLines(
+  chart8_script_corrected,
+  chart8_script_path,
+  useBytes = TRUE
+)
+
+message(
+  "Complete visualization script updated."
+)
+
+# ============================================================
+# 9. CHART 8 - FINAL INTERACTIVE MAP AND DATAWRAPPER PREPARATION
+# ============================================================
+
+
+# 9.1. Import required packages ------------------------------
+
+library(tidyverse)
+library(sf)
+library(scales)
+
+dir.create("data_processed",
+           recursive = TRUE, showWarnings = FALSE)
+
+dir.create("documentation",
+           recursive = TRUE, showWarnings = FALSE)
+
+dir.create("charts/final",
+           recursive = TRUE, showWarnings = FALSE)
+
+
+# 9.2. Import required datasets ------------------------------
+
+chart8_source <- read_csv(
+  "data_processed/nyc_tract_final_indicators.csv",
+  col_types = cols(
+    geoid = col_character(),
+    .default = col_guess()),
+  guess_max = 2325)
+
+chart8_compact <- read_csv(
+  "data_processed/nyc_datawrapper_compact.csv",
+  col_types = cols(
+    geoid = col_character(),
+    datawrapper_id = col_character(),
+    census_tract = col_character(),
+    .default = col_guess()),
+  guess_max = 2325)
+
+chart8_environmental_source <- read_csv(
+  "data_processed/nyc_tract_validated_environmental_indicators.csv",
+  col_types = cols(
+    geoid = col_character(),
+    .default = col_guess()),
+  guess_max = 2325)
+
+chart8_supplementary_source <- read_csv(
+  "data_processed/nyc_tract_affordability_final.csv",
+  col_types = cols(
+    geoid = col_character(),
+    .default = col_guess()),
+  guess_max = 2325)
+
+
+
+# 9.3. Validate source datasets ------------------------------
+
+chart8_input_validation <- bind_rows(
+  
+  tibble(
+    dataset = "Analytical",
+    census_tracts = nrow(chart8_source),
+    unique_geoids = n_distinct(chart8_source$geoid),
+    missing_geoids = sum(is.na(chart8_source$geoid)),
+    matching_geoids = TRUE
+  ),
+  
+  tibble(
+    dataset = "Compact",
+    census_tracts = nrow(chart8_compact),
+    unique_geoids = n_distinct(chart8_compact$geoid),
+    missing_geoids = sum(is.na(chart8_compact$geoid)),
+    matching_geoids = setequal(
+      chart8_compact$geoid,
+      chart8_source$geoid)
+  ),
+  
+  tibble(
+    dataset = "Environmental",
+    census_tracts = nrow(chart8_environmental_source),
+    unique_geoids = n_distinct(
+      chart8_environmental_source$geoid),
+    missing_geoids = sum(
+      is.na(chart8_environmental_source$geoid)),
+    matching_geoids = setequal(
+      chart8_environmental_source$geoid,
+      chart8_source$geoid)
+  ),
+  
+  tibble(
+    dataset = "Supplementary",
+    census_tracts = nrow(chart8_supplementary_source),
+    unique_geoids = n_distinct(
+      chart8_supplementary_source$geoid),
+    missing_geoids = sum(
+      is.na(chart8_supplementary_source$geoid)),
+    matching_geoids = setequal(
+      chart8_supplementary_source$geoid,
+      chart8_source$geoid)
+  )
+)
+
+print(chart8_input_validation, width = Inf)
+
+stopifnot(
+  all(chart8_input_validation$census_tracts == 2325),
+  all(chart8_input_validation$unique_geoids == 2325),
+  all(chart8_input_validation$missing_geoids == 0),
+  all(chart8_input_validation$matching_geoids)
+)
+
+message("All four source datasets successfully validated.")
+
+# 9.4. Prepare geographic identifiers ------------------------
+
+chart8_geometry <- st_read(
+  "data_raw/nyc_census_tracts_2020.geojson",
+  quiet = TRUE
+) %>%
+  select(
+    geoid,
+    boroname,
+    ctlabel,
+    ntaname
+  ) %>%
+  mutate(
+    geoid = as.character(geoid)
+  )
+
+stopifnot(
+  nrow(chart8_geometry) == 2325,
+  !anyDuplicated(chart8_geometry$geoid),
+  !any(st_is_empty(chart8_geometry)),
+  setequal(
+    chart8_geometry$geoid,
+    chart8_source$geoid)
+)
+
+chart8_geographic_lookup <- chart8_geometry %>%
+  st_drop_geometry() %>%
+  as_tibble() %>%
+  transmute(
+    datawrapper_id = str_sub(geoid, 3, 11),
+    geoid,
+    borough = boroname,
+    census_tract = as.character(ctlabel),
+    neighborhood = ntaname
+  )
+
+stopifnot(
+  all(str_detect(
+    chart8_geographic_lookup$geoid,
+    "^[0-9]{11}$")),
+  all(str_detect(
+    chart8_geographic_lookup$datawrapper_id,
+    "^[0-9]{9}$")),
+  !anyDuplicated(
+    chart8_geographic_lookup$datawrapper_id)
+)
+
+
+# 9.5. Validate original cumulative disadvantage scores ------
+
+chart8_score_validation <- chart8_source %>%
+  transmute(
+    geoid,
+    
+    original_solo_score =
+      cumulative_disadvantage_score,
+    
+    reconstructed_solo_score =
+      as.numeric(environmental_disadvantage) +
+      as.numeric(geographic_disadvantage) +
+      as.numeric(financial_disadvantage_solo),
+    
+    original_shared_score =
+      cumulative_disadvantage_shared,
+    
+    reconstructed_shared_score =
+      as.numeric(environmental_disadvantage) +
+      as.numeric(geographic_disadvantage) +
+      as.numeric(financial_disadvantage_shared)
+  )
+
+stopifnot(
+  isTRUE(all.equal(
+    chart8_score_validation$original_solo_score,
+    chart8_score_validation$reconstructed_solo_score,
+    check.attributes = FALSE)),
+  
+  isTRUE(all.equal(
+    chart8_score_validation$original_shared_score,
+    chart8_score_validation$reconstructed_shared_score,
+    check.attributes = FALSE)),
+  
+  all(
+    is.na(chart8_score_validation$original_solo_score) |
+      chart8_score_validation$original_solo_score %in% 0:3
+  ),
+  
+  all(
+    is.na(chart8_score_validation$original_shared_score) |
+      chart8_score_validation$original_shared_score %in% 0:3
+  )
+)
+
+
+# 9.6. Define map classification -----------------------------
+
+chart8_classification <- tribble(
+  ~score, ~map_category, ~map_color, ~expected_tracts,
+  
+  0, "0 - No identified disadvantages", "#F7F7F7", 467,
+  1, "1 - One disadvantage", "#FDD49E", 761,
+  2, "2 - Two disadvantages", "#FC8D59", 770,
+  3, "3 - Three disadvantages", "#B30000", 156,
+  NA_real_, "Insufficient data", "#BDBDBD", 171
+)
+
+chart8_category <- function(x) {
+  
+  case_when(
+    x == 0 ~ "0 - No identified disadvantages",
+    x == 1 ~ "1 - One disadvantage",
+    x == 2 ~ "2 - Two disadvantages",
+    x == 3 ~ "3 - Three disadvantages",
+    TRUE ~ "Insufficient data"
+  )
+}
+
+chart8_score_color <- function(x) {
+  
+  case_when(
+    x == 0 ~ "#555555",
+    x == 1 ~ "#9C6500",
+    x == 2 ~ "#B54B20",
+    x == 3 ~ "#B30000",
+    TRUE ~ "#777777"
+  )
+}
+
+
+# 9.7. Prepare analytical indicators -------------------------
+
+chart8_analytical_indicators <- chart8_source %>%
+  transmute(
+    geoid,
+    population,
+    
+    median_personal_earnings = median_earnings,
+    
+    monthly_after_tax_earnings =
+      monthly_net_earnings,
+    
+    median_gross_rent,
+    
+    monthly_housing_solo,
+    monthly_housing_shared,
+    
+    monthly_subway_fare,
+    after_tax_fare_burden_pct,
+    
+    monthly_balance_solo =
+      monthly_residual_after_transit_solo,
+    
+    monthly_balance_shared =
+      monthly_residual_after_transit_shared,
+    
+    monthly_food,
+    monthly_healthcare,
+    monthly_technology,
+    monthly_childcare,
+    
+    monthly_essential_total_solo,
+    monthly_essential_total_shared,
+    
+    hvi_score,
+    hvi_assignment_reliable,
+    affordability_eligible,
+    
+    environmental_disadvantage,
+    geographic_disadvantage,
+    
+    financial_disadvantage_solo,
+    financial_disadvantage_shared,
+    
+    cumulative_disadvantage_score,
+    cumulative_disadvantage_shared,
+    cumulative_disadvantage_category
+  )
+
+
+# 9.8. Prepare transportation indicators ---------------------
+
+# 9.8.1. Import descriptive station attributes
+
+chart8_transportation <- chart8_compact %>%
+  select(
+    geoid,
+    nearest_rail_station,
+    nearest_rail_complex,
+    nearest_rail_mode_label,
+    nearest_rail_routes,
+    rail_proximity_category
+  )
+
+
+# 9.8.2. Import full-precision numerical indicators
+
+chart8_transportation_numeric <- chart8_source %>%
+  transmute(
+    geoid,
+    
+    nearest_rail_entrance_miles,
+    nearest_subway_entrance_miles,
+    
+    subway_sir_distance_miles =
+      nearest_rail_entrance_miles,
+    
+    rail_entrances_half_mile,
+    rail_complexes_half_mile,
+    
+    rail_coverage_pct,
+    
+    subway_sir_coverage_pct =
+      rail_coverage_pct,
+    
+    pct_public_transit,
+    pct_subway,
+    pct_bus,
+    pct_commuter_rail,
+    pct_long_transit,
+    pct_no_vehicle,
+    
+    nearest_rail_departures_am,
+    nearest_rail_departures_midday,
+    nearest_rail_departures_pm,
+    
+    nearest_rail_avg_frequency,
+    nearest_rail_peak_frequency,
+    nearest_rail_midday_reduction_pct,
+    nearest_rail_avg_weekday_ridership
+  )
+
+chart8_transportation <- chart8_transportation %>%
+  left_join(
+    chart8_transportation_numeric,
+    by = "geoid",
+    relationship = "one-to-one"
+  )
+
+
+# 9.8.3. Prepare supplementary commuter rail indicators
+
+chart8_supplementary <- chart8_supplementary_source %>%
+  select(
+    geoid,
+    nearest_commuter_station,
+    nearest_commuter_mode,
+    nearest_commuter_station_miles,
+    nearest_expanded_rail_miles,
+    combined_accessibility_category,
+    newly_covered_by_commuter_rail,
+    expanded_geographic_disadvantage,
+    cumulative_disadvantage_expanded_solo,
+    cumulative_disadvantage_expanded_shared
+  )
+
+chart8_transportation <- chart8_transportation %>%
+  left_join(
+    chart8_supplementary,
+    by = "geoid",
+    relationship = "one-to-one"
+  )
+
+
+# 9.8.4. Validate full-precision rail distances
+
+chart8_transportation <- chart8_transportation %>%
+  mutate(
+    
+    expected_expanded_distance = pmin(
+      subway_sir_distance_miles,
+      nearest_commuter_station_miles
+    ),
+    
+    expanded_distance_difference =
+      nearest_expanded_rail_miles -
+      expected_expanded_distance
+  )
+
+chart8_distance_validation <- chart8_transportation %>%
+  summarise(
+    total_tracts = n(),
+    
+    unique_geoids = n_distinct(geoid),
+    
+    missing_original_distances =
+      sum(is.na(subway_sir_distance_miles)),
+    
+    missing_commuter_distances =
+      sum(is.na(nearest_commuter_station_miles)),
+    
+    missing_expanded_distances =
+      sum(is.na(nearest_expanded_rail_miles)),
+    
+    maximum_distance_difference =
+      max(abs(expanded_distance_difference)),
+    
+    distance_consistency = all(
+      abs(expanded_distance_difference) < 1e-6),
+    
+    no_distance_increase = all(
+      nearest_expanded_rail_miles <=
+        subway_sir_distance_miles + 1e-6),
+    
+    nonnegative_distances = all(
+      subway_sir_distance_miles >= 0 &
+        nearest_commuter_station_miles >= 0 &
+        nearest_expanded_rail_miles >= 0)
+  )
+
+print(chart8_distance_validation, width = Inf)
+
+stopifnot(
+  chart8_distance_validation$total_tracts == 2325,
+  chart8_distance_validation$unique_geoids == 2325,
+  chart8_distance_validation$missing_original_distances == 0,
+  chart8_distance_validation$missing_commuter_distances == 0,
+  chart8_distance_validation$missing_expanded_distances == 0,
+  chart8_distance_validation$distance_consistency,
+  chart8_distance_validation$no_distance_increase,
+  chart8_distance_validation$nonnegative_distances
+)
+
+
+# 9.8.5. Calculate expanded rail accessibility
+
+chart8_transportation <- chart8_transportation %>%
+  mutate(
+    
+    distance_reduction_miles = pmax(
+      subway_sir_distance_miles -
+        nearest_expanded_rail_miles,
+      0),
+    
+    distance_reduction_pct = if_else(
+      subway_sir_distance_miles > 0,
+      100 * distance_reduction_miles /
+        subway_sir_distance_miles,
+      NA_real_),
+    
+    subway_sir_within_half_mile =
+      subway_sir_distance_miles <= 0.5,
+    
+    commuter_rail_within_half_mile =
+      nearest_commuter_station_miles <= 0.5,
+    
+    expanded_network_within_half_mile =
+      nearest_expanded_rail_miles <= 0.5,
+    
+    reconstructed_newly_covered =
+      !subway_sir_within_half_mile &
+      commuter_rail_within_half_mile
+  )
+
+
+# 9.8.6. Validate expanded rail accessibility
+
+chart8_accessibility_validation <- chart8_transportation %>%
+  summarise(
+    
+    total_tracts = n(),
+    
+    subway_sir_covered =
+      sum(subway_sir_within_half_mile),
+    
+    subway_sir_uncovered =
+      sum(!subway_sir_within_half_mile),
+    
+    commuter_rail_covered =
+      sum(commuter_rail_within_half_mile),
+    
+    expanded_network_covered =
+      sum(expanded_network_within_half_mile),
+    
+    expanded_network_uncovered =
+      sum(!expanded_network_within_half_mile),
+    
+    newly_covered =
+      sum(newly_covered_by_commuter_rail),
+    
+    newly_covered_consistency = all(
+      reconstructed_newly_covered ==
+        newly_covered_by_commuter_rail),
+    
+    expanded_threshold_consistency = all(
+      expanded_network_within_half_mile ==
+        (
+          subway_sir_within_half_mile |
+            commuter_rail_within_half_mile
+        )),
+    
+    expanded_disadvantage_consistency = all(
+      expanded_geographic_disadvantage ==
+        !expanded_network_within_half_mile)
+  )
+
+print(chart8_accessibility_validation, width = Inf)
+
+stopifnot(
+  chart8_accessibility_validation$total_tracts == 2325,
+  chart8_accessibility_validation$subway_sir_covered == 1547,
+  chart8_accessibility_validation$subway_sir_uncovered == 778,
+  chart8_accessibility_validation$expanded_network_covered == 1624,
+  chart8_accessibility_validation$expanded_network_uncovered == 701,
+  chart8_accessibility_validation$newly_covered == 77,
+  chart8_accessibility_validation$newly_covered_consistency,
+  chart8_accessibility_validation$expanded_threshold_consistency,
+  chart8_accessibility_validation$expanded_disadvantage_consistency,
+  
+  all(
+    between(
+      chart8_transportation$subway_sir_coverage_pct,
+      0, 100 + 1e-6),
+    na.rm = TRUE),
+  
+  all(
+    between(
+      chart8_transportation$distance_reduction_pct,
+      0, 100 + 1e-6),
+    na.rm = TRUE)
+)
+
+message("Full-precision transportation validation passed.")
+
+
+# 9.9. Prepare environmental indicators ----------------------
+
+chart8_environmental <- chart8_environmental_source %>%
+  transmute(
+    geoid,
+    
+    surface_temperature_f = if_else(
+      surface_temp_coverage_reliable == TRUE,
+      tract_surface_temp_mean_f,
+      NA_real_),
+    
+    air_temperature_f = if_else(
+      air_temp_coverage_reliable == TRUE,
+      tract_air_temp_mean_f,
+      NA_real_),
+    
+    surface_air_difference_f =
+      surface_air_temp_difference_f,
+    
+    surface_temp_coverage_reliable,
+    air_temp_coverage_reliable,
+    
+    environmental_observation_date
+  )
+
+stopifnot(
+  nrow(chart8_environmental) == 2325,
+  all(is.finite(
+    chart8_environmental$surface_temperature_f)),
+  all(is.finite(
+    chart8_environmental$air_temperature_f))
+)
+
+
+# 9.10. Integrate final interactive map dataset ---------------
+
+chart8_data <- chart8_geographic_lookup %>%
+  left_join(
+    chart8_analytical_indicators,
+    by = "geoid",
+    relationship = "one-to-one"
+  ) %>%
+  left_join(
+    chart8_transportation,
+    by = "geoid",
+    relationship = "one-to-one"
+  ) %>%
+  left_join(
+    chart8_environmental,
+    by = "geoid",
+    relationship = "one-to-one"
+  ) %>%
+  arrange(datawrapper_id)
+
+stopifnot(
+  nrow(chart8_data) == 2325,
+  !anyDuplicated(chart8_data$geoid),
+  !anyDuplicated(chart8_data$datawrapper_id),
+  
+  sum(is.na(
+    chart8_data$cumulative_disadvantage_score)) == 171
+)
+
+
+# 9.11. Calculate supplementary financial indicators ---------
+
+chart8_data <- chart8_data %>%
+  mutate(
+    
+    solo_housing_burden_pct = if_else(
+      affordability_eligible == TRUE &
+        monthly_after_tax_earnings > 0,
+      
+      100 * monthly_housing_solo /
+        monthly_after_tax_earnings,
+      
+      NA_real_),
+    
+    shared_housing_burden_pct = if_else(
+      affordability_eligible == TRUE &
+        monthly_after_tax_earnings > 0,
+      
+      100 * monthly_housing_shared /
+        monthly_after_tax_earnings,
+      
+      NA_real_),
+    
+    housing_cost_savings =
+      monthly_housing_solo -
+      monthly_housing_shared,
+    
+    monthly_balance_improvement =
+      monthly_balance_shared -
+      monthly_balance_solo,
+    
+    annual_balance_improvement =
+      monthly_balance_improvement * 12,
+    
+    map_category = chart8_category(
+      cumulative_disadvantage_score),
+    
+    shared_map_category = chart8_category(
+      cumulative_disadvantage_shared),
+    
+    expanded_solo_map_category = chart8_category(
+      cumulative_disadvantage_expanded_solo),
+    
+    expanded_shared_map_category = chart8_category(
+      cumulative_disadvantage_expanded_shared),
+    
+    map_color = chart8_classification$map_color[
+      match(
+        map_category,
+        chart8_classification$map_category)]
+  )
+
+
+# 9.12. Define publication formatting functions ---------------
+
+# All formatting occurs after analytical calculations.
+
+chart8_text <- function(x) {
+  
+  if_else(
+    is.na(x) | str_trim(as.character(x)) == "",
+    "Not available",
+    as.character(x)
+  )
+}
+
+chart8_number <- function(x, accuracy = 1) {
+  
+  if_else(
+    is.finite(x),
+    number(
+      x,
+      accuracy = accuracy,
+      big.mark = ",",
+      decimal.mark = "."),
+    "Not available"
+  )
+}
+
+chart8_currency <- function(x) {
+  
+  if_else(
+    is.finite(x),
+    dollar(
+      x,
+      accuracy = 1,
+      big.mark = ",",
+      decimal.mark = "."),
+    "Not available"
+  )
+}
+
+# Preserve small positive and negative financial balances.
+
+chart8_balance <- function(x) {
+  
+  case_when(
+    
+    !is.finite(x) ~ "Not available",
+    
+    x == 0 ~ "$0",
+    
+    abs(x) < 1 ~ paste0(
+      if_else(x < 0, "-", "+"),
+      dollar(
+        abs(x),
+        accuracy = 0.01,
+        decimal.mark = ".")),
+    
+    TRUE ~ paste0(
+      if_else(x < 0, "-", "+"),
+      dollar(
+        abs(x),
+        accuracy = 1,
+        big.mark = ",",
+        decimal.mark = "."))
+  )
+}
+
+chart8_percentage <- function(x) {
+  
+  if_else(
+    is.finite(x),
+    percent(
+      x / 100,
+      accuracy = 0.1,
+      decimal.mark = "."),
+    "Not available"
+  )
+}
+
+chart8_distance <- function(x) {
+  
+  case_when(
+    
+    !is.finite(x) ~ "Not available",
+    
+    x > 0 & x < 0.005 ~ "<0.01 mi",
+    
+    TRUE ~ paste0(
+      number(
+        x,
+        accuracy = 0.01,
+        decimal.mark = "."),
+      " mi")
+  )
+}
+
+chart8_temperature <- function(x) {
+  
+  if_else(
+    is.finite(x),
+    paste0(
+      number(x, accuracy = 1),
+      "\u00B0F"),
+    "Not available"
+  )
+}
+
+chart8_yes_no <- function(x) {
+  
+  case_when(
+    is.na(x) ~ "N/A",
+    x == TRUE ~ "Yes",
+    TRUE ~ "No"
+  )
+}
+
+chart8_score_label <- function(x) {
+  
+  if_else(
+    is.na(x),
+    "N/A",
+    paste0(x, " / 3")
+  )
+}
+
+chart8_budget_status <- function(x) {
+  
+  case_when(
+    !is.finite(x) ~ "Not available",
+    x < 0 ~ "Deficit",
+    x == 0 ~ "Break-even",
+    TRUE ~ "Surplus"
+  )
+}
+
+chart8_budget_color <- function(x) {
+  
+  case_when(
+    !is.finite(x) ~ "#777777",
+    x < 0 ~ "#B30000",
+    x == 0 ~ "#555555",
+    TRUE ~ "#286442"
+  )
+}
+
+chart8_budget_background <- function(x) {
+  
+  case_when(
+    !is.finite(x) ~ "#F4F4F4",
+    x < 0 ~ "#FCECE8",
+    x == 0 ~ "#F4F4F4",
+    TRUE ~ "#EAF3EC"
+  )
+}
+
+chart8_access_label <- function(x) {
+  
+  case_when(
+    is.na(x) ~ "Not available",
+    x == TRUE ~ "Within half a mile",
+    TRUE ~ "Beyond half a mile"
+  )
+}
+
+
+# 9.13. Create subway route symbols --------------------------
+
+# Route colors follow the familiar NYC subway trunk-line
+# color scheme. These are CSS-rendered route symbols.
+
+chart8_route_colors <- c(
+  
+  "1" = "#EE352E",
+  "2" = "#EE352E",
+  "3" = "#EE352E",
+  
+  "4" = "#00933C",
+  "5" = "#00933C",
+  "6" = "#00933C",
+  "6X" = "#00933C",
+  
+  "7" = "#B933AD",
+  "7X" = "#B933AD",
+  
+  "A" = "#0039A6",
+  "C" = "#0039A6",
+  "E" = "#0039A6",
+  
+  "B" = "#FF6319",
+  "D" = "#FF6319",
+  "F" = "#FF6319",
+  "FX" = "#FF6319",
+  "M" = "#FF6319",
+  
+  "G" = "#6CBE45",
+  
+  "J" = "#996633",
+  "Z" = "#996633",
+  
+  "L" = "#A7A9AC",
+  
+  "N" = "#FCCC0A",
+  "Q" = "#FCCC0A",
+  "R" = "#FCCC0A",
+  "W" = "#FCCC0A",
+  
+  "S" = "#808183",
+  "GS" = "#808183",
+  "FS" = "#808183",
+  "H" = "#808183",
+  
+  "SI" = "#0039A6",
+  "SIR" = "#0039A6"
+)
+
+chart8_route_symbols <- function(routes) {
+  
+  if (
+    is.na(routes) ||
+    str_trim(routes) == ""
+  ) {
+    return("Not available")
+  }
+  
+  route_vector <- str_split(
+    str_to_upper(routes),
+    "[[:space:],;/|]+"
+  )[[1]]
+  
+  route_vector <- unique(
+    route_vector[nzchar(route_vector)]
+  )
+  
+  route_html <- vapply(
+    
+    route_vector,
+    
+    function(route) {
+      
+      if (!str_detect(route, "^[A-Z0-9]+$")) {
+        return("")
+      }
+      
+      route_color <- unname(
+        chart8_route_colors[route]
+      )
+      
+      if (is.na(route_color)) {
+        route_color <- "#777777"
+      }
+      
+      text_color <- if (
+        route %in% c(
+          "N", "Q", "R", "W",
+          "L", "G", "B", "D", "F", "FX", "M")
+      ) {
+        "#111111"
+      } else {
+        "#FFFFFF"
+      }
+      
+      symbol_width <- if (
+        nchar(route) > 1
+      ) {
+        "26px"
+      } else {
+        "18px"
+      }
+      
+      paste0(
+        '<span style="',
+        'display:inline-block;',
+        'width:', symbol_width, ';',
+        'height:18px;',
+        'line-height:18px;',
+        'border-radius:12px;',
+        'background-color:', route_color, ';',
+        'color:', text_color, ';',
+        'font-size:11px;',
+        'font-weight:bold;',
+        'text-align:center;',
+        'margin-right:3px;',
+        'vertical-align:middle;',
+        '">',
+        route,
+        '</span>'
+      )
+    },
+    
+    FUN.VALUE = character(1)
+  )
+  
+  result <- paste0(route_html, collapse = "")
+  
+  if (result == "") {
+    return("Not available")
+  }
+  
+  result
+}
+
+
+# Commuter rail symbols
+
+chart8_commuter_symbol <- function(mode) {
+  
+  if (is.na(mode)) {
+    return("Not available")
+  }
+  
+  if (str_detect(
+    mode,
+    regex("Long Island|LIRR", ignore_case = TRUE)
+  )) {
+    
+    return(paste0(
+      '<span style="',
+      'background:#006983;',
+      'color:#FFFFFF;',
+      'padding:2px 5px;',
+      'border-radius:3px;',
+      'font-size:10px;',
+      'font-weight:bold;',
+      '">LIRR</span>'
+    ))
+  }
+  
+  if (str_detect(
+    mode,
+    regex("Metro.North|MNR", ignore_case = TRUE)
+  )) {
+    
+    return(paste0(
+      '<span style="',
+      'background:#0039A6;',
+      'color:#FFFFFF;',
+      'padding:2px 5px;',
+      'border-radius:3px;',
+      'font-size:10px;',
+      'font-weight:bold;',
+      '">MNR</span>'
+    ))
+  }
+  
+  "Commuter rail"
+}
+
+
+# 9.14. Prepare all tooltip labels ---------------------------
+
+chart8_data <- chart8_data %>%
+  mutate(
+    
+    tooltip_title =
+      paste("Census tract", census_tract),
+    
+    tooltip_location =
+      paste(neighborhood, borough, sep = ", "),
+    
+    population_label =
+      chart8_number(population),
+    
+    # Original cumulative disadvantage
+    
+    score_label = chart8_score_label(
+      cumulative_disadvantage_score),
+    
+    shared_score_label = chart8_score_label(
+      cumulative_disadvantage_shared),
+    
+    solo_score_color = chart8_score_color(
+      cumulative_disadvantage_score),
+    
+    shared_score_color = chart8_score_color(
+      cumulative_disadvantage_shared),
+    
+    # Expanded cumulative disadvantage
+    
+    expanded_solo_score_label = chart8_score_label(
+      cumulative_disadvantage_expanded_solo),
+    
+    expanded_shared_score_label = chart8_score_label(
+      cumulative_disadvantage_expanded_shared),
+    
+    environmental_disadvantage_label =
+      chart8_yes_no(environmental_disadvantage),
+    
+    geographic_disadvantage_label =
+      chart8_yes_no(geographic_disadvantage),
+    
+    expanded_geographic_disadvantage_label =
+      chart8_yes_no(expanded_geographic_disadvantage),
+    
+    financial_disadvantage_solo_label =
+      chart8_yes_no(financial_disadvantage_solo),
+    
+    financial_disadvantage_shared_label =
+      chart8_yes_no(financial_disadvantage_shared),
+    
+    # Environmental conditions
+    
+    hvi_label = case_when(
+      
+      is.na(hvi_score) |
+        is.na(hvi_assignment_reliable) |
+        !hvi_assignment_reliable ~ "Not available",
+      
+      hvi_score == 1 ~ "1 - Lowest",
+      hvi_score == 2 ~ "2 - Low",
+      hvi_score == 3 ~ "3 - Moderate",
+      hvi_score == 4 ~ "4 - High",
+      hvi_score == 5 ~ "5 - Highest",
+      
+      TRUE ~ "Not available"
+    ),
+    
+    surface_temperature_label =
+      chart8_temperature(surface_temperature_f),
+    
+    air_temperature_label =
+      chart8_temperature(air_temperature_f),
+    
+    # Original rail network
+    
+    nearest_station_label =
+      chart8_text(nearest_rail_station),
+    
+    nearest_routes_label =
+      chart8_text(nearest_rail_routes),
+    
+    route_symbols_html = map_chr(
+      nearest_rail_routes,
+      chart8_route_symbols),
+    
+    nearest_distance_label =
+      chart8_distance(subway_sir_distance_miles),
+    
+    subway_sir_coverage_label =
+      chart8_percentage(subway_sir_coverage_pct),
+    
+    rail_accessibility_label =
+      chart8_access_label(subway_sir_within_half_mile),
+    
+    # Commuter rail network
+    
+    commuter_station_label =
+      chart8_text(nearest_commuter_station),
+    
+    commuter_mode_label =
+      chart8_text(nearest_commuter_mode),
+    
+    commuter_symbol_html = map_chr(
+      nearest_commuter_mode,
+      chart8_commuter_symbol),
+    
+    commuter_distance_label =
+      chart8_distance(nearest_commuter_station_miles),
+    
+    expanded_distance_label =
+      chart8_distance(nearest_expanded_rail_miles),
+    
+    expanded_accessibility_label =
+      chart8_access_label(
+        expanded_network_within_half_mile),
+    
+    distance_reduction_label =
+      chart8_percentage(distance_reduction_pct),
+    
+    newly_covered_label =
+      chart8_yes_no(newly_covered_by_commuter_rail),
+    
+    # Transit dependency
+    
+    no_vehicle_label =
+      chart8_percentage(pct_no_vehicle),
+    
+    public_transit_label =
+      chart8_percentage(pct_public_transit),
+    
+    subway_commuter_label =
+      chart8_percentage(pct_subway),
+    
+    bus_commuter_label =
+      chart8_percentage(pct_bus),
+    
+    commuter_rail_share_label =
+      chart8_percentage(pct_commuter_rail),
+    
+    long_transit_label =
+      chart8_percentage(pct_long_transit),
+    
+    # Service indicators
+    
+    am_departures_label =
+      chart8_number(nearest_rail_departures_am),
+    
+    midday_departures_label =
+      chart8_number(nearest_rail_departures_midday),
+    
+    pm_departures_label =
+      chart8_number(nearest_rail_departures_pm),
+    
+    weekday_ridership_label =
+      chart8_number(nearest_rail_avg_weekday_ridership),
+    
+    # Transportation affordability
+    
+    monthly_subway_fare_label =
+      chart8_currency(monthly_subway_fare),
+    
+    fare_burden_label =
+      chart8_percentage(after_tax_fare_burden_pct),
+    
+    # Economic conditions
+    
+    annual_earnings_label =
+      chart8_currency(median_personal_earnings),
+    
+    monthly_net_earnings_label =
+      chart8_currency(monthly_after_tax_earnings),
+    
+    median_rent_label =
+      chart8_currency(median_gross_rent),
+    
+    solo_housing_burden_label =
+      chart8_percentage(solo_housing_burden_pct),
+    
+    shared_housing_burden_label =
+      chart8_percentage(shared_housing_burden_pct),
+    
+    solo_housing_cost_label =
+      chart8_currency(monthly_housing_solo),
+    
+    shared_housing_cost_label =
+      chart8_currency(monthly_housing_shared),
+    
+    housing_savings_label =
+      chart8_currency(housing_cost_savings),
+    
+    # Monthly financial balances
+    
+    solo_balance_label =
+      chart8_balance(monthly_balance_solo),
+    
+    shared_balance_label =
+      chart8_balance(monthly_balance_shared),
+    
+    solo_budget_status =
+      chart8_budget_status(monthly_balance_solo),
+    
+    shared_budget_status =
+      chart8_budget_status(monthly_balance_shared),
+    
+    solo_balance_color =
+      chart8_budget_color(monthly_balance_solo),
+    
+    shared_balance_color =
+      chart8_budget_color(monthly_balance_shared),
+    
+    solo_balance_background =
+      chart8_budget_background(monthly_balance_solo),
+    
+    shared_balance_background =
+      chart8_budget_background(monthly_balance_shared),
+    
+    monthly_improvement_label =
+      chart8_balance(monthly_balance_improvement),
+    
+    annual_improvement_label =
+      chart8_balance(annual_balance_improvement)
+  )
+
+
+# 9.15. Prepare final Datawrapper publication dataset ---------
+
+# Preserve datawrapper_id in Column A.
+# Preserve map_category in Column I.
+
+chart8_publication <- chart8_data %>%
+  select(
+    
+    datawrapper_id,
+    geoid,
+    borough,
+    census_tract,
+    neighborhood,
+    
+    cumulative_disadvantage_score,
+    cumulative_disadvantage_shared,
+    cumulative_disadvantage_category,
+    
+    map_category,
+    shared_map_category,
+    map_color,
+    
+    # Tooltip identification
+    
+    tooltip_title,
+    tooltip_location,
+    population_label,
+    
+    # Cumulative disadvantage
+    
+    score_label,
+    shared_score_label,
+    solo_score_color,
+    shared_score_color,
+    
+    expanded_solo_score_label,
+    expanded_shared_score_label,
+    
+    environmental_disadvantage_label,
+    geographic_disadvantage_label,
+    expanded_geographic_disadvantage_label,
+    
+    financial_disadvantage_solo_label,
+    financial_disadvantage_shared_label,
+    
+    # Environmental conditions
+    
+    hvi_label,
+    surface_temperature_label,
+    air_temperature_label,
+    environmental_observation_date,
+    
+    # Transportation
+    
+    nearest_station_label,
+    nearest_rail_mode_label,
+    nearest_routes_label,
+    route_symbols_html,
+    nearest_distance_label,
+    
+    subway_sir_coverage_label,
+    rail_accessibility_label,
+    
+    commuter_station_label,
+    commuter_mode_label,
+    commuter_symbol_html,
+    commuter_distance_label,
+    
+    expanded_distance_label,
+    expanded_accessibility_label,
+    distance_reduction_label,
+    newly_covered_label,
+    
+    # Transit dependency
+    
+    no_vehicle_label,
+    public_transit_label,
+    subway_commuter_label,
+    bus_commuter_label,
+    commuter_rail_share_label,
+    long_transit_label,
+    
+    # Service indicators
+    
+    am_departures_label,
+    midday_departures_label,
+    pm_departures_label,
+    weekday_ridership_label,
+    
+    # Transportation affordability
+    
+    monthly_subway_fare_label,
+    fare_burden_label,
+    
+    # Economic conditions
+    
+    annual_earnings_label,
+    monthly_net_earnings_label,
+    median_rent_label,
+    
+    solo_housing_burden_label,
+    shared_housing_burden_label,
+    
+    solo_housing_cost_label,
+    shared_housing_cost_label,
+    housing_savings_label,
+    
+    # Financial balances
+    
+    solo_balance_label,
+    shared_balance_label,
+    
+    solo_budget_status,
+    shared_budget_status,
+    
+    solo_balance_color,
+    shared_balance_color,
+    
+    solo_balance_background,
+    shared_balance_background,
+    
+    monthly_improvement_label,
+    annual_improvement_label,
+    
+    # Expanded classification
+    
+    cumulative_disadvantage_expanded_solo,
+    cumulative_disadvantage_expanded_shared,
+    
+    expanded_solo_map_category,
+    expanded_shared_map_category,
+    
+    # Original numerical indicators
+    
+    population,
+    hvi_score,
+    
+    surface_temperature_f,
+    air_temperature_f,
+    
+    median_personal_earnings,
+    monthly_after_tax_earnings,
+    median_gross_rent,
+    
+    monthly_housing_solo,
+    monthly_housing_shared,
+    
+    solo_housing_burden_pct,
+    shared_housing_burden_pct,
+    
+    monthly_subway_fare,
+    after_tax_fare_burden_pct,
+    
+    monthly_balance_solo,
+    monthly_balance_shared,
+    
+    monthly_balance_improvement,
+    annual_balance_improvement,
+    
+    subway_sir_distance_miles,
+    subway_sir_coverage_pct,
+    
+    nearest_commuter_station_miles,
+    nearest_expanded_rail_miles,
+    
+    distance_reduction_miles,
+    distance_reduction_pct,
+    
+    subway_sir_within_half_mile,
+    commuter_rail_within_half_mile,
+    expanded_network_within_half_mile,
+    
+    newly_covered_by_commuter_rail,
+    
+    rail_entrances_half_mile,
+    rail_complexes_half_mile,
+    
+    pct_public_transit,
+    pct_subway,
+    pct_bus,
+    pct_commuter_rail,
+    pct_long_transit,
+    pct_no_vehicle
+  )
+
+stopifnot(
+  nrow(chart8_publication) == 2325,
+  !anyDuplicated(chart8_publication$datawrapper_id),
+  !anyNA(chart8_publication$map_category),
+  
+  names(chart8_publication)[1] ==
+    "datawrapper_id",
+  
+  names(chart8_publication)[9] ==
+    "map_category",
+  
+  sum(
+    chart8_publication$map_category ==
+      "Insufficient data"
+  ) == 171
+)
+
+
+# 9.16. Create analytical summaries --------------------------
+
+# 9.16.1. Citywide disadvantage summary
+
+chart8_score_summary <- chart8_data %>%
+  group_by(
+    cumulative_disadvantage_score,
+    map_category
+  ) %>%
+  summarise(
+    census_tracts = n(),
+    population = sum(population, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    tract_pct =
+      100 * census_tracts / sum(census_tracts),
+    
+    population_pct =
+      100 * population / sum(population)
+  ) %>%
+  arrange(cumulative_disadvantage_score)
+
+print(chart8_score_summary, width = Inf)
+
+stopifnot(
+  sum(chart8_score_summary$census_tracts) == 2325,
+  
+  identical(
+    as.integer(chart8_score_summary$census_tracts),
+    as.integer(chart8_classification$expected_tracts)),
+  
+  abs(sum(chart8_score_summary$tract_pct) - 100) <
+    1e-6
+)
+
+
+# 9.16.2. Individual disadvantage combinations
+
+chart8_dimension_summary <- chart8_data %>%
+  group_by(
+    environmental_disadvantage,
+    geographic_disadvantage,
+    financial_disadvantage_solo
+  ) %>%
+  summarise(
+    census_tracts = n(),
+    population = sum(population, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    tract_pct =
+      100 * census_tracts / sum(census_tracts)
+  ) %>%
+  arrange(desc(census_tracts))
+
+
+# 9.16.3. Corrected borough summary
+
+chart8_borough_summary <- chart8_data %>%
+  group_by(
+    borough,
+    cumulative_disadvantage_score,
+    map_category
+  ) %>%
+  summarise(
+    census_tracts = n(),
+    population = sum(population, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  group_by(borough) %>%
+  mutate(
+    
+    borough_total_tracts =
+      sum(census_tracts),
+    
+    borough_total_population =
+      sum(population),
+    
+    tract_pct =
+      100 * census_tracts /
+      borough_total_tracts,
+    
+    population_pct =
+      100 * population /
+      borough_total_population
+    
+  ) %>%
+  ungroup() %>%
+  arrange(
+    borough,
+    cumulative_disadvantage_score
+  )
+
+chart8_borough_validation <- chart8_borough_summary %>%
+  group_by(borough) %>%
+  summarise(
+    census_tracts = sum(census_tracts),
+    tract_pct_total = sum(tract_pct),
+    population_pct_total = sum(population_pct),
+    .groups = "drop"
+  )
+
+print(chart8_borough_validation, width = Inf)
+
+stopifnot(
+  sum(chart8_borough_validation$census_tracts) == 2325,
+  
+  all(
+    abs(
+      chart8_borough_validation$tract_pct_total - 100
+    ) < 1e-6),
+  
+  all(
+    abs(
+      chart8_borough_validation$population_pct_total - 100
+    ) < 1e-6)
+)
+
+
+# 9.16.4. Solo and shared housing comparison
+
+chart8_housing_comparison <- chart8_data %>%
+  select(
+    geoid,
+    population,
+    cumulative_disadvantage_score,
+    cumulative_disadvantage_shared
+  ) %>%
+  pivot_longer(
+    cols = c(
+      cumulative_disadvantage_score,
+      cumulative_disadvantage_shared
+    ),
+    names_to = "housing_scenario",
+    values_to = "score"
+  ) %>%
+  mutate(
+    housing_scenario = recode(
+      housing_scenario,
+      
+      cumulative_disadvantage_score =
+        "Solo housing",
+      
+      cumulative_disadvantage_shared =
+        "Shared housing"
+    ),
+    
+    map_category = chart8_category(score)
+  ) %>%
+  group_by(
+    housing_scenario,
+    score,
+    map_category
+  ) %>%
+  summarise(
+    census_tracts = n(),
+    population = sum(population, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  group_by(housing_scenario) %>%
+  mutate(
+    tract_pct =
+      100 * census_tracts / sum(census_tracts),
+    
+    population_pct =
+      100 * population / sum(population)
+  ) %>%
+  ungroup() %>%
+  arrange(housing_scenario, score)
+
+print(chart8_housing_comparison, width = Inf)
+
+
+# 9.16.5. Change in disadvantage under shared housing
+
+chart8_housing_change <- chart8_data %>%
+  mutate(
+    
+    score_reduction =
+      cumulative_disadvantage_score -
+      cumulative_disadvantage_shared,
+    
+    change_category = case_when(
+      
+      is.na(score_reduction) ~
+        "Insufficient data",
+      
+      score_reduction > 0 ~
+        "Reduced disadvantage",
+      
+      score_reduction == 0 ~
+        "No change",
+      
+      TRUE ~
+        "Increased disadvantage"
+    )
+  ) %>%
+  group_by(change_category) %>%
+  summarise(
+    census_tracts = n(),
+    population = sum(population, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    tract_pct =
+      100 * census_tracts / sum(census_tracts)
+  )
+
+print(chart8_housing_change, width = Inf)
+
+
+# 9.16.6. Compare original and expanded rail networks
+
+chart8_network_comparison <- chart8_data %>%
+  select(
+    geoid,
+    population,
+    subway_sir_within_half_mile,
+    expanded_network_within_half_mile
+  ) %>%
+  pivot_longer(
+    cols = c(
+      subway_sir_within_half_mile,
+      expanded_network_within_half_mile
+    ),
+    names_to = "rail_network",
+    values_to = "within_half_mile"
+  ) %>%
+  mutate(
+    rail_network = recode(
+      rail_network,
+      
+      subway_sir_within_half_mile =
+        "Subway and Staten Island Railway",
+      
+      expanded_network_within_half_mile =
+        "Subway, SIR and commuter rail"
+    )
+  ) %>%
+  group_by(rail_network) %>%
+  summarise(
+    
+    total_tracts = n(),
+    
+    accessible_tracts =
+      sum(within_half_mile),
+    
+    inaccessible_tracts =
+      sum(!within_half_mile),
+    
+    accessible_tract_pct =
+      100 * mean(within_half_mile),
+    
+    accessible_population =
+      sum(
+        population[within_half_mile],
+        na.rm = TRUE),
+    
+    .groups = "drop"
+  )
+
+print(chart8_network_comparison, width = Inf)
+
+
+# 9.16.7. Compare original and expanded disadvantage scores
+
+chart8_expanded_score_summary <- chart8_data %>%
+  select(
+    geoid,
+    population,
+    
+    cumulative_disadvantage_score,
+    cumulative_disadvantage_shared,
+    
+    cumulative_disadvantage_expanded_solo,
+    cumulative_disadvantage_expanded_shared
+  ) %>%
+  pivot_longer(
+    cols = -c(geoid, population),
+    names_to = "scenario",
+    values_to = "score"
+  ) %>%
+  mutate(
+    scenario = recode(
+      scenario,
+      
+      cumulative_disadvantage_score =
+        "Subway/SIR - Solo housing",
+      
+      cumulative_disadvantage_shared =
+        "Subway/SIR - Shared housing",
+      
+      cumulative_disadvantage_expanded_solo =
+        "Expanded rail - Solo housing",
+      
+      cumulative_disadvantage_expanded_shared =
+        "Expanded rail - Shared housing"
+    )
+  ) %>%
+  group_by(scenario, score) %>%
+  summarise(
+    census_tracts = n(),
+    population = sum(population, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  group_by(scenario) %>%
+  mutate(
+    tract_pct =
+      100 * census_tracts / sum(census_tracts)
+  ) %>%
+  ungroup() %>%
+  arrange(scenario, score)
+
+print(chart8_expanded_score_summary, width = Inf)
+
+
+# Validate expanded scores using original financial assumptions
+
+chart8_expanded_score_validation <- chart8_data %>%
+  transmute(
+    geoid,
+    
+    expanded_solo =
+      cumulative_disadvantage_expanded_solo,
+    
+    expected_expanded_solo =
+      as.numeric(environmental_disadvantage) +
+      as.numeric(expanded_geographic_disadvantage) +
+      as.numeric(financial_disadvantage_solo),
+    
+    expanded_shared =
+      cumulative_disadvantage_expanded_shared,
+    
+    expected_expanded_shared =
+      as.numeric(environmental_disadvantage) +
+      as.numeric(expanded_geographic_disadvantage) +
+      as.numeric(financial_disadvantage_shared)
+  )
+
+stopifnot(
+  
+  isTRUE(all.equal(
+    chart8_expanded_score_validation$expanded_solo,
+    chart8_expanded_score_validation$expected_expanded_solo,
+    check.attributes = FALSE)),
+  
+  isTRUE(all.equal(
+    chart8_expanded_score_validation$expanded_shared,
+    chart8_expanded_score_validation$expected_expanded_shared,
+    check.attributes = FALSE))
+)
+
+# 9.17. Create compact Datawrapper tooltip --------------------
+
+chart8_tooltip_html <- r"{
+
+<div style="font-family:Arial,sans-serif;font-size:11px;line-height:1.3;color:#252525;">
+
+<strong style="font-size:13px;">
+{{tooltip_location}}
+</strong>
+
+<div style="color:#666;font-size:10px;">
+Population: {{population_label}}
+</div>
+
+<div style="background:#F4F4F4;padding:6px;margin-top:5px;border-radius:4px;">
+
+<strong style="font-size:10px;color:#555;">
+&#9672; CUMULATIVE DISADVANTAGE
+</strong>
+
+<table style="width:100%;border-collapse:collapse;margin:3px 0;">
+<tr>
+<td style="width:50%;">
+Solo housing<br>
+<strong style="font-size:20px;color:{{solo_score_color}};">
+{{score_label}}
+</strong>
+</td>
+<td style="width:50%;">
+Shared housing<br>
+<strong style="font-size:20px;color:{{shared_score_color}};">
+{{shared_score_label}}
+</strong>
+</td>
+</tr>
+</table>
+
+<div style="font-size:10px;">
+Heat: <b>{{environmental_disadvantage_label}}</b>
+&middot;
+Limited access: <b>{{geographic_disadvantage_label}}</b>
+</div>
+
+<div style="font-size:10px;">
+Deficit: Solo <b>{{financial_disadvantage_solo_label}}</b>
+/ Shared <b>{{financial_disadvantage_shared_label}}</b>
+</div>
+
+<div style="font-size:10px;color:#666;margin-top:3px;">
+Expanded rail scores:
+<b>{{expanded_solo_score_label}}</b> solo /
+<b>{{expanded_shared_score_label}}</b> shared
+</div>
+
+</div>
+
+
+<div style="background:#F9EEEA;padding:6px;margin-top:4px;border-radius:4px;">
+
+<strong style="font-size:10px;color:#A84230;">
+&#127777;&#65039; ENVIRONMENT
+</strong>
+
+<span style="float:right;font-size:10px;">
+HVI <b>{{hvi_label}}</b>
+</span>
+
+<table style="width:100%;border-collapse:collapse;margin-top:3px;">
+<tr>
+<td style="width:50%;">
+<span style="font-size:10px;">Surface temp.</span><br>
+<strong style="font-size:18px;color:#B84D3D;">
+{{surface_temperature_label}}
+</strong>
+</td>
+<td style="width:50%;">
+<span style="font-size:10px;">Air temp.</span><br>
+<strong style="font-size:18px;color:#0072B2;">
+{{air_temperature_label}}
+</strong>
+</td>
+</tr>
+</table>
+
+</div>
+
+
+<div style="background:#EDF4F9;padding:6px;margin-top:4px;border-radius:4px;">
+
+<strong style="font-size:10px;color:#00669D;">
+&#128647; TRANSPORTATION
+</strong>
+
+<table style="width:100%;border-collapse:collapse;margin-top:4px;">
+<tr>
+<td>
+<b>{{nearest_station_label}}</b><br>
+<span style="font-size:10px;color:#555;">
+{{nearest_rail_mode_label}}
+</span><br>
+{{route_symbols_html}}
+</td>
+<td style="text-align:right;white-space:nowrap;">
+<strong style="font-size:15px;color:#0072B2;">
+{{nearest_distance_label}}
+</strong>
+</td>
+</tr>
+
+<tr>
+<td style="padding-top:5px;">
+{{commuter_symbol_html}}
+<b>{{commuter_station_label}}</b>
+</td>
+<td style="text-align:right;padding-top:5px;white-space:nowrap;">
+<strong>{{commuter_distance_label}}</strong>
+</td>
+</tr>
+</table>
+
+<div style="border-top:1px solid #CCDCE8;margin:5px 0;"></div>
+
+<table style="width:100%;border-collapse:collapse;font-size:10px;">
+
+<tr>
+<td>Subway/SIR area coverage</td>
+<td style="text-align:right;">
+<b>{{subway_sir_coverage_label}}</b>
+</td>
+</tr>
+
+<tr>
+<td>Expanded rail proximity</td>
+<td style="text-align:right;">
+{{expanded_accessibility_label}}
+</td>
+</tr>
+
+<tr>
+<td>Distance reduction</td>
+<td style="text-align:right;color:#286442;">
+<b>{{distance_reduction_label}}</b>
+</td>
+</tr>
+
+<tr>
+<td>Households without vehicles</td>
+<td style="text-align:right;">
+{{no_vehicle_label}}
+</td>
+</tr>
+
+<tr>
+<td>Public transit / Bus commuters</td>
+<td style="text-align:right;">
+{{public_transit_label}} / {{bus_commuter_label}}
+</td>
+</tr>
+
+<tr>
+<td>Long transit commutes</td>
+<td style="text-align:right;">
+{{long_transit_label}}
+</td>
+</tr>
+
+<tr>
+<td>Subway fare / Fare burden</td>
+<td style="text-align:right;">
+<b>{{monthly_subway_fare_label}} / {{fare_burden_label}}</b>
+</td>
+</tr>
+
+</table>
+
+</div>
+
+
+<div style="background:#EEF4EF;padding:6px;margin-top:4px;border-radius:4px;">
+
+<strong style="font-size:10px;color:#426B56;">
+&#128181; ECONOMICS
+</strong>
+
+<table style="width:100%;border-collapse:collapse;font-size:10px;margin-top:3px;">
+
+<tr>
+<td>Annual personal earnings</td>
+<td style="text-align:right;">
+<b>{{annual_earnings_label}}</b>
+</td>
+</tr>
+
+<tr>
+<td>Monthly net earnings</td>
+<td style="text-align:right;">
+{{monthly_net_earnings_label}}
+</td>
+</tr>
+
+<tr>
+<td>Median gross rent</td>
+<td style="text-align:right;">
+{{median_rent_label}}
+</td>
+</tr>
+
+<tr>
+<td>Housing burden (solo / shared)</td>
+<td style="text-align:right;">
+<b>{{solo_housing_burden_label}} / {{shared_housing_burden_label}}</b>
+</td>
+</tr>
+
+</table>
+
+</div>
+
+
+<div style="margin-top:5px;">
+
+<strong style="font-size:10px;color:#555;">
+&#127968; MONTHLY BUDGET BALANCE
+</strong>
+
+<table style="width:100%;border-spacing:3px;margin-top:2px;">
+
+<tr>
+
+<td style="width:50%;background:{{solo_balance_background}};padding:5px;border-radius:4px;">
+<span style="font-size:10px;">Solo housing</span><br>
+<strong style="font-size:19px;color:{{solo_balance_color}};">
+{{solo_balance_label}}
+</strong><br>
+<span style="font-size:10px;color:{{solo_balance_color}};">
+{{solo_budget_status}}
+</span><br>
+<span style="font-size:10px;color:#555;">
+Rent: {{solo_housing_cost_label}}
+</span>
+</td>
+
+<td style="width:50%;background:{{shared_balance_background}};padding:5px;border-radius:4px;">
+<span style="font-size:10px;">Shared housing</span><br>
+<strong style="font-size:19px;color:{{shared_balance_color}};">
+{{shared_balance_label}}
+</strong><br>
+<span style="font-size:10px;color:{{shared_balance_color}};">
+{{shared_budget_status}}
+</span><br>
+<span style="font-size:10px;color:#555;">
+Rent: {{shared_housing_cost_label}}
+</span>
+</td>
+
+</tr>
+
+</table>
+
+<table style="width:100%;border-collapse:collapse;font-size:10px;">
+<tr>
+<td>Improvement from sharing</td>
+<td style="text-align:right;color:#286442;">
+<strong>{{monthly_improvement_label}}/mo</strong>
+</td>
+</tr>
+</table>
+
+</div>
+
+
+<div style="border-top:1px solid #DDD;margin-top:5px;padding-top:4px;font-size:9px;color:#666;">
+Modeled subway-based budgets &middot; Straight-line rail distances
+&middot; Heat: Sep. 2, 2023
+</div>
+
+</div>
+
+}"
+
+
+# 9.17.1. Create compatibility fallback tooltip
+
+# Some Datawrapper configurations may sanitize HTML stored
+# inside CSV fields or dynamic inline style attributes.
+# Retain a text-based route fallback.
+
+chart8_tooltip_fallback <- chart8_tooltip_html %>%
+  
+  str_replace_all(
+    fixed("{{route_symbols_html}}"),
+    "{{nearest_routes_label}}"
+  ) %>%
+  
+  str_replace_all(
+    fixed("{{commuter_symbol_html}}"),
+    "{{commuter_mode_label}}"
+  ) %>%
+  
+  str_replace_all(
+    fixed("{{solo_score_color}}"),
+    "#555555"
+  ) %>%
+  
+  str_replace_all(
+    fixed("{{shared_score_color}}"),
+    "#555555"
+  ) %>%
+  
+  str_replace_all(
+    fixed("{{solo_balance_color}}"),
+    "#333333"
+  ) %>%
+  
+  str_replace_all(
+    fixed("{{shared_balance_color}}"),
+    "#333333"
+  ) %>%
+  
+  str_replace_all(
+    fixed("{{solo_balance_background}}"),
+    "#F4F4F4"
+  ) %>%
+  
+  str_replace_all(
+    fixed("{{shared_balance_background}}"),
+    "#F4F4F4"
+  )
+
+
+# 9.17.2. Validate tooltip field references
+
+chart8_tooltip_fields <- unique(
+  str_extract_all(
+    chart8_tooltip_html,
+    "\\{\\{[A-Za-z0-9_]+\\}\\}"
+  )[[1]]
+)
+
+chart8_tooltip_fields <- str_remove_all(
+  chart8_tooltip_fields,
+  "[{}]"
+)
+
+chart8_tooltip_validation <- tibble(
+  tooltip_field = chart8_tooltip_fields,
+  
+  exists_in_publication =
+    chart8_tooltip_fields %in%
+    names(chart8_publication)
+)
+
+print(chart8_tooltip_validation, n = Inf)
+
+stopifnot(
+  all(
+    chart8_tooltip_validation$exists_in_publication
+  )
+)
+
+
+# 9.18. Create static map preview ----------------------------
+
+chart8_preview_geometry <- chart8_geometry %>%
+  left_join(
+    chart8_data %>%
+      select(
+        geoid,
+        map_category,
+        cumulative_disadvantage_score
+      ),
+    by = "geoid",
+    relationship = "one-to-one"
+  ) %>%
+  mutate(
+    map_category = factor(
+      map_category,
+      levels = chart8_classification$map_category
+    )
+  )
+
+chart8_map_palette <- setNames(
+  chart8_classification$map_color,
+  chart8_classification$map_category
+)
+
+chart8_map_preview <- ggplot(
+  chart8_preview_geometry
+) +
+  
+  geom_sf(
+    aes(fill = map_category),
+    color = "#888888",
+    linewidth = 0.08
+  ) +
+  
+  scale_fill_manual(
+    values = chart8_map_palette,
+    drop = FALSE,
+    name = NULL
+  ) +
+  
+  coord_sf(datum = NA) +
+  
+  labs(
+    
+    title =
+      "Mapping cumulative urban disadvantage in New York City",
+    
+    subtitle = paste0(
+      "Overlapping environmental, geographic and financial ",
+      "disadvantages across 2,325 census tracts"
+    ),
+    
+    caption = paste0(
+      "Each identified disadvantage contributes one point.\n",
+      "Geographic disadvantage: beyond half a mile from ",
+      "a subway or Staten Island Railway entrance.\n",
+      "Financial disadvantage: negative modeled monthly ",
+      "budget balance under solo housing.\n",
+      "Gray indicates insufficient data.\n\n",
+      "Sources: ACS 2020-2024; NYC DOHMH; MTA; ",
+      "NYC urban heat raster data; author's calculations."
+    )
+  ) +
+  
+  theme_void() +
+  
+  theme(
+    
+    plot.title = element_text(
+      size = 22,
+      face = "bold",
+      color = "#222222",
+      margin = margin(b = 8)
+    ),
+    
+    plot.subtitle = element_text(
+      size = 12,
+      color = "#555555",
+      margin = margin(b = 15)
+    ),
+    
+    plot.caption = element_text(
+      size = 9,
+      color = "#555555",
+      hjust = 0,
+      lineheight = 1.3,
+      margin = margin(t = 15)
+    ),
+    
+    legend.position = "bottom",
+    
+    legend.direction = "vertical",
+    
+    legend.text = element_text(
+      size = 10
+    ),
+    
+    plot.background = element_rect(
+      fill = "white",
+      color = NA
+    ),
+    
+    plot.margin = margin(25, 25, 25, 25)
+  )
+
+print(chart8_map_preview)
+
+
+# 9.19. Prepare alternative screen reader description ---------
+
+chart8_total_tracts <- nrow(chart8_data)
+
+chart8_multiple_tracts <- sum(
+  chart8_data$cumulative_disadvantage_score >= 2,
+  na.rm = TRUE
+)
+
+chart8_multiple_population <- chart8_data %>%
+  filter(cumulative_disadvantage_score >= 2) %>%
+  summarise(
+    population = sum(population, na.rm = TRUE)
+  ) %>%
+  pull(population)
+
+chart8_all_three_solo <- sum(
+  chart8_data$cumulative_disadvantage_score == 3,
+  na.rm = TRUE
+)
+
+chart8_all_three_shared <- sum(
+  chart8_data$cumulative_disadvantage_shared == 3,
+  na.rm = TRUE
+)
+
+chart8_accessibility_description <- paste0(
+  
+  "Interactive choropleth map of cumulative urban ",
+  "disadvantage across ",
+  comma(chart8_total_tracts),
+  " New York City census tracts. ",
+  
+  "Each tract receives a score from zero to three ",
+  "based on high heat vulnerability, limited proximity ",
+  "to subway or Staten Island Railway entrances, ",
+  "and a negative modeled monthly budget balance ",
+  "under solo housing. ",
+  
+  "Colors progress from off-white for zero disadvantages ",
+  "to light orange for one, orange for two, and dark red ",
+  "for three. Gray represents insufficient data. ",
+  
+  "There are 467 tracts with no identified disadvantages, ",
+  "761 with one, 770 with two, 156 with three, ",
+  "and 171 with insufficient data. ",
+  
+  comma(chart8_multiple_tracts),
+  " tracts, representing ",
+  percent(
+    chart8_multiple_tracts / chart8_total_tracts,
+    accuracy = 0.1
+  ),
+  
+  " of all census tracts, experience multiple overlapping ",
+  "disadvantages. Approximately ",
+  number(
+    chart8_multiple_population / 1000000,
+    accuracy = 0.01
+  ),
+  
+  " million people live in these tracts. ",
+  
+  "Under shared housing, the number of tracts with ",
+  "all three disadvantages decreases from ",
+  chart8_all_three_solo,
+  " to ",
+  chart8_all_three_shared,
+  ". ",
+  
+  "Individual tract profiles provide population, ",
+  "heat vulnerability, observed temperatures, ",
+  "subway and commuter rail proximity, transit dependency, ",
+  "earnings, housing costs and modeled financial balances. ",
+  
+  "Commuter rail information is supplementary and ",
+  "does not change the primary map classification. ",
+  
+  "Distances are straight-line measurements, ",
+  "not walking distances. Financial indicators represent ",
+  "modeled tract-level scenarios rather than the ",
+  "circumstances of every individual resident."
+)
+
+
+# 9.20. Document Chart 8 methodology -------------------------
+
+chart8_methodology <- c(
+  
+  "# Chart 8 - Mapping Cumulative Urban Disadvantage",
+  "",
+  
+  "## Purpose",
+  "",
+  
+  paste(
+    "Identify where environmental, geographic and",
+    "financial disadvantages overlap across New York City."
+  ),
+  
+  "",
+  "## Source datasets",
+  "",
+  
+  "- data_processed/nyc_tract_final_indicators.csv",
+  "- data_processed/nyc_datawrapper_compact.csv",
+  "- data_processed/nyc_tract_validated_environmental_indicators.csv",
+  "- data_processed/nyc_tract_affordability_final.csv",
+  "- data_raw/nyc_census_tracts_2020.geojson",
+  
+  "",
+  "## Primary cumulative disadvantage classification",
+  "",
+  
+  paste(
+    "Each identified disadvantage contributes one point.",
+    "The primary map preserves the original classification."
+  ),
+  
+  "",
+  
+  "- Environmental: high heat vulnerability.",
+  "- Geographic: beyond half a mile from a subway or SIR entrance.",
+  "- Financial: negative modeled monthly budget balance.",
+  
+  "",
+  
+  "The primary map uses the solo-housing scenario.",
+  "Missing analytical components are not treated as zero.",
+  
+  "",
+  "## Geographic accessibility",
+  "",
+  
+  paste(
+    "Subway/SIR area coverage measures the percentage",
+    "of census tract area covered by the original",
+    "half-mile rail entrance buffers."
+  ),
+  
+  "",
+  
+  paste(
+    "Representative-point proximity is a separate",
+    "indicator based on straight-line distance",
+    "to the nearest eligible rail access point."
+  ),
+  
+  "",
+  
+  paste(
+    "The expanded network additionally includes",
+    "Long Island Rail Road and Metro-North Railroad",
+    "station proximity."
+  ),
+  
+  "",
+  
+  paste(
+    "Expanded proximity is not an expanded tract-area",
+    "coverage percentage. No expanded area coverage",
+    "percentage is claimed."
+  ),
+  
+  "",
+  
+  paste(
+    "The expanded cumulative disadvantage scores",
+    "retain the original financial assumptions and",
+    "replace only the geographic component."
+  ),
+  
+  "",
+  
+  paste(
+    "Commuter rail fares are not incorporated into",
+    "the primary tooltip financial balances."
+  ),
+  
+  "",
+  "## Numerical precision",
+  "",
+  
+  paste(
+    "Analytical calculations use full-precision values",
+    "from the original analytical and supplementary datasets."
+  ),
+  
+  "",
+  
+  paste(
+    "The compact dataset is used for descriptive",
+    "station attributes rather than rounded numerical inputs."
+  ),
+  
+  "",
+  
+  "Formatting occurs only after analytical validation.",
+  
+  "",
+  "## Environmental observations",
+  "",
+  
+  "- Observation date: September 2, 2023.",
+  "- Temperature units: Fahrenheit.",
+  "- HVI categories represent relative heat vulnerability.",
+  "- Observed temperatures do not define HVI categories.",
+  
+  "",
+  "## Financial modeling",
+  "",
+  
+  paste(
+    "Monthly balances represent modeled net earnings",
+    "after essential expenses and standardized subway fares."
+  ),
+  
+  "",
+  
+  paste(
+    "Housing burden is modeled monthly housing expenditure",
+    "as a percentage of monthly net earnings."
+  ),
+  
+  "",
+  
+  paste(
+    "The difference between shared and solo balances",
+    "includes all modeled expense differences,",
+    "not solely rent savings."
+  ),
+  
+  "",
+  "## Tooltip design",
+  "",
+  
+  "- Population and currency labels use comma separators.",
+  "- Temperatures are rounded to whole degrees Fahrenheit.",
+  "- Percentages use one decimal place.",
+  "- Rail distances use two decimal places.",
+  "- Small nonzero budget balances retain cents.",
+  "- Financial status is explicitly identified in text.",
+  "- CSS route symbols follow NYC subway route colors.",
+  "- Plain-text route labels provide a compatibility fallback.",
+  
+  "",
+  "## Limitations",
+  "",
+  
+  "- Straight-line distances do not represent walking routes.",
+  "- Area coverage is not equivalent to population coverage.",
+  "- Rail proximity does not establish service affordability.",
+  "- Financial balances are modeled rather than observed.",
+  "- Temperature observations represent a single date.",
+  "- Tract-level indicators do not describe every resident.",
+  "- Expanded scores do not account for commuter rail fares.",
+  "- HTML styling must be tested in the Datawrapper editor.",
+  
+  "",
+  "## Reproducibility",
+  "",
+  
+  paste(
+    "All Chart 8 outputs are generated by Section 9",
+    "of scripts/10_final_visualization.R."
+  )
+)
+
+
+# 9.21. Export final datasets and documentation ---------------
+
+# Publication and analytical datasets
+
+write_csv(
+  chart8_publication,
+  "data_processed/nyc_final_chart08_datawrapper.csv",
+  na = ""
+)
+
+write_csv(
+  chart8_data,
+  "data_processed/nyc_final_chart08_analytical_data.csv",
+  na = ""
+)
+
+write_csv(
+  chart8_score_summary,
+  "data_processed/nyc_final_chart08_score_summary.csv",
+  na = ""
+)
+
+write_csv(
+  chart8_dimension_summary,
+  "data_processed/nyc_final_chart08_dimension_summary.csv",
+  na = ""
+)
+
+write_csv(
+  chart8_borough_summary,
+  "data_processed/nyc_final_chart08_borough_summary.csv",
+  na = ""
+)
+
+write_csv(
+  chart8_housing_comparison,
+  "data_processed/nyc_final_chart08_housing_comparison.csv",
+  na = ""
+)
+
+write_csv(
+  chart8_housing_change,
+  "data_processed/nyc_final_chart08_housing_change.csv",
+  na = ""
+)
+
+write_csv(
+  chart8_network_comparison,
+  "data_processed/nyc_final_chart08_network_comparison.csv",
+  na = ""
+)
+
+write_csv(
+  chart8_expanded_score_summary,
+  "data_processed/nyc_final_chart08_expanded_score_summary.csv",
+  na = ""
+)
+
+
+# Geographic and validation documentation
+
+write_csv(
+  chart8_geographic_lookup,
+  "documentation/chart08_geographic_lookup.csv",
+  na = ""
+)
+
+write_csv(
+  chart8_classification,
+  "documentation/chart08_classification.csv",
+  na = ""
+)
+
+write_csv(
+  chart8_input_validation,
+  "documentation/chart08_input_validation.csv",
+  na = ""
+)
+
+write_csv(
+  chart8_score_validation,
+  "documentation/chart08_score_validation.csv",
+  na = ""
+)
+
+write_csv(
+  chart8_expanded_score_validation,
+  "documentation/chart08_expanded_score_validation.csv",
+  na = ""
+)
+
+write_csv(
+  chart8_distance_validation,
+  "documentation/chart08_distance_validation.csv",
+  na = ""
+)
+
+write_csv(
+  chart8_accessibility_validation,
+  "documentation/chart08_accessibility_validation.csv",
+  na = ""
+)
+
+write_csv(
+  chart8_borough_validation,
+  "documentation/chart08_borough_validation.csv",
+  na = ""
+)
+
+write_csv(
+  chart8_tooltip_validation,
+  "documentation/chart08_tooltip_validation.csv",
+  na = ""
+)
+
+
+# Export HTML tooltips
+
+writeLines(
+  enc2utf8(chart8_tooltip_html),
+  "documentation/chart08_datawrapper_tooltip.html",
+  useBytes = TRUE
+)
+
+writeLines(
+  enc2utf8(chart8_tooltip_fallback),
+  "documentation/chart08_datawrapper_tooltip_fallback.html",
+  useBytes = TRUE
+)
+
+
+# Export alternative screen reader description
+
+writeLines(
+  enc2utf8(chart8_accessibility_description),
+  "documentation/chart08_screen_reader_description.txt",
+  useBytes = TRUE
+)
+
+
+# Export methodology
+
+writeLines(
+  enc2utf8(chart8_methodology),
+  "documentation/chart08_datawrapper_methodology.md",
+  useBytes = TRUE
+)
+
+
+# Export static map preview
+
+ggsave(
+  filename =
+    "charts/final/08_cumulative_disadvantage_map_preview.png",
+  
+  plot = chart8_map_preview,
+  
+  width = 12,
+  height = 13,
+  units = "in",
+  dpi = 300,
+  bg = "white"
+)
+
+
+# 9.22. Validate final exported files -------------------------
+
+chart8_export_files <- c(
+  
+  "data_processed/nyc_final_chart08_datawrapper.csv",
+  "data_processed/nyc_final_chart08_analytical_data.csv",
+  "data_processed/nyc_final_chart08_score_summary.csv",
+  "data_processed/nyc_final_chart08_dimension_summary.csv",
+  "data_processed/nyc_final_chart08_borough_summary.csv",
+  "data_processed/nyc_final_chart08_housing_comparison.csv",
+  "data_processed/nyc_final_chart08_housing_change.csv",
+  "data_processed/nyc_final_chart08_network_comparison.csv",
+  "data_processed/nyc_final_chart08_expanded_score_summary.csv",
+  
+  "documentation/chart08_geographic_lookup.csv",
+  "documentation/chart08_classification.csv",
+  "documentation/chart08_input_validation.csv",
+  "documentation/chart08_score_validation.csv",
+  "documentation/chart08_expanded_score_validation.csv",
+  "documentation/chart08_distance_validation.csv",
+  "documentation/chart08_accessibility_validation.csv",
+  "documentation/chart08_borough_validation.csv",
+  "documentation/chart08_tooltip_validation.csv",
+  
+  "documentation/chart08_datawrapper_tooltip.html",
+  "documentation/chart08_datawrapper_tooltip_fallback.html",
+  "documentation/chart08_screen_reader_description.txt",
+  "documentation/chart08_datawrapper_methodology.md",
+  
+  "charts/final/08_cumulative_disadvantage_map_preview.png"
+)
+
+chart8_export_validation <- tibble(
+  file_path = chart8_export_files,
+  
+  exists = file.exists(chart8_export_files),
+  
+  file_size_kb = round(
+    file.size(chart8_export_files) / 1024,
+    2
+  )
+)
+
+print(
+  chart8_export_validation,
+  n = Inf,
+  width = Inf
+)
+
+stopifnot(
+  all(chart8_export_validation$exists),
+  all(file.size(chart8_export_files) > 0)
+)
+
+
+# Reimport final publication dataset
+
+chart8_publication_check <- read_csv(
+  
+  "data_processed/nyc_final_chart08_datawrapper.csv",
+  
+  col_types = cols(
+    datawrapper_id = col_character(),
+    geoid = col_character(),
+    census_tract = col_character(),
+    .default = col_guess()
+  ),
+  
+  guess_max = 2325,
+  
+  show_col_types = FALSE
+)
+
+stopifnot(
+  
+  nrow(chart8_publication_check) == 2325,
+  
+  identical(
+    chart8_publication_check$datawrapper_id,
+    chart8_publication$datawrapper_id),
+  
+  identical(
+    chart8_publication_check$map_category,
+    chart8_publication$map_category),
+  
+  isTRUE(all.equal(
+    chart8_publication_check$cumulative_disadvantage_score,
+    chart8_publication$cumulative_disadvantage_score,
+    check.attributes = FALSE)),
+  
+  isTRUE(all.equal(
+    chart8_publication_check$subway_sir_distance_miles,
+    chart8_publication$subway_sir_distance_miles)),
+  
+  isTRUE(all.equal(
+    chart8_publication_check$nearest_expanded_rail_miles,
+    chart8_publication$nearest_expanded_rail_miles)),
+  
+  isTRUE(all.equal(
+    chart8_publication_check$monthly_balance_solo,
+    chart8_publication$monthly_balance_solo)),
+  
+  nrow(problems(chart8_publication_check)) == 0
+)
+
+write_csv(
+  chart8_export_validation,
+  "documentation/chart08_export_validation.csv",
+  na = ""
+)
+
+
+# 9.23. Compress Datawrapper publication dataset --------
+
+library(tidyverse)
+
+
+# 9.23.1. Import publication datasets --------
+
+chart8_compressed <- read_csv(
+  "data_processed/nyc_final_chart08_datawrapper_lightweight.csv",
+  col_types = cols(.default = col_character()),
+  show_col_types = FALSE)
+
+chart8_full_publication <- read_csv(
+  "data_processed/nyc_final_chart08_datawrapper.csv",
+  col_types = cols(.default = col_character()),
+  show_col_types = FALSE)
+
+
+# 9.23.2. Restore missing transportation fields --------
+
+chart8_required_commuter_fields <- c(
+  "commuter_station_label",
+  "commuter_mode_label",
+  "commuter_distance_label",
+  "subway_sir_coverage_label",
+  "expanded_distance_label",
+  "expanded_accessibility_label",
+  "distance_reduction_label"
+)
+
+chart8_missing_fields <- setdiff(
+  chart8_required_commuter_fields,
+  names(chart8_compressed))
+
+print(chart8_missing_fields)
+
+stopifnot(
+  all(chart8_missing_fields %in%
+        names(chart8_full_publication)),
+  !anyDuplicated(
+    chart8_full_publication$datawrapper_id)
+)
+
+if (length(chart8_missing_fields) > 0) {
+  
+  chart8_compressed <- chart8_compressed %>%
+    left_join(
+      chart8_full_publication %>%
+        select(
+          datawrapper_id,
+          all_of(chart8_missing_fields)),
+      by = "datawrapper_id",
+      relationship = "one-to-one")
+}
+
+
+# 9.23.3. Define subway route colors --------
+
+chart8_route_colors <- c(
+  "1" = "#EE352E",
+  "2" = "#EE352E",
+  "3" = "#EE352E",
+  "4" = "#00933C",
+  "5" = "#00933C",
+  "6" = "#00933C",
+  "7" = "#B933AD",
+  "A" = "#0039A6",
+  "C" = "#0039A6",
+  "E" = "#0039A6",
+  "B" = "#FF6319",
+  "D" = "#FF6319",
+  "F" = "#FF6319",
+  "M" = "#FF6319",
+  "G" = "#6CBE45",
+  "J" = "#996633",
+  "Z" = "#996633",
+  "L" = "#A7A9AC",
+  "N" = "#FCCC0A",
+  "Q" = "#FCCC0A",
+  "R" = "#FCCC0A",
+  "W" = "#FCCC0A",
+  "S" = "#808183",
+  "SIR" = "#0039A6"
+)
+
+
+# 9.23.4. Define compact subway route symbols --------
+
+chart8_compact_route_symbols <- function(routes) {
+  
+  if (is.na(routes) || routes == "") {
+    return("Not available")
+  }
+  
+  route_list <- str_split(
+    str_to_upper(routes),
+    "[[:space:],;/|]+"
+  )[[1]]
+  
+  route_list <- unique(
+    route_list[route_list != ""])
+  
+  if (!all(route_list %in%
+           names(chart8_route_colors))) {
+    return(routes)
+  }
+  
+  symbols <- vapply(
+    route_list,
+    function(route) {
+      
+      bg <- unname(
+        chart8_route_colors[route])
+      
+      fg <- ifelse(
+        route %in% c(
+          "N", "Q", "R", "W", "G", "L"),
+        "#000",
+        "#fff")
+      
+      paste0(
+        '<b style="background:', bg,
+        ';color:', fg,
+        ';border-radius:50%;padding:2px 5px">',
+        route,
+        '</b>')
+    },
+    character(1))
+  
+  paste(symbols, collapse = " ")
+}
+
+
+# 9.23.5. Define compact commuter rail symbols --------
+
+chart8_compact_commuter_symbol <- function(mode) {
+  
+  if (is.na(mode) || mode == "") {
+    return("Not available")
+  }
+  
+  if (str_detect(
+    mode,
+    regex("Long Island|LIRR",
+          ignore_case = TRUE))) {
+    
+    return(
+      '<b style="background:#006983;color:#fff;padding:2px 4px">LIRR</b>'
+    )
+  }
+  
+  if (str_detect(
+    mode,
+    regex("Metro.North|MNR",
+          ignore_case = TRUE))) {
+    
+    return(
+      '<b style="background:#0039A6;color:#fff;padding:2px 4px">MNR</b>'
+    )
+  }
+  
+  mode
+}
+
+
+# 9.23.6. Compress both symbol columns --------
+
+chart8_compressed <- chart8_compressed %>%
+  mutate(
+    route_symbols_html = map_chr(
+      nearest_routes_label,
+      chart8_compact_route_symbols),
+    
+    commuter_symbol_html = map_chr(
+      commuter_mode_label,
+      chart8_compact_commuter_symbol)
+  )
+
+
+# 9.23.7. Validate publication fields --------
+
+stopifnot(
+  nrow(chart8_compressed) == 2325,
+  
+  !anyDuplicated(
+    chart8_compressed$datawrapper_id),
+  
+  !anyNA(
+    chart8_compressed$datawrapper_id),
+  
+  all(chart8_required_commuter_fields %in%
+        names(chart8_compressed))
+)
+
+message(
+  "All required transportation fields are present.")
+
+
+# 9.23.8. Export compressed dataset --------
+
+chart8_compressed_path <-
+  "data_processed/nyc_final_chart08_datawrapper_compressed.csv"
+
+write_csv(
+  chart8_compressed,
+  chart8_compressed_path,
+  na = ""
+)
+
+chart8_compressed_bytes <-
+  file.info(chart8_compressed_path)$size
+
+
+# 9.23.9. Apply additional compression if necessary --------
+
+chart8_symbol_format <- "Colored HTML symbols"
+
+if (chart8_compressed_bytes >= 1900000) {
+  
+  chart8_compressed <- chart8_compressed %>%
+    mutate(
+      route_symbols_html = nearest_routes_label
+    )
+  
+  chart8_symbol_format <-
+    "Plain subway routes and colored commuter rail symbols"
+  
+  write_csv(
+    chart8_compressed,
+    chart8_compressed_path,
+    na = ""
+  )
+  
+  chart8_compressed_bytes <-
+    file.info(chart8_compressed_path)$size
+}
+
+if (chart8_compressed_bytes >= 1900000) {
+  
+  chart8_compressed <- chart8_compressed %>%
+    mutate(
+      commuter_symbol_html = case_when(
+        str_detect(
+          commuter_mode_label,
+          regex("Long Island|LIRR",
+                ignore_case = TRUE)) ~ "LIRR",
+        
+        str_detect(
+          commuter_mode_label,
+          regex("Metro.North|MNR",
+                ignore_case = TRUE)) ~ "MNR",
+        
+        TRUE ~ commuter_mode_label)
+    )
+  
+  chart8_symbol_format <- "Plain text symbols"
+  
+  write_csv(
+    chart8_compressed,
+    chart8_compressed_path,
+    na = ""
+  )
+  
+  chart8_compressed_bytes <-
+    file.info(chart8_compressed_path)$size
+}
+
+
+# 9.23.10. Validate exported dataset --------
+
+chart8_compressed_reimport <- read_csv(
+  chart8_compressed_path,
+  col_types = cols(.default = col_character()),
+  show_col_types = FALSE)
+
+chart8_original_comparison <-
+  chart8_full_publication %>%
+  arrange(datawrapper_id)
+
+chart8_compressed_comparison <-
+  chart8_compressed_reimport %>%
+  arrange(datawrapper_id)
+
+stopifnot(
+  nrow(chart8_compressed_reimport) == 2325,
+  
+  nrow(problems(
+    chart8_compressed_reimport)) == 0,
+  
+  identical(
+    chart8_compressed_comparison$datawrapper_id,
+    chart8_original_comparison$datawrapper_id),
+  
+  identical(
+    chart8_compressed_comparison$
+      cumulative_disadvantage_score,
+    chart8_original_comparison$
+      cumulative_disadvantage_score),
+  
+  identical(
+    chart8_compressed_comparison$
+      cumulative_disadvantage_shared,
+    chart8_original_comparison$
+      cumulative_disadvantage_shared),
+  
+  identical(
+    chart8_compressed_comparison$map_category,
+    chart8_original_comparison$map_category),
+  
+  all(chart8_required_commuter_fields %in%
+        names(chart8_compressed_reimport))
+)
+
+# Confirm transportation values remain unchanged
+
+for (field in chart8_required_commuter_fields) {
+  
+  stopifnot(
+    identical(
+      chart8_compressed_comparison[[field]],
+      chart8_original_comparison[[field]])
+  )
+}
+
+
+# 9.23.11. Validate tooltip variables --------
+
+chart8_tooltip_files <- c(
+  "documentation/chart08_datawrapper_tooltip.html",
+  "documentation/chart08_datawrapper_tooltip_fallback.html"
+)
+
+chart8_tooltip_text <- paste(
+  unlist(
+    lapply(
+      chart8_tooltip_files,
+      readLines,
+      warn = FALSE)),
+  collapse = "\n")
+
+chart8_tooltip_matches <- str_extract_all(
+  chart8_tooltip_text,
+  "\\{\\{\\s*[A-Za-z0-9_]+\\s*\\}\\}"
+)[[1]]
+
+chart8_required_tooltip_fields <- unique(
+  str_trim(
+    str_remove_all(
+      chart8_tooltip_matches,
+      "[{}]"))
+)
+
+chart8_missing_tooltip_fields <- setdiff(
+  chart8_required_tooltip_fields,
+  names(chart8_compressed_reimport))
+
+print(chart8_missing_tooltip_fields)
+
+stopifnot(
+  length(chart8_missing_tooltip_fields) == 0
+)
+
+
+# 9.23.12. Validate South Richmond Hill --------
+
+chart8_south_richmond_hill <-
+  chart8_compressed_reimport %>%
+  filter(
+    borough == "Queens",
+    census_tract == "110"
+  ) %>%
+  select(
+    neighborhood,
+    nearest_station_label,
+    nearest_routes_label,
+    nearest_distance_label,
+    all_of(chart8_required_commuter_fields)
+  )
+
+print(
+  chart8_south_richmond_hill,
+  width = Inf)
+
+
+# 9.23.13. Validate Springfield Gardens --------
+
+chart8_springfield_gardens <-
+  chart8_compressed_reimport %>%
+  filter(
+    geoid == "36081029400"
+  ) %>%
+  select(
+    neighborhood,
+    score_label,
+    shared_score_label,
+    nearest_station_label,
+    nearest_routes_label,
+    nearest_distance_label,
+    all_of(chart8_required_commuter_fields),
+    solo_balance_label,
+    shared_balance_label
+  )
+
+print(
+  chart8_springfield_gardens,
+  width = Inf)
+
+
+# 9.23.14. Calculate final compression results --------
+
+chart8_original_bytes <- file.info(
+  "data_processed/nyc_final_chart08_datawrapper.csv"
+)$size
+
+chart8_lightweight_bytes <- file.info(
+  "data_processed/nyc_final_chart08_datawrapper_lightweight.csv"
+)$size
+
+chart8_compression_summary <- tibble(
+  dataset = c(
+    "Original",
+    "Lightweight",
+    "Compressed"),
+  
+  file_size_bytes = c(
+    chart8_original_bytes,
+    chart8_lightweight_bytes,
+    chart8_compressed_bytes)
+) %>%
+  mutate(
+    file_size_mb =
+      round(file_size_bytes / 1000000, 3),
+    
+    reduction_pct =
+      round(
+        (1 - file_size_bytes /
+           chart8_original_bytes) * 100,
+        1),
+    
+    upload_ready =
+      file_size_bytes < 2000000
+  )
+
+print(
+  chart8_compression_summary,
+  width = Inf)
+
+
+# 9.23.15. Export validation documentation --------
+
+write_csv(
+  chart8_compression_summary,
+  "documentation/chart08_compression_summary.csv"
+)
+
+write_csv(
+  chart8_south_richmond_hill,
+  "documentation/chart08_south_richmond_hill_validation.csv"
+)
+
+write_csv(
+  chart8_springfield_gardens,
+  "documentation/chart08_springfield_gardens_validation.csv"
+)
+
+
+# 9.23.16. Final publication readiness --------
+
+cat("\n")
+cat("========================================\n")
+cat("CHART 8 - COMPRESSED DATAWRAPPER EXPORT\n")
+cat("========================================\n")
+
+cat(
+  "Census tracts:",
+  nrow(chart8_compressed_reimport),
+  "\n")
+
+cat(
+  "Publication columns:",
+  ncol(chart8_compressed_reimport),
+  "\n")
+
+cat(
+  "Original file size:",
+  round(chart8_original_bytes / 1000000, 3),
+  "MB\n")
+
+cat(
+  "Compressed file size:",
+  round(chart8_compressed_bytes / 1000000, 3),
+  "MB\n")
+
+cat(
+  "Symbol format:",
+  chart8_symbol_format,
+  "\n")
+
+cat("Original disadvantage scores preserved: YES\n")
+cat("Shared housing scores preserved: YES\n")
+cat("Map categories preserved: YES\n")
+cat("Commuter rail indicators preserved: YES\n")
+cat("Tooltip variables preserved: YES\n")
+cat("All census tracts preserved: YES\n")
+
+cat(
+  "Output file:",
+  chart8_compressed_path,
+  "\n")
+
+if (chart8_compressed_bytes < 2000000) {
+  
+  message(
+    "SUCCESS: Dataset ready for Datawrapper upload.")
+  
+} else {
+  
+  stop(
+    "Compressed dataset still exceeds the upload limit.")
+}
+
+cat("========================================\n")
+
+# ============================================================
+# END OF SECTION 9
+# ============================================================

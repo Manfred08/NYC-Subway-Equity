@@ -1,0 +1,9 @@
+indicator,disadvantage_direction,hvi_categories,observations,original_minimum,original_maximum,normalized_minimum,normalized_maximum,valid_normalization,constant_indicator
+geographic_disadvantage_pct,higher,5,5,24.869565217391305,39.23076923076923,0,1,TRUE,FALSE
+median_after_tax_fare_burden_pct,higher,5,5,2.8747781351123476,4.644795117577746,0,1,TRUE,FALSE
+median_annual_earnings,lower,5,5,42200,72267.5,0,1,TRUE,FALSE
+median_monthly_balance_shared,lower,5,5,697.3939074999998,2276.5729075,0,1,TRUE,FALSE
+median_monthly_balance_solo,lower,5,5,-291.70961000000034,990.6593516666665,0,1,TRUE,FALSE
+median_solo_housing_burden_pct,higher,5,5,49.022384308956575,65.65829128468468,0,1,TRUE,FALSE
+shared_deficit_pct,higher,5,5,0.38461538461538464,9.391304347826086,0,1,TRUE,FALSE
+solo_deficit_pct,higher,5,5,18.846153846153847,64.52173913043478,0,1,TRUE,FALSE

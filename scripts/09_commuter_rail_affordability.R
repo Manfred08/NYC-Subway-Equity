@@ -6644,3 +6644,4078 @@ write_csv(
 
 message("Population aggregation corrected and validated.")
 
+# 9. Final summaries and case studies -----------------------
+
+# Prepare selected transportation scenarios
+
+publication_scenarios <- tribble(
+  ~scenario_id, ~publication_label, ~display_order,
+  "S0", "Subway baseline", 1,
+  "S3", "Monthly rail pass", 2,
+  "S1", "Off-peak rail tickets", 3,
+  "S2", "Peak rail tickets", 4,
+  "S6", "Monthly rail pass + subway", 5,
+  "S4", "Off-peak rail tickets + subway", 6,
+  "S5", "Peak rail tickets + subway", 7
+)
+
+# Prepare citywide accessibility summary
+
+publication_accessibility_summary <-
+  tracts_supplementary %>%
+  group_by(combined_accessibility_category) %>%
+  summarise(
+    census_tracts = n(),
+    population = sum(population),
+    
+    median_original_distance =
+      median(nearest_rail_entrance_miles),
+    
+    median_expanded_distance =
+      median(nearest_expanded_rail_miles),
+    
+    .groups = "drop"
+  ) %>%
+  mutate(
+    census_tract_pct =
+      census_tracts / sum(census_tracts) * 100,
+    
+    population_pct =
+      population / sum(population) * 100
+  )
+
+publication_accessibility_summary %>%
+  print(n = Inf, width = Inf)
+
+# Compare original and expanded rail networks
+
+publication_network_comparison <-
+  tracts_supplementary %>%
+  summarise(
+    total_tracts = n(),
+    
+    original_covered_tracts =
+      sum(!geographic_disadvantage),
+    
+    expanded_covered_tracts =
+      sum(!expanded_geographic_disadvantage),
+    
+    original_uncovered_tracts =
+      sum(geographic_disadvantage),
+    
+    expanded_uncovered_tracts =
+      sum(expanded_geographic_disadvantage),
+    
+    newly_covered_tracts =
+      sum(newly_covered_by_commuter_rail),
+    
+    newly_covered_population =
+      sum(
+        population[newly_covered_by_commuter_rail]
+      ),
+    
+    original_mean_distance =
+      mean(nearest_rail_entrance_miles),
+    
+    expanded_mean_distance =
+      mean(nearest_expanded_rail_miles),
+    
+    original_median_distance =
+      median(nearest_rail_entrance_miles),
+    
+    expanded_median_distance =
+      median(nearest_expanded_rail_miles)
+  ) %>%
+  mutate(
+    original_coverage_pct =
+      original_covered_tracts / total_tracts * 100,
+    
+    expanded_coverage_pct =
+      expanded_covered_tracts / total_tracts * 100,
+    
+    coverage_improvement_pp =
+      expanded_coverage_pct -
+      original_coverage_pct,
+    
+    uncovered_tract_reduction_pct =
+      newly_covered_tracts /
+      original_uncovered_tracts * 100
+  )
+
+publication_network_comparison %>%
+  print(width = Inf)
+
+# Summarize accessibility improvements by borough
+
+publication_borough_accessibility <-
+  tracts_supplementary %>%
+  group_by(boroname) %>%
+  summarise(
+    census_tracts = n(),
+    
+    original_covered_tracts =
+      sum(!geographic_disadvantage),
+    
+    expanded_covered_tracts =
+      sum(!expanded_geographic_disadvantage),
+    
+    newly_covered_tracts =
+      sum(newly_covered_by_commuter_rail),
+    
+    remaining_uncovered_tracts =
+      sum(expanded_geographic_disadvantage),
+    
+    newly_covered_population =
+      sum(
+        population[newly_covered_by_commuter_rail]
+      ),
+    
+    remaining_uncovered_population =
+      sum(
+        population[expanded_geographic_disadvantage]
+      ),
+    
+    total_population =
+      sum(population),
+    
+    .groups = "drop"
+  ) %>%
+  mutate(
+    original_coverage_pct =
+      original_covered_tracts / census_tracts * 100,
+    
+    expanded_coverage_pct =
+      expanded_covered_tracts / census_tracts * 100,
+    
+    coverage_improvement_pp =
+      expanded_coverage_pct -
+      original_coverage_pct
+  )
+
+publication_borough_accessibility %>%
+  print(n = Inf, width = Inf)
+
+# Prepare citywide cumulative disadvantage comparison
+
+publication_disadvantage_comparison <-
+  fare_adjusted_citywide %>%
+  select(
+    geoid,
+    housing,
+    scenario_id,
+    population,
+    original_score,
+    expanded_score,
+    fare_adjusted_score
+  ) %>%
+  pivot_longer(
+    cols = c(
+      original_score,
+      expanded_score,
+      fare_adjusted_score
+    ),
+    names_to = "model",
+    values_to = "disadvantage_score"
+  ) %>%
+  mutate(
+    model = recode(
+      model,
+      original_score = "Original rail network",
+      expanded_score = "Expanded rail network",
+      fare_adjusted_score = "Fare-adjusted network"
+    )
+  ) %>%
+  group_by(
+    housing,
+    scenario_id,
+    model
+  ) %>%
+  summarise(
+    total_tracts = n(),
+    
+    complete_tracts =
+      sum(!is.na(disadvantage_score)),
+    
+    incomplete_tracts =
+      sum(is.na(disadvantage_score)),
+    
+    score_0 =
+      sum(disadvantage_score == 0, na.rm = TRUE),
+    
+    score_1 =
+      sum(disadvantage_score == 1, na.rm = TRUE),
+    
+    score_2 =
+      sum(disadvantage_score == 2, na.rm = TRUE),
+    
+    score_3 =
+      sum(disadvantage_score == 3, na.rm = TRUE),
+    
+    at_least_two =
+      sum(disadvantage_score >= 2, na.rm = TRUE),
+    
+    population_at_least_two =
+      sum(
+        population[disadvantage_score %in% c(2, 3)]
+      ),
+    
+    population_score_3 =
+      sum(
+        population[disadvantage_score %in% 3]
+      ),
+    
+    population_complete =
+      sum(
+        population[!is.na(disadvantage_score)]
+      ),
+    
+    total_population =
+      sum(population),
+    
+    .groups = "drop"
+  ) %>%
+  mutate(
+    at_least_two_pct =
+      at_least_two / complete_tracts * 100,
+    
+    score_3_pct =
+      score_3 / complete_tracts * 100,
+    
+    population_at_least_two_pct =
+      population_at_least_two /
+      population_complete * 100,
+    
+    population_score_3_pct =
+      population_score_3 /
+      population_complete * 100
+  ) %>%
+  left_join(
+    publication_scenarios,
+    by = "scenario_id",
+    relationship = "many-to-one"
+  ) %>%
+  arrange(
+    housing,
+    display_order,
+    model
+  )
+
+publication_disadvantage_comparison %>%
+  filter(scenario_id %in% c("S0", "S3", "S6")) %>%
+  print(n = Inf, width = Inf)
+
+# Prepare citywide disadvantage chart data
+
+publication_disadvantage_chart <-
+  publication_disadvantage_comparison %>%
+  filter(
+    model == "Fare-adjusted network" |
+      scenario_id == "S0"
+  ) %>%
+  mutate(
+    comparison_label = case_when(
+      model == "Original rail network" ~
+        "Original network",
+      
+      model == "Expanded rail network" ~
+        "Expanded network",
+      
+      TRUE ~ publication_label
+    )
+  ) %>%
+  filter(
+    !(model == "Fare-adjusted network" &
+        scenario_id == "S0")
+  ) %>%
+  select(
+    housing,
+    model,
+    comparison_label,
+    display_order,
+    complete_tracts,
+    score_0,
+    score_1,
+    score_2,
+    score_3
+  ) %>%
+  pivot_longer(
+    cols = score_0:score_3,
+    names_to = "score",
+    values_to = "census_tracts"
+  ) %>%
+  mutate(
+    disadvantage_score =
+      parse_number(score),
+    
+    census_tract_pct =
+      census_tracts / complete_tracts * 100,
+    
+    comparison_order = case_when(
+      model == "Original rail network" ~ 1,
+      model == "Expanded rail network" ~ 2,
+      TRUE ~ display_order + 1
+    )
+  ) %>%
+  arrange(
+    housing,
+    comparison_order,
+    disadvantage_score
+  )
+
+dim(publication_disadvantage_chart)
+
+# Summarize commuter rail affordability by railroad
+
+publication_railroad_affordability <-
+  fare_adjusted_newly_covered %>%
+  group_by(
+    nearest_commuter_mode,
+    housing,
+    scenario_id,
+    scenario
+  ) %>%
+  summarise(
+    total_tracts = n(),
+    
+    valid_budget_tracts =
+      sum(!is.na(fare_adjusted_monthly_residual)),
+    
+    missing_budget_tracts =
+      sum(is.na(fare_adjusted_monthly_residual)),
+    
+    population_with_budget_data =
+      sum(
+        population[
+          !is.na(fare_adjusted_monthly_residual)
+        ]
+      ),
+    
+    median_monthly_transportation_cost =
+      median(
+        fare_adjusted_monthly_transportation_cost,
+        na.rm = TRUE
+      ),
+    
+    median_additional_transportation_cost =
+      median(
+        fare_adjusted_additional_transportation_cost,
+        na.rm = TRUE
+      ),
+    
+    median_monthly_residual =
+      median(
+        fare_adjusted_monthly_residual,
+        na.rm = TRUE
+      ),
+    
+    median_monthly_savings =
+      median(
+        fare_adjusted_potential_monthly_savings,
+        na.rm = TRUE
+      ),
+    
+    median_savings_rate_pct =
+      median(
+        fare_adjusted_savings_rate_pct,
+        na.rm = TRUE
+      ),
+    
+    financial_deficit_tracts =
+      sum(
+        fare_adjusted_financial_disadvantage,
+        na.rm = TRUE
+      ),
+    
+    newly_deficit_tracts =
+      sum(
+        newly_in_financial_deficit,
+        na.rm = TRUE
+      ),
+    
+    below_5pct_tracts =
+      sum(
+        !fare_adjusted_meets_5pct,
+        na.rm = TRUE
+      ),
+    
+    below_10pct_tracts =
+      sum(
+        !fare_adjusted_meets_10pct,
+        na.rm = TRUE
+      ),
+    
+    below_20pct_tracts =
+      sum(
+        !fare_adjusted_meets_20pct,
+        na.rm = TRUE
+      ),
+    
+    median_income_10pct =
+      median(
+        fare_adjusted_income_10pct,
+        na.rm = TRUE
+      ),
+    
+    geographic_benefits_offset =
+      sum(
+        geographic_benefit_offset,
+        na.rm = TRUE
+      ),
+    
+    population_benefits_offset =
+      sum(
+        population[
+          geographic_benefit_offset %in% TRUE
+        ]
+      ),
+    
+    total_population =
+      sum(population),
+    
+    .groups = "drop"
+  ) %>%
+  mutate(
+    financial_deficit_pct =
+      financial_deficit_tracts /
+      valid_budget_tracts * 100,
+    
+    below_5pct =
+      below_5pct_tracts /
+      valid_budget_tracts * 100,
+    
+    below_10pct =
+      below_10pct_tracts /
+      valid_budget_tracts * 100,
+    
+    below_20pct =
+      below_20pct_tracts /
+      valid_budget_tracts * 100
+  ) %>%
+  left_join(
+    publication_scenarios,
+    by = "scenario_id",
+    relationship = "many-to-one"
+  ) %>%
+  arrange(
+    nearest_commuter_mode,
+    housing,
+    display_order
+  )
+
+publication_railroad_affordability %>%
+  filter(scenario_id %in% c("S0", "S3", "S6")) %>%
+  print(n = Inf, width = Inf)
+
+# Summarize commuter rail affordability by borough
+
+publication_borough_affordability <-
+  fare_adjusted_newly_covered %>%
+  group_by(
+    boroname,
+    housing,
+    scenario_id,
+    scenario
+  ) %>%
+  summarise(
+    census_tracts = n(),
+    
+    valid_budget_tracts =
+      sum(!is.na(fare_adjusted_monthly_residual)),
+    
+    complete_score_tracts =
+      sum(!is.na(fare_adjusted_score)),
+    
+    median_monthly_net_earnings =
+      median(monthly_net_earnings, na.rm = TRUE),
+    
+    median_transportation_cost =
+      median(
+        fare_adjusted_monthly_transportation_cost,
+        na.rm = TRUE
+      ),
+    
+    median_monthly_residual =
+      median(
+        fare_adjusted_monthly_residual,
+        na.rm = TRUE
+      ),
+    
+    median_savings_rate_pct =
+      median(
+        fare_adjusted_savings_rate_pct,
+        na.rm = TRUE
+      ),
+    
+    financial_deficit_tracts =
+      sum(
+        fare_adjusted_financial_disadvantage,
+        na.rm = TRUE
+      ),
+    
+    newly_deficit_tracts =
+      sum(
+        newly_in_financial_deficit,
+        na.rm = TRUE
+      ),
+    
+    below_10pct_tracts =
+      sum(
+        !fare_adjusted_meets_10pct,
+        na.rm = TRUE
+      ),
+    
+    geographic_benefits_offset =
+      sum(
+        geographic_benefit_offset,
+        na.rm = TRUE
+      ),
+    
+    population_benefits_offset =
+      sum(
+        population[
+          geographic_benefit_offset %in% TRUE
+        ]
+      ),
+    
+    population_complete =
+      sum(
+        population[!is.na(fare_adjusted_score)]
+      ),
+    
+    total_population =
+      sum(population),
+    
+    .groups = "drop"
+  ) %>%
+  mutate(
+    financial_deficit_pct =
+      financial_deficit_tracts /
+      valid_budget_tracts * 100,
+    
+    below_10pct =
+      below_10pct_tracts /
+      valid_budget_tracts * 100,
+    
+    geographic_benefits_offset_pct =
+      geographic_benefits_offset /
+      complete_score_tracts * 100,
+    
+    population_benefits_offset_pct =
+      population_benefits_offset /
+      population_complete * 100
+  ) %>%
+  left_join(
+    publication_scenarios,
+    by = "scenario_id",
+    relationship = "many-to-one"
+  ) %>%
+  arrange(
+    boroname,
+    housing,
+    display_order
+  )
+
+publication_borough_affordability %>%
+  filter(scenario_id %in% c("S0", "S3", "S6")) %>%
+  print(n = Inf, width = Inf)
+
+# Prepare consolidated commuter scenario summary
+
+publication_commuter_summary <-
+  fare_adjusted_newly_covered %>%
+  group_by(
+    housing,
+    scenario_id,
+    scenario
+  ) %>%
+  summarise(
+    total_tracts = n(),
+    
+    valid_budget_tracts =
+      sum(!is.na(fare_adjusted_monthly_residual)),
+    
+    complete_score_tracts =
+      sum(!is.na(fare_adjusted_score)),
+    
+    median_monthly_net_earnings =
+      median(monthly_net_earnings, na.rm = TRUE),
+    
+    mean_transportation_cost =
+      mean(
+        fare_adjusted_monthly_transportation_cost
+      ),
+    
+    median_transportation_cost =
+      median(
+        fare_adjusted_monthly_transportation_cost
+      ),
+    
+    median_additional_transportation_cost =
+      median(
+        fare_adjusted_additional_transportation_cost
+      ),
+    
+    median_monthly_residual =
+      median(
+        fare_adjusted_monthly_residual,
+        na.rm = TRUE
+      ),
+    
+    median_monthly_savings =
+      median(
+        fare_adjusted_potential_monthly_savings,
+        na.rm = TRUE
+      ),
+    
+    median_annual_savings =
+      median(
+        fare_adjusted_potential_annual_savings,
+        na.rm = TRUE
+      ),
+    
+    median_savings_rate_pct =
+      median(
+        fare_adjusted_savings_rate_pct,
+        na.rm = TRUE
+      ),
+    
+    median_annual_savings_loss =
+      median(
+        fare_adjusted_annual_savings_loss,
+        na.rm = TRUE
+      ),
+    
+    financial_deficit_tracts =
+      sum(
+        fare_adjusted_financial_disadvantage,
+        na.rm = TRUE
+      ),
+    
+    newly_deficit_tracts =
+      sum(
+        newly_in_financial_deficit,
+        na.rm = TRUE
+      ),
+    
+    below_5pct_tracts =
+      sum(
+        !fare_adjusted_meets_5pct,
+        na.rm = TRUE
+      ),
+    
+    below_10pct_tracts =
+      sum(
+        !fare_adjusted_meets_10pct,
+        na.rm = TRUE
+      ),
+    
+    below_20pct_tracts =
+      sum(
+        !fare_adjusted_meets_20pct,
+        na.rm = TRUE
+      ),
+    
+    balanced_budget_tracts =
+      sum(
+        fare_adjusted_monthly_residual >= 0,
+        na.rm = TRUE
+      ),
+    
+    balanced_below_10pct_tracts =
+      sum(
+        fare_adjusted_monthly_residual >= 0 &
+          fare_adjusted_savings_rate_pct < 10,
+        na.rm = TRUE
+      ),
+    
+    median_income_balance =
+      median(
+        fare_adjusted_income_balance,
+        na.rm = TRUE
+      ),
+    
+    median_income_5pct =
+      median(
+        fare_adjusted_income_5pct,
+        na.rm = TRUE
+      ),
+    
+    median_income_10pct =
+      median(
+        fare_adjusted_income_10pct,
+        na.rm = TRUE
+      ),
+    
+    median_income_20pct =
+      median(
+        fare_adjusted_income_20pct,
+        na.rm = TRUE
+      ),
+    
+    .groups = "drop"
+  ) %>%
+  left_join(
+    fare_adjusted_offset_summary %>%
+      select(
+        housing,
+        scenario_id,
+        geographic_benefits_offset,
+        geographic_benefits_offset_pct,
+        net_improvement_tracts,
+        population_complete,
+        population_benefits_offset,
+        population_benefits_offset_pct
+      ),
+    by = c("housing", "scenario_id"),
+    relationship = "one-to-one"
+  ) %>%
+  mutate(
+    financial_deficit_pct =
+      financial_deficit_tracts /
+      valid_budget_tracts * 100,
+    
+    below_5pct =
+      below_5pct_tracts /
+      valid_budget_tracts * 100,
+    
+    below_10pct =
+      below_10pct_tracts /
+      valid_budget_tracts * 100,
+    
+    below_20pct =
+      below_20pct_tracts /
+      valid_budget_tracts * 100,
+    
+    balanced_below_10pct =
+      if_else(
+        balanced_budget_tracts > 0,
+        balanced_below_10pct_tracts /
+          balanced_budget_tracts * 100,
+        NA_real_
+      )
+  ) %>%
+  left_join(
+    publication_scenarios,
+    by = "scenario_id",
+    relationship = "many-to-one"
+  ) %>%
+  arrange(
+    housing,
+    display_order
+  )
+
+publication_commuter_summary %>%
+  print(n = Inf, width = Inf)
+
+# Prepare financial resilience chart data
+
+publication_resilience_chart <-
+  publication_commuter_summary %>%
+  select(
+    housing,
+    scenario_id,
+    publication_label,
+    display_order,
+    valid_budget_tracts,
+    financial_deficit_tracts,
+    below_5pct_tracts,
+    below_10pct_tracts,
+    below_20pct_tracts
+  ) %>%
+  pivot_longer(
+    cols = c(
+      financial_deficit_tracts,
+      below_5pct_tracts,
+      below_10pct_tracts,
+      below_20pct_tracts
+    ),
+    names_to = "financial_target",
+    values_to = "census_tracts"
+  ) %>%
+  mutate(
+    financial_target = recode(
+      financial_target,
+      financial_deficit_tracts =
+        "Unable to balance budget",
+      
+      below_5pct_tracts =
+        "Unable to save 5%",
+      
+      below_10pct_tracts =
+        "Unable to save 10%",
+      
+      below_20pct_tracts =
+        "Unable to save 20%"
+    ),
+    
+    census_tract_pct =
+      census_tracts / valid_budget_tracts * 100
+  )
+
+dim(publication_resilience_chart)
+
+# Prepare income requirement chart data
+
+publication_income_chart <-
+  publication_commuter_summary %>%
+  select(
+    housing,
+    scenario_id,
+    publication_label,
+    display_order,
+    median_income_balance,
+    median_income_5pct,
+    median_income_10pct,
+    median_income_20pct
+  ) %>%
+  pivot_longer(
+    cols = starts_with("median_income_"),
+    names_to = "financial_target",
+    values_to = "additional_monthly_net_income"
+  ) %>%
+  mutate(
+    financial_target = recode(
+      financial_target,
+      median_income_balance = "Balance budget",
+      median_income_5pct = "Save 5%",
+      median_income_10pct = "Save 10%",
+      median_income_20pct = "Save 20%"
+    ),
+    
+    additional_annual_net_income =
+      additional_monthly_net_income * 12
+  )
+
+dim(publication_income_chart)
+
+# Prepare geographic benefit offset chart data
+
+publication_offset_chart <-
+  fare_adjusted_offset_summary %>%
+  select(
+    housing,
+    scenario_id,
+    scenario,
+    complete_tracts,
+    geographic_benefits_offset,
+    net_improvement_tracts,
+    population_complete,
+    population_benefits_offset,
+    population_net_improvement
+  ) %>%
+  mutate(
+    offset_tract_pct =
+      geographic_benefits_offset /
+      complete_tracts * 100,
+    
+    improvement_tract_pct =
+      net_improvement_tracts /
+      complete_tracts * 100,
+    
+    offset_population_pct =
+      population_benefits_offset /
+      population_complete * 100,
+    
+    improvement_population_pct =
+      population_net_improvement /
+      population_complete * 100
+  ) %>%
+  left_join(
+    publication_scenarios,
+    by = "scenario_id",
+    relationship = "many-to-one"
+  ) %>%
+  arrange(
+    housing,
+    display_order
+  )
+
+publication_offset_chart %>%
+  print(n = Inf, width = Inf)
+
+# Prepare citywide financial resilience summary
+
+publication_citywide_financial <-
+  fare_adjusted_financial_summary %>%
+  filter(scenario_id %in% c("S0", "S3", "S6")) %>%
+  left_join(
+    publication_scenarios,
+    by = "scenario_id",
+    relationship = "many-to-one"
+  ) %>%
+  arrange(
+    housing,
+    display_order
+  )
+
+publication_citywide_financial %>%
+  print(n = Inf, width = Inf)
+
+# Prepare environmental and accessibility indicators
+
+publication_environmental_accessibility <-
+  tracts_supplementary %>%
+  filter(population > 0) %>%
+  group_by(combined_accessibility_category) %>%
+  summarise(
+    census_tracts = n(),
+    
+    mean_surface_temperature_f =
+      mean(
+        tract_surface_temp_mean_f,
+        na.rm = TRUE
+      ),
+    
+    median_surface_temperature_f =
+      median(
+        tract_surface_temp_mean_f,
+        na.rm = TRUE
+      ),
+    
+    high_heat_vulnerability_tracts =
+      sum(
+        environmental_disadvantage,
+        na.rm = TRUE
+      ),
+    
+    valid_hvi_tracts =
+      sum(!is.na(environmental_disadvantage)),
+    
+    population =
+      sum(population),
+    
+    .groups = "drop"
+  ) %>%
+  mutate(
+    high_heat_vulnerability_pct =
+      high_heat_vulnerability_tracts /
+      valid_hvi_tracts * 100,
+    
+    observation_date = "2023-09-02",
+    
+    temperature_interpretation =
+      "Tract-average surface temperature; not route exposure"
+  )
+
+publication_environmental_accessibility %>%
+  print(n = Inf, width = Inf)
+
+# Identify geographic case studies
+
+publication_case_lookup <- tribble(
+  ~geoid, ~case_label, ~case_theme,
+  
+  "36081065401",
+  "Rosedale - Tract 654.01",
+  "Geographic improvement with reduced savings",
+  
+  "36081068200",
+  "Laurelton - Tract 682",
+  "Geographic improvement with an existing deficit",
+  
+  "36081063800",
+  "Rosedale - Tract 638",
+  "Geographic improvement with a stronger budget",
+  
+  "36081066401",
+  "Rosedale - Tract 664.01",
+  "Remaining geographic and financial disadvantage",
+  
+  "36081029400",
+  "Springfield Gardens - Tract 294",
+  "Remaining geographic disadvantage and limited affordability",
+  
+  "36081161700",
+  "Bellerose - Tract 1617",
+  "Conventional commuter rail fare sensitivity",
+  
+  "36081015200",
+  "South Richmond Hill - Tract 152",
+  "New financial deficit after geographic improvement"
+)
+
+# Verify selected census tracts
+
+publication_case_lookup %>%
+  left_join(
+    tracts_supplementary %>%
+      select(
+        geoid,
+        boroname,
+        ctlabel,
+        ntaname,
+        newly_covered_by_commuter_rail
+      ),
+    by = "geoid",
+    relationship = "one-to-one"
+  ) %>%
+  print(n = Inf, width = Inf)
+
+# Identify Belmont case studies
+
+publication_belmont_cases <-
+  tracts_supplementary %>%
+  filter(
+    boroname == "Bronx",
+    str_detect(
+      ntaname,
+      regex("Belmont", ignore_case = TRUE)
+    ),
+    as.character(ctlabel) %in% c("387", "389"),
+    newly_covered_by_commuter_rail
+  ) %>%
+  transmute(
+    geoid,
+    
+    case_label =
+      paste0("Belmont - Tract ", ctlabel),
+    
+    case_theme =
+      "Metro-North affordability and financial resilience"
+  )
+
+publication_belmont_cases %>%
+  print(n = Inf, width = Inf)
+
+# Combine selected case studies
+
+publication_case_lookup <-
+  bind_rows(
+    publication_case_lookup,
+    publication_belmont_cases
+  ) %>%
+  distinct(geoid, .keep_all = TRUE)
+
+# Validate case study identifiers
+
+stopifnot(
+  !anyDuplicated(publication_case_lookup$geoid),
+  
+  all(
+    publication_case_lookup$geoid %in%
+      tracts_supplementary$geoid
+  )
+)
+
+# Prepare case study geographic profiles
+
+publication_case_profiles <-
+  tracts_supplementary %>%
+  inner_join(
+    publication_case_lookup,
+    by = "geoid",
+    relationship = "one-to-one"
+  ) %>%
+  select(
+    geoid,
+    case_label,
+    case_theme,
+    boroname,
+    ctlabel,
+    ntaname,
+    population,
+    median_income,
+    median_earningsE,
+    monthly_net_earnings,
+    pct_no_vehicle,
+    hvi_score,
+    environmental_disadvantage,
+    tract_surface_temp_mean_f,
+    nearest_rail_station,
+    nearest_rail_entrance_miles,
+    nearest_commuter_station,
+    nearest_commuter_mode,
+    nearest_commuter_station_miles,
+    nearest_expanded_rail_miles,
+    combined_accessibility_category,
+    newly_covered_by_commuter_rail,
+    cumulative_disadvantage_score,
+    cumulative_disadvantage_shared,
+    cumulative_disadvantage_expanded_solo,
+    cumulative_disadvantage_expanded_shared,
+    monthly_residual_after_transit_solo,
+    monthly_residual_after_transit_shared
+  ) %>%
+  mutate(
+    geographic_distance_reduction =
+      nearest_rail_entrance_miles -
+      nearest_expanded_rail_miles,
+    
+    geographic_distance_reduction_pct =
+      if_else(
+        nearest_rail_entrance_miles > 0,
+        geographic_distance_reduction /
+          nearest_rail_entrance_miles * 100,
+        NA_real_
+      )
+  )
+
+publication_case_profiles %>%
+  print(n = Inf, width = Inf)
+
+# Prepare detailed case study financial scenarios
+
+publication_case_financial <-
+  fare_adjusted_citywide %>%
+  inner_join(
+    publication_case_lookup,
+    by = "geoid",
+    relationship = "many-to-one"
+  ) %>%
+  select(
+    geoid,
+    case_label,
+    case_theme,
+    boroname,
+    ctlabel,
+    ntaname,
+    population,
+    housing,
+    scenario_id,
+    scenario,
+    newly_covered_by_commuter_rail,
+    fare_adjustment_applied,
+    nearest_rail_entrance_miles,
+    nearest_commuter_station,
+    nearest_commuter_mode,
+    nearest_commuter_station_miles,
+    nearest_expanded_rail_miles,
+    monthly_net_earnings,
+    original_monthly_residual,
+    fare_adjusted_monthly_transportation_cost,
+    fare_adjusted_additional_transportation_cost,
+    fare_adjusted_monthly_residual,
+    fare_adjusted_potential_monthly_savings,
+    fare_adjusted_potential_annual_savings,
+    fare_adjusted_savings_rate_pct,
+    fare_adjusted_monthly_budget_shortfall,
+    fare_adjusted_annual_savings_loss,
+    fare_adjusted_resilience_category,
+    fare_adjusted_income_balance,
+    fare_adjusted_income_5pct,
+    fare_adjusted_income_10pct,
+    fare_adjusted_income_20pct,
+    original_score,
+    expanded_score,
+    fare_adjusted_score,
+    geographic_benefit_offset,
+    net_score_improvement
+  ) %>%
+  mutate(
+    scenario_interpretation = case_when(
+      scenario_id == "S0" ~
+        "Original subway expenditure baseline",
+      
+      fare_adjustment_applied ~
+        "Commuter rail fare scenario applied",
+      
+      TRUE ~
+        "Original subway expenditure retained"
+    )
+  ) %>%
+  left_join(
+    publication_scenarios,
+    by = "scenario_id",
+    relationship = "many-to-one"
+  ) %>%
+  arrange(
+    case_label,
+    housing,
+    display_order
+  )
+
+dim(publication_case_financial)
+
+# Prepare concise case study comparisons
+
+publication_case_comparison <-
+  publication_case_financial %>%
+  filter(
+    scenario_id %in% c("S0", "S3", "S6")
+  ) %>%
+  select(
+    geoid,
+    case_label,
+    case_theme,
+    housing,
+    scenario_id,
+    newly_covered_by_commuter_rail,
+    monthly_net_earnings,
+    fare_adjusted_monthly_transportation_cost,
+    fare_adjusted_monthly_residual,
+    fare_adjusted_potential_annual_savings,
+    fare_adjusted_savings_rate_pct,
+    fare_adjusted_income_10pct,
+    fare_adjusted_score
+  ) %>%
+  pivot_wider(
+    names_from = scenario_id,
+    values_from = c(
+      fare_adjusted_monthly_transportation_cost,
+      fare_adjusted_monthly_residual,
+      fare_adjusted_potential_annual_savings,
+      fare_adjusted_savings_rate_pct,
+      fare_adjusted_income_10pct,
+      fare_adjusted_score
+    ),
+    names_glue = "{.value}_{scenario_id}"
+  )
+
+publication_case_comparison %>%
+  print(n = Inf, width = Inf)
+
+# Identify additional case study candidates
+
+publication_offset_candidates <-
+  fare_adjusted_newly_covered %>%
+  filter(
+    housing == "Solo housing",
+    scenario_id == "S6",
+    geographic_benefit_offset
+  ) %>%
+  select(
+    geoid,
+    boroname,
+    ctlabel,
+    ntaname,
+    population,
+    nearest_commuter_station,
+    nearest_commuter_mode,
+    monthly_net_earnings,
+    original_monthly_residual,
+    fare_adjusted_monthly_residual,
+    fare_adjusted_monthly_budget_shortfall,
+    fare_adjusted_income_10pct,
+    original_score,
+    expanded_score,
+    fare_adjusted_score
+  ) %>%
+  arrange(
+    desc(fare_adjusted_monthly_budget_shortfall)
+  )
+
+publication_offset_candidates %>%
+  print(n = Inf, width = Inf)
+
+# Identify balanced but financially vulnerable tracts
+
+publication_vulnerable_candidates <-
+  fare_adjusted_newly_covered %>%
+  filter(
+    scenario_id == "S6",
+    fare_adjusted_monthly_residual >= 0,
+    fare_adjusted_savings_rate_pct < 10
+  ) %>%
+  select(
+    geoid,
+    boroname,
+    ctlabel,
+    ntaname,
+    population,
+    housing,
+    nearest_commuter_station,
+    monthly_net_earnings,
+    fare_adjusted_monthly_residual,
+    fare_adjusted_potential_annual_savings,
+    fare_adjusted_savings_rate_pct,
+    fare_adjusted_income_10pct,
+    fare_adjusted_resilience_category
+  ) %>%
+  arrange(
+    housing,
+    fare_adjusted_savings_rate_pct
+  )
+
+publication_vulnerable_candidates %>%
+  print(n = Inf, width = Inf)
+
+# Prepare headline statistics
+
+publication_headline_accessibility <-
+  publication_network_comparison %>%
+  select(
+    total_tracts,
+    original_covered_tracts,
+    expanded_covered_tracts,
+    original_uncovered_tracts,
+    expanded_uncovered_tracts,
+    newly_covered_tracts,
+    newly_covered_population,
+    original_coverage_pct,
+    expanded_coverage_pct,
+    coverage_improvement_pp,
+    uncovered_tract_reduction_pct
+  ) %>%
+  pivot_longer(
+    cols = everything(),
+    names_to = "indicator",
+    values_to = "value"
+  ) %>%
+  mutate(
+    topic = "Geographic accessibility",
+    housing = "Not applicable",
+    scenario_id = "Not applicable",
+    
+    unit = case_when(
+      indicator == "newly_covered_population" ~
+        "Residents in classified tracts",
+      
+      str_ends(indicator, "_pct") ~
+        "Percent",
+      
+      str_ends(indicator, "_pp") ~
+        "Percentage points",
+      
+      TRUE ~ "Census tracts"
+    )
+  )
+
+publication_headline_disadvantage <-
+  publication_disadvantage_comparison %>%
+  filter(scenario_id == "S0") %>%
+  filter(model != "Fare-adjusted network") %>%
+  select(
+    housing,
+    model,
+    complete_tracts,
+    score_3,
+    score_3_pct,
+    at_least_two,
+    at_least_two_pct,
+    population_score_3
+  ) %>%
+  pivot_longer(
+    cols = c(
+      complete_tracts,
+      score_3,
+      score_3_pct,
+      at_least_two,
+      at_least_two_pct,
+      population_score_3
+    ),
+    names_to = "indicator",
+    values_to = "value"
+  ) %>%
+  mutate(
+    topic = "Cumulative disadvantage",
+    scenario_id = "S0",
+    
+    indicator =
+      paste(model, indicator, sep = ": "),
+    
+    unit = case_when(
+      str_ends(indicator, "_pct") ~
+        "Percent",
+      
+      str_ends(indicator, "population_score_3") ~
+        "Residents in classified tracts",
+      
+      TRUE ~ "Census tracts"
+    )
+  ) %>%
+  select(-model)
+
+publication_headline_commuter <-
+  publication_commuter_summary %>%
+  filter(scenario_id %in% c("S0", "S3", "S5", "S6")) %>%
+  select(
+    housing,
+    scenario_id,
+    valid_budget_tracts,
+    financial_deficit_tracts,
+    financial_deficit_pct,
+    newly_deficit_tracts,
+    median_monthly_residual,
+    median_annual_savings,
+    median_savings_rate_pct,
+    median_income_10pct,
+    below_10pct,
+    geographic_benefits_offset,
+    geographic_benefits_offset_pct,
+    population_benefits_offset,
+    population_benefits_offset_pct
+  ) %>%
+  pivot_longer(
+    cols = -c(housing, scenario_id),
+    names_to = "indicator",
+    values_to = "value"
+  ) %>%
+  mutate(
+    topic = "Commuter rail affordability",
+    
+    unit = case_when(
+      indicator == "population_benefits_offset" ~
+        "Residents in classified tracts",
+      
+      indicator %in% c(
+        "median_monthly_residual",
+        "median_income_10pct"
+      ) ~ "2024 USD per month",
+      
+      indicator == "median_annual_savings" ~
+        "Annualized 2024 USD",
+      
+      str_ends(indicator, "_pct") |
+        indicator == "below_10pct" ~
+        "Percent",
+      
+      TRUE ~ "Census tracts"
+    )
+  )
+
+publication_headline_financial <-
+  publication_citywide_financial %>%
+  filter(scenario_id == "S0") %>%
+  select(
+    housing,
+    scenario_id,
+    census_tracts,
+    financial_deficit_tracts,
+    financial_deficit_pct,
+    below_5pct,
+    below_10pct,
+    below_20pct,
+    median_monthly_residual,
+    median_monthly_savings,
+    median_savings_rate_pct,
+    median_income_10pct
+  ) %>%
+  pivot_longer(
+    cols = -c(housing, scenario_id),
+    names_to = "indicator",
+    values_to = "value"
+  ) %>%
+  mutate(
+    topic = "Citywide financial resilience",
+    
+    unit = case_when(
+      indicator %in% c(
+        "median_monthly_residual",
+        "median_monthly_savings",
+        "median_income_10pct"
+      ) ~ "2024 USD per month",
+      
+      str_ends(indicator, "_pct") |
+        indicator %in% c(
+          "below_5pct",
+          "below_10pct",
+          "below_20pct"
+        ) ~ "Percent",
+      
+      TRUE ~ "Census tracts"
+    )
+  )
+
+# Combine headline statistics
+
+publication_headline_statistics <-
+  bind_rows(
+    publication_headline_accessibility,
+    publication_headline_disadvantage,
+    publication_headline_commuter,
+    publication_headline_financial
+  ) %>%
+  select(
+    topic,
+    indicator,
+    housing,
+    scenario_id,
+    value,
+    unit
+  ) %>%
+  arrange(
+    topic,
+    indicator,
+    housing,
+    scenario_id
+  )
+
+publication_headline_statistics %>%
+  print(n = Inf, width = Inf)
+
+# Prepare headline statistics with display labels
+
+publication_headline_display <-
+  publication_headline_statistics %>%
+  mutate(
+    display_value = case_when(
+      unit == "Percent" ~
+        sprintf("%.1f%%", value),
+      
+      unit == "Percentage points" ~
+        sprintf("%.2f pp", value),
+      
+      unit %in% c(
+        "2024 USD per month",
+        "Annualized 2024 USD"
+      ) ~
+        scales::dollar(
+          value,
+          accuracy = 1
+        ),
+      
+      TRUE ~
+        scales::comma(
+          value,
+          accuracy = 1
+        )
+    )
+  )
+
+publication_headline_display %>%
+  print(n = Inf, width = Inf)
+
+# Prepare publication methodology notes
+
+publication_methodology <- tribble(
+  ~topic, ~interpretation,
+  
+  "Geographic accessibility",
+  "Straight-line distance from census tract representative points to rail access locations.",
+  
+  "Original rail network",
+  "NYC Subway and Staten Island Railway entry-permitted entrance records.",
+  
+  "Expanded rail network",
+  "Original rail entrances plus eligible LIRR and Metro-North station locations.",
+  
+  "Accessibility threshold",
+  "Half-mile proximity threshold; not actual walking distance.",
+  
+  "Newly covered tracts",
+  "Tracts beyond half a mile from the original network but within half a mile of commuter rail.",
+  
+  "Financial model",
+  "Illustrative single-adult budget using tract median personal earnings and modeled essential expenditures.",
+  
+  "Solo housing",
+  "Single adult paying the full tract median gross rent.",
+  
+  "Shared housing",
+  "Single adult paying half the tract median gross rent.",
+  
+  "Transportation expenditure",
+  "Illustrative 2024 fare scenarios based on 44 monthly one-way trips.",
+  
+  "Monthly rail pass",
+  "Modeled commuter rail monthly pass to the assumed destination fare zone.",
+  
+  "Fare adjustment",
+  "Commuter rail costs applied only to the 77 newly covered census tracts.",
+  
+  "Subway baseline",
+  "Original subway expenditure retained as a counterfactual comparison.",
+  
+  "Potential savings",
+  "Positive residual income after modeled essential expenditure; not observed savings.",
+  
+  "Financial resilience",
+  "Researcher-defined potential savings thresholds of 5%, 10% and 20% of net earnings.",
+  
+  "Additional income",
+  "Additional after-tax income needed to meet a financial target with expenditures held constant.",
+  
+  "Environmental disadvantage",
+  "Reliable assignment of Heat Vulnerability Index scores four or five.",
+  
+  "Surface temperature",
+  "Tract-average raster-derived surface temperature for September 2, 2023; not personal heat exposure.",
+  
+  "Cumulative disadvantage",
+  "Unweighted count of environmental, geographic and financial disadvantage indicators.",
+  
+  "Geographic benefit offset",
+  "New modeled financial disadvantage counterbalances a reduction in geographic disadvantage.",
+  
+  "Population",
+  "Residents living in classified census tracts; not counts of individually affected residents.",
+  
+  "Case studies",
+  "Purposively selected examples illustrating different analytical outcomes; not representative samples.",
+  
+  "Missing data",
+  "Missing financial or environmental indicators remain missing rather than being classified as zero.",
+  
+  "Annualized expenditure",
+  "Monthly modeled costs multiplied by twelve; not observed annual expenditure.",
+  
+  "Historical fare verification",
+  "Historical commuter rail fare assumptions require independent verification before publication.",
+  
+  "Environmental quality limitation",
+  "Published NTA environmental attributes were withheld where geographic attribution could not be established."
+)
+
+publication_methodology %>%
+  print(n = Inf, width = Inf)
+
+# Validate publication summaries
+
+publication_validation <- tibble(
+  accessibility_tracts =
+    sum(
+      publication_accessibility_summary$census_tracts
+    ),
+  
+  accessibility_population =
+    sum(
+      publication_accessibility_summary$population
+    ),
+  
+  original_covered_tracts =
+    publication_network_comparison$
+    original_covered_tracts,
+  
+  expanded_covered_tracts =
+    publication_network_comparison$
+    expanded_covered_tracts,
+  
+  newly_covered_tracts =
+    publication_network_comparison$
+    newly_covered_tracts,
+  
+  newly_covered_population =
+    publication_network_comparison$
+    newly_covered_population,
+  
+  borough_accessibility_records =
+    nrow(publication_borough_accessibility),
+  
+  disadvantage_comparison_records =
+    nrow(publication_disadvantage_comparison),
+  
+  disadvantage_chart_records =
+    nrow(publication_disadvantage_chart),
+  
+  railroad_affordability_records =
+    nrow(publication_railroad_affordability),
+  
+  borough_affordability_records =
+    nrow(publication_borough_affordability),
+  
+  commuter_summary_records =
+    nrow(publication_commuter_summary),
+  
+  resilience_chart_records =
+    nrow(publication_resilience_chart),
+  
+  income_chart_records =
+    nrow(publication_income_chart),
+  
+  offset_chart_records =
+    nrow(publication_offset_chart),
+  
+  citywide_financial_records =
+    nrow(publication_citywide_financial),
+  
+  selected_case_studies =
+    nrow(publication_case_lookup),
+  
+  case_profile_records =
+    nrow(publication_case_profiles),
+  
+  case_financial_records =
+    nrow(publication_case_financial),
+  
+  case_comparison_records =
+    nrow(publication_case_comparison),
+  
+  offset_candidate_tracts =
+    nrow(publication_offset_candidates),
+  
+  headline_statistics =
+    nrow(publication_headline_statistics),
+  
+  missing_headline_values =
+    sum(
+      is.na(publication_headline_statistics$value)
+    ),
+  
+  duplicate_case_profiles =
+    sum(
+      duplicated(publication_case_profiles$geoid)
+    ),
+  
+  duplicate_case_financial_records =
+    sum(
+      duplicated(
+        publication_case_financial %>%
+          select(
+            geoid,
+            housing,
+            scenario_id
+          )
+      )
+    )
+)
+
+publication_validation %>%
+  print(width = Inf)
+
+# Validate disadvantage distributions
+
+publication_distribution_validation <-
+  publication_disadvantage_comparison %>%
+  mutate(
+    score_count_match =
+      score_0 + score_1 + score_2 + score_3 ==
+      complete_tracts,
+    
+    total_count_match =
+      complete_tracts + incomplete_tracts ==
+      total_tracts,
+    
+    population_match =
+      total_population == 8483844
+  ) %>%
+  select(
+    housing,
+    scenario_id,
+    model,
+    score_count_match,
+    total_count_match,
+    population_match
+  )
+
+publication_distribution_validation %>%
+  count(
+    score_count_match,
+    total_count_match,
+    population_match
+  )
+
+# Validate railroad summary against combined results
+
+publication_railroad_validation <-
+  publication_railroad_affordability %>%
+  group_by(
+    housing,
+    scenario_id
+  ) %>%
+  summarise(
+    railroad_tracts =
+      sum(total_tracts),
+    
+    railroad_valid_budgets =
+      sum(valid_budget_tracts),
+    
+    railroad_deficit_tracts =
+      sum(financial_deficit_tracts),
+    
+    railroad_offset_tracts =
+      sum(geographic_benefits_offset),
+    
+    railroad_offset_population =
+      sum(population_benefits_offset),
+    
+    .groups = "drop"
+  ) %>%
+  left_join(
+    publication_commuter_summary %>%
+      select(
+        housing,
+        scenario_id,
+        total_tracts,
+        valid_budget_tracts,
+        financial_deficit_tracts,
+        geographic_benefits_offset,
+        population_benefits_offset
+      ),
+    by = c("housing", "scenario_id"),
+    relationship = "one-to-one"
+  ) %>%
+  mutate(
+    tract_count_match =
+      railroad_tracts == total_tracts,
+    
+    budget_count_match =
+      railroad_valid_budgets == valid_budget_tracts,
+    
+    deficit_count_match =
+      railroad_deficit_tracts ==
+      financial_deficit_tracts,
+    
+    offset_count_match =
+      railroad_offset_tracts ==
+      geographic_benefits_offset,
+    
+    offset_population_match =
+      railroad_offset_population ==
+      population_benefits_offset
+  )
+
+publication_railroad_validation %>%
+  print(n = Inf, width = Inf)
+
+# Validate case study fare adjustments
+
+publication_case_validation <-
+  publication_case_financial %>%
+  group_by(
+    geoid,
+    case_label,
+    housing
+  ) %>%
+  summarise(
+    scenario_records = n(),
+    
+    applied_fare_scenarios =
+      sum(fare_adjustment_applied),
+    
+    newly_covered =
+      first(newly_covered_by_commuter_rail),
+    
+    baseline_residual_difference =
+      max(
+        abs(
+          fare_adjusted_monthly_residual[
+            scenario_id == "S0"
+          ] -
+            original_monthly_residual[
+              scenario_id == "S0"
+            ]
+        )
+      ),
+    
+    .groups = "drop"
+  ) %>%
+  mutate(
+    scenario_count_match =
+      scenario_records == 7,
+    
+    fare_application_match =
+      applied_fare_scenarios ==
+      if_else(newly_covered, 6L, 0L),
+    
+    baseline_match =
+      baseline_residual_difference < 0.01
+  )
+
+publication_case_validation %>%
+  print(n = Inf, width = Inf)
+
+# Complete final publication validation
+
+stopifnot(
+  publication_validation$accessibility_tracts ==
+    2325,
+  
+  publication_validation$accessibility_population ==
+    8483844,
+  
+  publication_validation$original_covered_tracts ==
+    1547,
+  
+  publication_validation$expanded_covered_tracts ==
+    1624,
+  
+  publication_validation$newly_covered_tracts ==
+    77,
+  
+  publication_validation$newly_covered_population ==
+    232367,
+  
+  nrow(publication_borough_accessibility) == 5,
+  
+  nrow(publication_disadvantage_comparison) == 42,
+  
+  nrow(publication_disadvantage_chart) == 64,
+  
+  nrow(publication_railroad_affordability) == 28,
+  
+  nrow(publication_borough_affordability) == 28,
+  
+  nrow(publication_commuter_summary) == 14,
+  
+  nrow(publication_resilience_chart) == 56,
+  
+  nrow(publication_income_chart) == 56,
+  
+  nrow(publication_offset_chart) == 14,
+  
+  nrow(publication_citywide_financial) == 6,
+  
+  nrow(publication_case_profiles) ==
+    nrow(publication_case_lookup),
+  
+  nrow(publication_case_financial) ==
+    nrow(publication_case_lookup) * 14,
+  
+  nrow(publication_case_comparison) ==
+    nrow(publication_case_lookup) * 2,
+  
+  nrow(publication_offset_candidates) == 12,
+  
+  publication_validation$missing_headline_values == 0,
+  
+  publication_validation$duplicate_case_profiles == 0,
+  
+  publication_validation$
+    duplicate_case_financial_records == 0,
+  
+  all(
+    publication_commuter_summary$total_tracts == 77
+  ),
+  
+  all(
+    publication_commuter_summary$valid_budget_tracts == 76
+  ),
+  
+  all(
+    publication_commuter_summary$complete_score_tracts == 76
+  ),
+  
+  all(
+    publication_commuter_summary$population_complete ==
+      231922
+  ),
+  
+  all(
+    publication_distribution_validation$score_count_match
+  ),
+  
+  all(
+    publication_distribution_validation$total_count_match
+  ),
+  
+  all(
+    publication_distribution_validation$population_match
+  ),
+  
+  all(
+    publication_railroad_validation$tract_count_match
+  ),
+  
+  all(
+    publication_railroad_validation$budget_count_match
+  ),
+  
+  all(
+    publication_railroad_validation$deficit_count_match
+  ),
+  
+  all(
+    publication_railroad_validation$offset_count_match
+  ),
+  
+  all(
+    publication_railroad_validation$offset_population_match
+  ),
+  
+  all(
+    publication_case_validation$scenario_count_match
+  ),
+  
+  all(
+    publication_case_validation$fare_application_match
+  ),
+  
+  all(
+    publication_case_validation$baseline_match
+  )
+)
+
+message("All publication summary checks passed.")
+
+# Export publication accessibility summaries
+
+write_csv(
+  publication_accessibility_summary,
+  "data_processed/nyc_publication_accessibility_summary.csv"
+)
+
+write_csv(
+  publication_network_comparison,
+  "data_processed/nyc_publication_network_comparison.csv"
+)
+
+write_csv(
+  publication_borough_accessibility,
+  "data_processed/nyc_publication_borough_accessibility.csv"
+)
+
+# Export cumulative disadvantage summaries
+
+write_csv(
+  publication_disadvantage_comparison,
+  "data_processed/nyc_publication_disadvantage_comparison.csv"
+)
+
+write_csv(
+  publication_disadvantage_chart,
+  "data_processed/nyc_publication_disadvantage_chart.csv"
+)
+
+# Export commuter rail affordability summaries
+
+write_csv(
+  publication_railroad_affordability,
+  "data_processed/nyc_publication_railroad_affordability.csv"
+)
+
+write_csv(
+  publication_borough_affordability,
+  "data_processed/nyc_publication_borough_affordability.csv"
+)
+
+write_csv(
+  publication_commuter_summary,
+  "data_processed/nyc_publication_commuter_summary.csv"
+)
+
+# Export chart-ready financial datasets
+
+write_csv(
+  publication_resilience_chart,
+  "data_processed/nyc_publication_resilience_chart.csv"
+)
+
+write_csv(
+  publication_income_chart,
+  "data_processed/nyc_publication_income_chart.csv"
+)
+
+write_csv(
+  publication_offset_chart,
+  "data_processed/nyc_publication_offset_chart.csv"
+)
+
+write_csv(
+  publication_citywide_financial,
+  "data_processed/nyc_publication_citywide_financial.csv"
+)
+
+# Export environmental summary
+
+write_csv(
+  publication_environmental_accessibility,
+  "data_processed/nyc_publication_environmental_accessibility.csv"
+)
+
+# Export case study datasets
+
+write_csv(
+  publication_case_lookup,
+  "data_processed/nyc_publication_case_lookup.csv"
+)
+
+write_csv(
+  publication_case_profiles,
+  "data_processed/nyc_publication_case_profiles.csv",
+  na = ""
+)
+
+write_csv(
+  publication_case_financial,
+  "data_processed/nyc_publication_case_financial.csv",
+  na = ""
+)
+
+write_csv(
+  publication_case_comparison,
+  "data_processed/nyc_publication_case_comparison.csv",
+  na = ""
+)
+
+write_csv(
+  publication_offset_candidates,
+  "data_processed/nyc_publication_offset_candidates.csv",
+  na = ""
+)
+
+write_csv(
+  publication_vulnerable_candidates,
+  "data_processed/nyc_publication_vulnerable_candidates.csv",
+  na = ""
+)
+
+# Export headline statistics
+
+write_csv(
+  publication_headline_statistics,
+  "data_processed/nyc_publication_headline_statistics.csv"
+)
+
+write_csv(
+  publication_headline_display,
+  "data_processed/nyc_publication_headline_display.csv"
+)
+
+# Export publication methodology and validation
+
+write_csv(
+  publication_methodology,
+  "documentation/publication_methodology.csv"
+)
+
+write_csv(
+  publication_validation,
+  "documentation/publication_validation.csv"
+)
+
+write_csv(
+  publication_distribution_validation,
+  "documentation/publication_distribution_validation.csv"
+)
+
+write_csv(
+  publication_railroad_validation,
+  "documentation/publication_railroad_validation.csv"
+)
+
+write_csv(
+  publication_case_validation,
+  "documentation/publication_case_validation.csv"
+)
+
+message("Final publication summaries and case studies completed.")
+
+# 10. Final validation and spatial exports -------------------
+
+# Prepare output directories
+
+dir.create(
+  "data_processed",
+  showWarnings = FALSE
+)
+
+dir.create(
+  "documentation",
+  showWarnings = FALSE
+)
+
+
+# 10.1. Validate analytical inputs ---------------------------
+
+stopifnot(
+  nrow(tracts_supplementary) == 2325,
+  n_distinct(tracts_supplementary$geoid) == 2325,
+  sum(tracts_supplementary$population) == 8483844,
+  nrow(fare_adjusted_citywide) == 32550,
+  nrow(fare_adjusted_newly_covered) == 1078
+)
+
+final_input_validation <-
+  fare_adjusted_citywide %>%
+  group_by(housing, scenario_id) %>%
+  summarise(
+    census_tracts = n(),
+    unique_tracts = n_distinct(geoid),
+    complete_scores =
+      sum(!is.na(fare_adjusted_score)),
+    missing_scores =
+      sum(is.na(fare_adjusted_score)),
+    total_population = sum(population),
+    .groups = "drop"
+  )
+
+print(
+  final_input_validation,
+  n = Inf,
+  width = Inf
+)
+
+stopifnot(
+  nrow(final_input_validation) == 14,
+  all(final_input_validation$census_tracts == 2325),
+  all(final_input_validation$unique_tracts == 2325),
+  all(final_input_validation$complete_scores == 2154),
+  all(final_input_validation$missing_scores == 171),
+  all(final_input_validation$total_population == 8483844)
+)
+
+message("Final analytical input validation passed.")
+
+
+# 10.2. Prepare final long-format dataset --------------------
+
+commuter_affordability_final_long <-
+  fare_adjusted_newly_covered %>%
+  arrange(
+    geoid,
+    housing,
+    scenario_id
+  )
+
+dim(commuter_affordability_final_long)
+
+final_long_key_check <-
+  commuter_affordability_final_long %>%
+  count(
+    geoid,
+    housing,
+    scenario_id
+  ) %>%
+  filter(n != 1)
+
+stopifnot(
+  nrow(commuter_affordability_final_long) == 1078,
+  n_distinct(
+    commuter_affordability_final_long$geoid
+  ) == 77,
+  nrow(final_long_key_check) == 0
+)
+
+
+# 10.3. Prepare wide-format financial indicators --------------
+
+commuter_affordability_wide <-
+  commuter_affordability_final_long %>%
+  transmute(
+    geoid,
+    
+    housing = recode(
+      housing,
+      "Solo housing" = "solo",
+      "Shared housing" = "shared"
+    ),
+    
+    scenario_id = str_to_lower(scenario_id),
+    
+    transport_cost =
+      fare_adjusted_monthly_transportation_cost,
+    
+    additional_cost =
+      fare_adjusted_additional_transportation_cost,
+    
+    residual =
+      fare_adjusted_monthly_residual,
+    
+    monthly_savings =
+      fare_adjusted_potential_monthly_savings,
+    
+    annual_savings =
+      fare_adjusted_potential_annual_savings,
+    
+    annual_savings_loss =
+      fare_adjusted_annual_savings_loss,
+    
+    savings_rate =
+      fare_adjusted_savings_rate_pct,
+    
+    financial_deficit =
+      fare_adjusted_financial_disadvantage,
+    
+    newly_deficit =
+      newly_in_financial_deficit,
+    
+    meets_5pct =
+      fare_adjusted_meets_5pct,
+    
+    meets_10pct =
+      fare_adjusted_meets_10pct,
+    
+    meets_20pct =
+      fare_adjusted_meets_20pct,
+    
+    income_balance =
+      fare_adjusted_income_balance,
+    
+    income_5pct =
+      fare_adjusted_income_5pct,
+    
+    income_10pct =
+      fare_adjusted_income_10pct,
+    
+    income_20pct =
+      fare_adjusted_income_20pct,
+    
+    benefit_offset =
+      geographic_benefit_offset
+  ) %>%
+  pivot_wider(
+    id_cols = geoid,
+    names_from = c(housing, scenario_id),
+    values_from = c(
+      transport_cost,
+      additional_cost,
+      residual,
+      monthly_savings,
+      annual_savings,
+      annual_savings_loss,
+      savings_rate,
+      financial_deficit,
+      newly_deficit,
+      meets_5pct,
+      meets_10pct,
+      meets_20pct,
+      income_balance,
+      income_5pct,
+      income_10pct,
+      income_20pct,
+      benefit_offset
+    ),
+    names_glue =
+      "commuter_{.value}_{housing}_{scenario_id}"
+  ) %>%
+  arrange(geoid)
+
+dim(commuter_affordability_wide)
+
+stopifnot(
+  nrow(commuter_affordability_wide) == 77,
+  n_distinct(
+    commuter_affordability_wide$geoid
+  ) == 77,
+  ncol(commuter_affordability_wide) == 239
+)
+
+commuter_affordability_wide %>%
+  select(
+    geoid,
+    commuter_residual_solo_s0,
+    commuter_residual_solo_s3,
+    commuter_residual_solo_s6,
+    commuter_savings_rate_solo_s0,
+    commuter_savings_rate_solo_s3,
+    commuter_savings_rate_solo_s6
+  ) %>%
+  print(n = 10, width = Inf)
+
+
+# 10.4. Prepare citywide fare-adjusted scores ----------------
+
+fare_adjusted_scores_wide <-
+  fare_adjusted_citywide %>%
+  transmute(
+    geoid,
+    
+    housing = recode(
+      housing,
+      "Solo housing" = "solo",
+      "Shared housing" = "shared"
+    ),
+    
+    scenario_id = str_to_lower(scenario_id),
+    
+    score = fare_adjusted_score
+  ) %>%
+  pivot_wider(
+    id_cols = geoid,
+    names_from = c(housing, scenario_id),
+    values_from = score,
+    names_glue =
+      "fare_adjusted_score_{housing}_{scenario_id}"
+  ) %>%
+  arrange(geoid)
+
+dim(fare_adjusted_scores_wide)
+
+stopifnot(
+  nrow(fare_adjusted_scores_wide) == 2325,
+  ncol(fare_adjusted_scores_wide) == 15,
+  n_distinct(fare_adjusted_scores_wide$geoid) == 2325
+)
+
+
+# 10.5. Integrate final tract-level indicators ----------------
+
+tracts_affordability_final <-
+  tracts_supplementary %>%
+  left_join(
+    commuter_affordability_wide,
+    by = "geoid",
+    relationship = "one-to-one"
+  ) %>%
+  left_join(
+    fare_adjusted_scores_wide,
+    by = "geoid",
+    relationship = "one-to-one"
+  ) %>%
+  mutate(
+    commuter_affordability_applicable =
+      newly_covered_by_commuter_rail,
+    
+    commuter_budget_available = case_when(
+      !commuter_affordability_applicable ~ NA,
+      
+      is.na(commuter_residual_solo_s0) ~ FALSE,
+      
+      TRUE ~ TRUE
+    ),
+    
+    commuter_analysis_status = case_when(
+      !commuter_affordability_applicable ~
+        "Outside commuter-only analysis",
+      
+      !commuter_budget_available ~
+        "Missing financial data",
+      
+      TRUE ~
+        "Commuter affordability evaluated"
+    ),
+    
+    commuter_geographic_improvement =
+      nearest_rail_entrance_miles -
+      nearest_expanded_rail_miles,
+    
+    commuter_score_change_solo_s3 =
+      cumulative_disadvantage_score -
+      fare_adjusted_score_solo_s3,
+    
+    commuter_score_change_solo_s6 =
+      cumulative_disadvantage_score -
+      fare_adjusted_score_solo_s6,
+    
+    commuter_score_change_shared_s3 =
+      cumulative_disadvantage_shared -
+      fare_adjusted_score_shared_s3,
+    
+    commuter_score_change_shared_s6 =
+      cumulative_disadvantage_shared -
+      fare_adjusted_score_shared_s6
+  )
+
+dim(tracts_affordability_final)
+
+tracts_affordability_final %>%
+  count(commuter_analysis_status) %>%
+  print(n = Inf)
+
+stopifnot(
+  nrow(tracts_affordability_final) == 2325,
+  n_distinct(tracts_affordability_final$geoid) == 2325,
+  sum(tracts_affordability_final$population) == 8483844,
+  
+  sum(
+    tracts_affordability_final$
+      commuter_affordability_applicable
+  ) == 77,
+  
+  sum(
+    tracts_affordability_final$
+      commuter_budget_available,
+    na.rm = TRUE
+  ) == 76
+)
+
+
+# 10.6. Validate preservation of original indicators ---------
+
+original_indicator_check <-
+  tibble(
+    indicator = names(tracts_supplementary)
+  ) %>%
+  mutate(
+    unchanged = map_lgl(
+      indicator,
+      ~ identical(
+        tracts_supplementary[[.x]],
+        tracts_affordability_final[[.x]]
+      )
+    )
+  )
+
+original_indicator_check %>%
+  count(unchanged)
+
+stopifnot(
+  all(original_indicator_check$unchanged)
+)
+
+message("All original indicators remain unchanged.")
+
+
+# Validate baseline and expanded scores
+
+final_score_validation <-
+  tracts_affordability_final %>%
+  summarise(
+    solo_baseline_matches =
+      isTRUE(
+        all.equal(
+          fare_adjusted_score_solo_s0,
+          cumulative_disadvantage_expanded_solo
+        )
+      ),
+    
+    shared_baseline_matches =
+      isTRUE(
+        all.equal(
+          fare_adjusted_score_shared_s0,
+          cumulative_disadvantage_expanded_shared
+        )
+      ),
+    
+    original_solo_score_3 =
+      sum(
+        cumulative_disadvantage_score == 3,
+        na.rm = TRUE
+      ),
+    
+    expanded_solo_score_3 =
+      sum(
+        cumulative_disadvantage_expanded_solo == 3,
+        na.rm = TRUE
+      ),
+    
+    fare_adjusted_solo_s3_score_3 =
+      sum(
+        fare_adjusted_score_solo_s3 == 3,
+        na.rm = TRUE
+      ),
+    
+    fare_adjusted_solo_s6_score_3 =
+      sum(
+        fare_adjusted_score_solo_s6 == 3,
+        na.rm = TRUE
+      )
+  )
+
+print(
+  final_score_validation,
+  width = Inf
+)
+
+stopifnot(
+  final_score_validation$solo_baseline_matches,
+  final_score_validation$shared_baseline_matches,
+  final_score_validation$original_solo_score_3 == 156,
+  final_score_validation$expanded_solo_score_3 == 132,
+  final_score_validation$fare_adjusted_solo_s3_score_3 == 132,
+  final_score_validation$fare_adjusted_solo_s6_score_3 == 132
+)
+
+
+# Validate scenario scope
+
+final_scope_validation <-
+  tracts_affordability_final %>%
+  filter(!commuter_affordability_applicable) %>%
+  summarise(
+    outside_scope_tracts = n(),
+    
+    unexpected_commuter_budgets =
+      sum(!is.na(commuter_residual_solo_s3)),
+    
+    unexpected_solo_score_changes =
+      sum(
+        fare_adjusted_score_solo_s6 !=
+          cumulative_disadvantage_expanded_solo,
+        na.rm = TRUE
+      ),
+    
+    unexpected_shared_score_changes =
+      sum(
+        fare_adjusted_score_shared_s6 !=
+          cumulative_disadvantage_expanded_shared,
+        na.rm = TRUE
+      )
+  )
+
+print(
+  final_scope_validation,
+  width = Inf
+)
+
+stopifnot(
+  final_scope_validation$outside_scope_tracts == 2248,
+  final_scope_validation$unexpected_commuter_budgets == 0,
+  final_scope_validation$unexpected_solo_score_changes == 0,
+  final_scope_validation$unexpected_shared_score_changes == 0
+)
+
+
+# 10.7. Import supplementary spatial datasets ----------------
+
+supplementary_gpkg <-
+  "data_processed/nyc_subway_equity_supplementary.gpkg"
+
+final_affordability_gpkg <-
+  "data_processed/nyc_subway_equity_affordability.gpkg"
+
+supplementary_layers <-
+  st_layers(supplementary_gpkg)
+
+print(supplementary_layers)
+
+tracts_supplementary_spatial <-
+  st_read(
+    supplementary_gpkg,
+    layer = "census_tracts_supplementary",
+    quiet = TRUE
+  ) %>%
+  mutate(
+    geoid = as.character(geoid)
+  )
+
+stopifnot(
+  nrow(tracts_supplementary_spatial) == 2325,
+  n_distinct(tracts_supplementary_spatial$geoid) == 2325,
+  st_crs(tracts_supplementary_spatial)$epsg == 2263,
+  all(st_is_valid(tracts_supplementary_spatial)),
+  !any(st_is_empty(tracts_supplementary_spatial)),
+  setequal(
+    tracts_supplementary_spatial$geoid,
+    tracts_affordability_final$geoid
+  )
+)
+
+
+# 10.8. Integrate final spatial indicators -------------------
+
+tracts_affordability_spatial <-
+  tracts_supplementary_spatial %>%
+  select(geoid) %>%
+  left_join(
+    tracts_affordability_final,
+    by = "geoid",
+    relationship = "one-to-one"
+  )
+
+commuter_only_spatial <-
+  tracts_affordability_spatial %>%
+  filter(commuter_affordability_applicable)
+
+commuter_offset_solo_s3_spatial <-
+  commuter_only_spatial %>%
+  filter(
+    commuter_benefit_offset_solo_s3 %in% TRUE
+  )
+
+commuter_offset_solo_s6_spatial <-
+  commuter_only_spatial %>%
+  filter(
+    commuter_benefit_offset_solo_s6 %in% TRUE
+  )
+
+commuter_offset_shared_s6_spatial <-
+  commuter_only_spatial %>%
+  filter(
+    commuter_benefit_offset_shared_s6 %in% TRUE
+  )
+
+dim(tracts_affordability_spatial)
+dim(commuter_only_spatial)
+dim(commuter_offset_solo_s3_spatial)
+dim(commuter_offset_solo_s6_spatial)
+dim(commuter_offset_shared_s6_spatial)
+
+stopifnot(
+  nrow(tracts_affordability_spatial) == 2325,
+  nrow(commuter_only_spatial) == 77,
+  nrow(commuter_offset_solo_s3_spatial) == 7,
+  nrow(commuter_offset_solo_s6_spatial) == 12,
+  nrow(commuter_offset_shared_s6_spatial) == 5,
+  all(st_is_valid(tracts_affordability_spatial)),
+  !any(st_is_empty(tracts_affordability_spatial))
+)
+
+
+# 10.9. Prepare final GeoPackage layers -----------------------
+
+final_spatial_layers <- list(
+  census_tracts_affordability =
+    tracts_affordability_spatial,
+  
+  commuter_only_tracts =
+    commuter_only_spatial,
+  
+  commuter_offset_solo_s3 =
+    commuter_offset_solo_s3_spatial,
+  
+  commuter_offset_solo_s6 =
+    commuter_offset_solo_s6_spatial,
+  
+  commuter_offset_shared_s6 =
+    commuter_offset_shared_s6_spatial
+)
+
+reference_layer_names <- c(
+  "rail_entrances",
+  "commuter_rail_stations",
+  "commuter_rail_eligible_stations",
+  "commuter_rail_branches",
+  "expanded_rail_access_points",
+  "tract_representative_points"
+)
+
+reference_spatial_layers <-
+  set_names(reference_layer_names) %>%
+  map(
+    ~ st_read(
+      supplementary_gpkg,
+      layer = .x,
+      quiet = TRUE
+    )
+  )
+
+final_spatial_layers <-
+  c(
+    final_spatial_layers,
+    reference_spatial_layers
+  )
+
+length(final_spatial_layers)
+
+final_spatial_layer_inventory <-
+  imap_dfr(
+    final_spatial_layers,
+    function(data, layer_name) {
+      
+      tibble(
+        layer = layer_name,
+        features = nrow(data),
+        attribute_fields = ncol(data) - 1,
+        epsg = st_crs(data)$epsg,
+        valid_geometries =
+          sum(st_is_valid(data) %in% TRUE),
+        empty_geometries =
+          sum(st_is_empty(data)),
+        geometry_type = paste(
+          unique(
+            as.character(
+              st_geometry_type(data)
+            )
+          ),
+          collapse = ", "
+        )
+      )
+    }
+  )
+
+print(
+  final_spatial_layer_inventory,
+  n = Inf,
+  width = Inf
+)
+
+stopifnot(
+  nrow(final_spatial_layer_inventory) == 11,
+  all(final_spatial_layer_inventory$epsg == 2263),
+  
+  all(
+    final_spatial_layer_inventory$features ==
+      final_spatial_layer_inventory$valid_geometries
+  ),
+  
+  all(
+    final_spatial_layer_inventory$empty_geometries == 0
+  )
+)
+
+
+# 10.10. Prepare compact Datawrapper dataset -----------------
+
+commuter_affordability_map <-
+  tracts_affordability_final %>%
+  transmute(
+    datawrapper_id = str_sub(geoid, 3),
+    geoid,
+    borough = boroname,
+    census_tract = as.character(ctlabel),
+    neighborhood = ntaname,
+    population,
+    
+    monthly_net_earnings,
+    
+    environmental_disadvantage,
+    geographic_disadvantage,
+    expanded_geographic_disadvantage,
+    
+    original_rail_distance =
+      nearest_rail_entrance_miles,
+    
+    nearest_rail_station,
+    
+    nearest_commuter_station,
+    nearest_commuter_mode,
+    nearest_commuter_zone,
+    
+    commuter_rail_distance =
+      nearest_commuter_station_miles,
+    
+    expanded_rail_distance =
+      nearest_expanded_rail_miles,
+    
+    combined_accessibility_category,
+    
+    commuter_affordability_applicable,
+    commuter_budget_available,
+    commuter_analysis_status,
+    
+    surface_temperature_f =
+      tract_surface_temp_mean_f,
+    
+    air_temperature_f =
+      tract_air_temp_mean_f,
+    
+    original_score_solo =
+      cumulative_disadvantage_score,
+    
+    original_score_shared =
+      cumulative_disadvantage_shared,
+    
+    expanded_score_solo =
+      cumulative_disadvantage_expanded_solo,
+    
+    expanded_score_shared =
+      cumulative_disadvantage_expanded_shared,
+    
+    fare_adjusted_score_solo_s3,
+    fare_adjusted_score_solo_s6,
+    fare_adjusted_score_shared_s3,
+    fare_adjusted_score_shared_s6,
+    
+    baseline_residual_solo =
+      monthly_residual_after_transit_solo,
+    
+    baseline_residual_shared =
+      monthly_residual_after_transit_shared,
+    
+    monthly_pass_cost =
+      commuter_transport_cost_solo_s3,
+    
+    monthly_pass_subway_cost =
+      commuter_transport_cost_solo_s6,
+    
+    pass_residual_solo =
+      commuter_residual_solo_s3,
+    
+    pass_residual_shared =
+      commuter_residual_shared_s3,
+    
+    pass_subway_residual_solo =
+      commuter_residual_solo_s6,
+    
+    pass_subway_residual_shared =
+      commuter_residual_shared_s6,
+    
+    baseline_savings_rate_solo =
+      commuter_savings_rate_solo_s0,
+    
+    baseline_savings_rate_shared =
+      commuter_savings_rate_shared_s0,
+    
+    pass_savings_rate_solo =
+      commuter_savings_rate_solo_s3,
+    
+    pass_savings_rate_shared =
+      commuter_savings_rate_shared_s3,
+    
+    pass_subway_savings_rate_solo =
+      commuter_savings_rate_solo_s6,
+    
+    pass_subway_savings_rate_shared =
+      commuter_savings_rate_shared_s6,
+    
+    pass_annual_savings_solo =
+      commuter_annual_savings_solo_s3,
+    
+    pass_annual_savings_shared =
+      commuter_annual_savings_shared_s3,
+    
+    pass_subway_annual_savings_solo =
+      commuter_annual_savings_solo_s6,
+    
+    pass_subway_annual_savings_shared =
+      commuter_annual_savings_shared_s6,
+    
+    pass_income_10pct_solo =
+      commuter_income_10pct_solo_s3,
+    
+    pass_income_10pct_shared =
+      commuter_income_10pct_shared_s3,
+    
+    pass_subway_income_10pct_solo =
+      commuter_income_10pct_solo_s6,
+    
+    pass_subway_income_10pct_shared =
+      commuter_income_10pct_shared_s6,
+    
+    pass_benefit_offset_solo =
+      commuter_benefit_offset_solo_s3,
+    
+    pass_subway_benefit_offset_solo =
+      commuter_benefit_offset_solo_s6,
+    
+    pass_subway_benefit_offset_shared =
+      commuter_benefit_offset_shared_s6
+  ) %>%
+  mutate(
+    across(
+      where(is.numeric),
+      ~ round(.x, 3)
+    )
+  )
+
+dim(commuter_affordability_map)
+
+stopifnot(
+  nrow(commuter_affordability_map) == 2325,
+  n_distinct(
+    commuter_affordability_map$datawrapper_id
+  ) == 2325,
+  
+  all(
+    nchar(
+      commuter_affordability_map$datawrapper_id
+    ) == 9
+  ),
+  
+  sum(commuter_affordability_map$population) == 8483844
+)
+
+
+# 10.11. Export final analytical datasets --------------------
+
+final_csv_datasets <- list(
+  nyc_tract_affordability_final =
+    tracts_affordability_final,
+  
+  nyc_commuter_affordability_wide =
+    commuter_affordability_wide,
+  
+  nyc_commuter_affordability_final_long =
+    commuter_affordability_final_long,
+  
+  nyc_fare_adjusted_scores_wide =
+    fare_adjusted_scores_wide,
+  
+  nyc_fare_adjusted_citywide_final =
+    fare_adjusted_citywide,
+  
+  nyc_commuter_affordability_map =
+    commuter_affordability_map
+)
+
+iwalk(
+  final_csv_datasets,
+  function(data, dataset_name) {
+    
+    write_csv(
+      data,
+      file.path(
+        "data_processed",
+        paste0(dataset_name, ".csv")
+      ),
+      na = ""
+    )
+  }
+)
+
+message("Final analytical CSV exports completed.")
+
+
+# 10.12. Export final GeoPackage -----------------------------
+
+# Replace only the new affordability GeoPackage
+
+if (file.exists(final_affordability_gpkg)) {
+  
+  stopifnot(
+    file.remove(final_affordability_gpkg)
+  )
+}
+
+iwalk(
+  final_spatial_layers,
+  function(data, layer_name) {
+    
+    st_write(
+      data,
+      final_affordability_gpkg,
+      layer = layer_name,
+      quiet = TRUE
+    )
+  }
+)
+
+st_layers(final_affordability_gpkg)
+
+message("Final affordability GeoPackage exported.")
+
+
+# 10.13. Reimport and validate CSV exports --------------------
+
+# Preserve geographic identifiers and text fields
+
+reimport_final_csv <- function(data, dataset_name) {
+  
+  character_fields <-
+    names(data)[
+      map_lgl(
+        data,
+        ~ is.character(.x) | is.factor(.x)
+      )
+    ]
+  
+  column_specification <-
+    cols(.default = col_guess())
+  
+  column_specification$cols <-
+    set_names(character_fields) %>%
+    map(~ col_character())
+  
+  read_csv(
+    file.path(
+      "data_processed",
+      paste0(dataset_name, ".csv")
+    ),
+    col_types = column_specification,
+    guess_max = nrow(data),
+    show_col_types = FALSE
+  )
+}
+
+final_csv_reimported <-
+  imap(
+    final_csv_datasets,
+    reimport_final_csv
+  )
+
+final_csv_validation <-
+  imap_dfr(
+    final_csv_reimported,
+    function(data, dataset_name) {
+      
+      original <- final_csv_datasets[[dataset_name]]
+      
+      tibble(
+        dataset = dataset_name,
+        expected_rows = nrow(original),
+        actual_rows = nrow(data),
+        expected_columns = ncol(original),
+        actual_columns = ncol(data),
+        
+        column_names_match =
+          identical(
+            names(original),
+            names(data)
+          ),
+        
+        geoid_matches =
+          identical(
+            original$geoid,
+            data$geoid
+          ),
+        
+        parsing_problems =
+          nrow(problems(data))
+      )
+    }
+  )
+
+print(
+  final_csv_validation,
+  n = Inf,
+  width = Inf
+)
+
+stopifnot(
+  all(
+    final_csv_validation$expected_rows ==
+      final_csv_validation$actual_rows
+  ),
+  
+  all(
+    final_csv_validation$expected_columns ==
+      final_csv_validation$actual_columns
+  ),
+  
+  all(final_csv_validation$column_names_match),
+  all(final_csv_validation$geoid_matches),
+  all(final_csv_validation$parsing_problems == 0)
+)
+
+
+# 10.14. Validate exported analytical values -----------------
+
+compare_export_values <- function(original, exported) {
+  
+  if (is.factor(original)) {
+    original <- as.character(original)
+  }
+  
+  if (is.factor(exported)) {
+    exported <- as.character(exported)
+  }
+  
+  if (!identical(is.na(original), is.na(exported))) {
+    return(FALSE)
+  }
+  
+  if (all(is.na(original))) {
+    return(TRUE)
+  }
+  
+  if (is.numeric(original)) {
+    
+    return(
+      isTRUE(
+        all.equal(
+          as.numeric(original),
+          as.numeric(exported),
+          tolerance = 1e-8,
+          check.attributes = FALSE
+        )
+      )
+    )
+  }
+  
+  identical(
+    as.character(original),
+    as.character(exported)
+  )
+}
+
+final_csv_field_validation <-
+  imap_dfr(
+    final_csv_datasets,
+    function(original, dataset_name) {
+      
+      exported <-
+        final_csv_reimported[[dataset_name]]
+      
+      tibble(
+        dataset = dataset_name,
+        field = names(original)
+      ) %>%
+        mutate(
+          values_match = map_lgl(
+            field,
+            ~ compare_export_values(
+              original[[.x]],
+              exported[[.x]]
+            )
+          )
+        )
+    }
+  )
+
+final_csv_field_validation %>%
+  count(
+    dataset,
+    values_match
+  ) %>%
+  print(n = Inf)
+
+final_csv_field_validation %>%
+  filter(!values_match) %>%
+  print(n = Inf)
+
+stopifnot(
+  all(final_csv_field_validation$values_match)
+)
+
+message("All exported CSV field values validated.")
+
+
+# 10.15. Reimport and validate GeoPackage ---------------------
+
+final_gpkg_reimported <-
+  set_names(names(final_spatial_layers)) %>%
+  map(
+    ~ st_read(
+      final_affordability_gpkg,
+      layer = .x,
+      quiet = TRUE
+    )
+  )
+
+final_gpkg_validation <-
+  imap_dfr(
+    final_gpkg_reimported,
+    function(data, layer_name) {
+      
+      original <-
+        final_spatial_layers[[layer_name]]
+      
+      tibble(
+        layer = layer_name,
+        expected_features = nrow(original),
+        actual_features = nrow(data),
+        expected_columns = ncol(original),
+        actual_columns = ncol(data),
+        epsg = st_crs(data)$epsg,
+        
+        crs_matches =
+          st_crs(original) == st_crs(data),
+        
+        valid_geometries =
+          sum(st_is_valid(data) %in% TRUE),
+        
+        empty_geometries =
+          sum(st_is_empty(data))
+      )
+    }
+  )
+
+print(
+  final_gpkg_validation,
+  n = Inf,
+  width = Inf
+)
+
+stopifnot(
+  nrow(final_gpkg_validation) == 11,
+  
+  all(
+    final_gpkg_validation$expected_features ==
+      final_gpkg_validation$actual_features
+  ),
+  
+  all(
+    final_gpkg_validation$expected_columns ==
+      final_gpkg_validation$actual_columns
+  ),
+  
+  all(final_gpkg_validation$epsg == 2263),
+  all(final_gpkg_validation$crs_matches),
+  
+  all(
+    final_gpkg_validation$actual_features ==
+      final_gpkg_validation$valid_geometries
+  ),
+  
+  all(final_gpkg_validation$empty_geometries == 0)
+)
+
+
+# 10.16. Compare CSV and spatial attributes ------------------
+
+final_tract_csv_check <-
+  final_csv_reimported$
+  nyc_tract_affordability_final %>%
+  arrange(geoid)
+
+final_tract_gpkg_check <-
+  final_gpkg_reimported$
+  census_tracts_affordability %>%
+  st_drop_geometry() %>%
+  arrange(geoid)
+
+stopifnot(
+  identical(
+    final_tract_csv_check$geoid,
+    final_tract_gpkg_check$geoid
+  )
+)
+
+final_spatial_field_validation <-
+  tibble(
+    field = names(final_tract_csv_check)
+  ) %>%
+  mutate(
+    values_match = map_lgl(
+      field,
+      ~ compare_export_values(
+        final_tract_csv_check[[.x]],
+        final_tract_gpkg_check[[.x]]
+      )
+    )
+  )
+
+final_spatial_field_validation %>%
+  count(values_match)
+
+final_spatial_field_validation %>%
+  filter(!values_match) %>%
+  print(n = Inf)
+
+stopifnot(
+  all(final_spatial_field_validation$values_match)
+)
+
+message("CSV and GeoPackage attributes match.")
+
+
+# 10.17. Validate Datawrapper export -------------------------
+
+datawrapper_final_path <-
+  "data_processed/nyc_commuter_affordability_map.csv"
+
+datawrapper_final_check <-
+  final_csv_reimported$
+  nyc_commuter_affordability_map
+
+datawrapper_export_validation <-
+  tibble(
+    census_tracts =
+      nrow(datawrapper_final_check),
+    
+    unique_ids =
+      n_distinct(
+        datawrapper_final_check$datawrapper_id
+      ),
+    
+    columns =
+      ncol(datawrapper_final_check),
+    
+    total_population =
+      sum(datawrapper_final_check$population),
+    
+    file_size_bytes =
+      file.size(datawrapper_final_path),
+    
+    file_size_mb =
+      file.size(datawrapper_final_path) / 1000000,
+    
+    below_2mb_limit =
+      file.size(datawrapper_final_path) < 2000000,
+    
+    valid_id_length =
+      all(
+        nchar(
+          datawrapper_final_check$datawrapper_id
+        ) == 9
+      ),
+    
+    parsing_problems =
+      nrow(problems(datawrapper_final_check))
+  )
+
+print(
+  datawrapper_export_validation,
+  width = Inf
+)
+
+stopifnot(
+  datawrapper_export_validation$census_tracts == 2325,
+  datawrapper_export_validation$unique_ids == 2325,
+  datawrapper_export_validation$total_population == 8483844,
+  datawrapper_export_validation$below_2mb_limit,
+  datawrapper_export_validation$valid_id_length,
+  datawrapper_export_validation$parsing_problems == 0
+)
+
+
+# 10.18. Prepare final validation summary --------------------
+
+commuter_affordability_final_validation <-
+  tibble(
+    validation = c(
+      "Citywide census tracts",
+      "Unique citywide GEOIDs",
+      "Citywide population",
+      "Citywide scenario records",
+      "Commuter-only census tracts",
+      "Commuter scenario records",
+      "Commuter tracts with financial data",
+      "Original indicators changed",
+      "Unexpected budgets outside analysis scope",
+      "Original solo score 3",
+      "Expanded solo score 3",
+      "Monthly pass solo benefit offsets",
+      "Pass and subway solo benefit offsets",
+      "Pass and subway shared benefit offsets",
+      "CSV datasets exported",
+      "GeoPackage layers exported",
+      "CSV parsing problems",
+      "CSV field mismatches",
+      "Spatial attribute mismatches",
+      "Invalid spatial geometries",
+      "Empty spatial geometries",
+      "Datawrapper unique identifiers",
+      "Datawrapper below 2 MB"
+    ),
+    
+    expected = c(
+      2325,
+      2325,
+      8483844,
+      32550,
+      77,
+      1078,
+      76,
+      0,
+      0,
+      156,
+      132,
+      7,
+      12,
+      5,
+      6,
+      11,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2325,
+      1
+    ),
+    
+    actual = c(
+      nrow(tracts_affordability_final),
+      
+      n_distinct(
+        tracts_affordability_final$geoid
+      ),
+      
+      sum(
+        tracts_affordability_final$population
+      ),
+      
+      nrow(fare_adjusted_citywide),
+      
+      nrow(commuter_only_spatial),
+      
+      nrow(commuter_affordability_final_long),
+      
+      sum(
+        tracts_affordability_final$
+          commuter_budget_available,
+        na.rm = TRUE
+      ),
+      
+      sum(!original_indicator_check$unchanged),
+      
+      final_scope_validation$
+        unexpected_commuter_budgets,
+      
+      final_score_validation$
+        original_solo_score_3,
+      
+      final_score_validation$
+        expanded_solo_score_3,
+      
+      nrow(commuter_offset_solo_s3_spatial),
+      
+      nrow(commuter_offset_solo_s6_spatial),
+      
+      nrow(commuter_offset_shared_s6_spatial),
+      
+      nrow(final_csv_validation),
+      
+      nrow(final_gpkg_validation),
+      
+      sum(final_csv_validation$parsing_problems),
+      
+      sum(!final_csv_field_validation$values_match),
+      
+      sum(!final_spatial_field_validation$values_match),
+      
+      sum(
+        final_gpkg_validation$actual_features -
+          final_gpkg_validation$valid_geometries
+      ),
+      
+      sum(final_gpkg_validation$empty_geometries),
+      
+      datawrapper_export_validation$unique_ids,
+      
+      as.integer(
+        datawrapper_export_validation$below_2mb_limit
+      )
+    )
+  ) %>%
+  mutate(
+    passed = expected == actual,
+    
+    status = if_else(
+      passed,
+      "Passed",
+      "Failed"
+    )
+  )
+
+print(
+  commuter_affordability_final_validation,
+  n = Inf,
+  width = Inf
+)
+
+stopifnot(
+  all(commuter_affordability_final_validation$passed)
+)
+
+
+# 10.19. Prepare dataset inventory ---------------------------
+
+final_csv_inventory <-
+  imap_dfr(
+    final_csv_datasets,
+    function(data, dataset_name) {
+      
+      path <- file.path(
+        "data_processed",
+        paste0(dataset_name, ".csv")
+      )
+      
+      tibble(
+        dataset = dataset_name,
+        file_path = path,
+        format = "CSV",
+        rows = nrow(data),
+        columns = ncol(data),
+        spatial_layers = NA_integer_,
+        file_size_mb =
+          file.size(path) / 1000000,
+        file_exists = file.exists(path)
+      )
+    }
+  )
+
+final_gpkg_inventory <-
+  tibble(
+    dataset = "nyc_subway_equity_affordability",
+    file_path = final_affordability_gpkg,
+    format = "GeoPackage",
+    rows = nrow(tracts_affordability_spatial),
+    columns = ncol(tracts_affordability_spatial),
+    spatial_layers = length(final_spatial_layers),
+    
+    file_size_mb =
+      file.size(final_affordability_gpkg) / 1000000,
+    
+    file_exists =
+      file.exists(final_affordability_gpkg)
+  )
+
+commuter_affordability_final_inventory <-
+  bind_rows(
+    final_csv_inventory,
+    final_gpkg_inventory
+  )
+
+print(
+  commuter_affordability_final_inventory,
+  n = Inf,
+  width = Inf
+)
+
+stopifnot(
+  all(
+    commuter_affordability_final_inventory$file_exists
+  )
+)
+
+
+# 10.20. Export final documentation tables -------------------
+
+final_documentation_tables <- list(
+  commuter_affordability_final_validation =
+    commuter_affordability_final_validation,
+  
+  commuter_affordability_final_inventory =
+    commuter_affordability_final_inventory,
+  
+  commuter_affordability_input_validation =
+    final_input_validation,
+  
+  commuter_affordability_original_indicator_check =
+    original_indicator_check,
+  
+  commuter_affordability_score_validation =
+    final_score_validation,
+  
+  commuter_affordability_scope_validation =
+    final_scope_validation,
+  
+  commuter_affordability_spatial_layer_inventory =
+    final_spatial_layer_inventory,
+  
+  commuter_affordability_csv_validation =
+    final_csv_validation,
+  
+  commuter_affordability_csv_field_validation =
+    final_csv_field_validation,
+  
+  commuter_affordability_gpkg_validation =
+    final_gpkg_validation,
+  
+  commuter_affordability_spatial_field_validation =
+    final_spatial_field_validation,
+  
+  commuter_affordability_datawrapper_validation =
+    datawrapper_export_validation
+)
+
+iwalk(
+  final_documentation_tables,
+  function(data, dataset_name) {
+    
+    write_csv(
+      data,
+      file.path(
+        "documentation",
+        paste0(dataset_name, ".csv")
+      ),
+      na = ""
+    )
+  }
+)
+
+
+# 10.21. Export methodological documentation -----------------
+
+commuter_methodology <- c(
+  "# Commuter Rail Affordability Methodology",
+  "",
+  "## Project",
+  "",
+  "Mind the Gap: Mapping Cumulative Urban Disadvantage in New York City",
+  "",
+  "Author: Manfred Yuen",
+  "",
+  "NYU Wagner - URPL 1620",
+  "",
+  "## 1. Analytical purpose",
+  "",
+  paste(
+    "This supplementary analysis evaluates whether",
+    "commuter rail proximity can reduce geographic",
+    "disadvantage and whether additional transportation",
+    "costs can offset those geographic improvements."
+  ),
+  "",
+  paste(
+    "The original cumulative disadvantage model",
+    "is preserved without modification."
+  ),
+  "",
+  "## 2. Geographic accessibility",
+  "",
+  paste(
+    "The original rail network includes NYC Subway",
+    "and Staten Island Railway entrances."
+  ),
+  "",
+  paste(
+    "The expanded network additionally includes",
+    "eligible Long Island Rail Road and",
+    "Metro-North Railroad station locations."
+  ),
+  "",
+  paste(
+    "Accessibility is measured using straight-line",
+    "distance from census tract representative points",
+    "in EPSG:2263."
+  ),
+  "",
+  paste(
+    "A half-mile threshold defines geographic",
+    "proximity. This is not a pedestrian network",
+    "distance or an observed travel time."
+  ),
+  "",
+  paste(
+    "Commuter rail station locations and subway",
+    "entrances are different types of access points."
+  ),
+  "",
+  "## 3. Geographic findings",
+  "",
+  "- Total census tracts: 2,325.",
+  "- Original network coverage: 1,547 tracts.",
+  "- Expanded network coverage: 1,624 tracts.",
+  "- Newly covered tracts: 77.",
+  "- Population living in newly covered tracts: 232,367.",
+  "- Newly covered Bronx tracts: 14.",
+  "- Newly covered Queens tracts: 63.",
+  "- Remaining geographically disadvantaged tracts: 701.",
+  "",
+  "## 4. Transportation scenarios",
+  "",
+  "| ID | Scenario |",
+  "|---|---|",
+  "| S0 | Subway baseline |",
+  "| S1 | Off-peak commuter rail tickets |",
+  "| S2 | Peak commuter rail tickets |",
+  "| S3 | Monthly commuter rail pass |",
+  "| S4 | Off-peak tickets and subway |",
+  "| S5 | Peak tickets and subway |",
+  "| S6 | Monthly pass and subway |",
+  "",
+  paste(
+    "Transportation scenarios assume 22 commuting",
+    "days and 44 one-way trips per month."
+  ),
+  "",
+  paste(
+    "The subway baseline uses a $2.90 fare",
+    "and a monthly transportation cost of $127.60."
+  ),
+  "",
+  paste(
+    "Commuter rail scenarios use modeled historical",
+    "fare parameters intended to represent 2024",
+    "fare conditions."
+  ),
+  "",
+  paste(
+    "Historical fare tables and station eligibility",
+    "assumptions require independent source verification",
+    "before publication."
+  ),
+  "",
+  paste(
+    "Monthly pass scenarios assume a Zone 1",
+    "destination. Actual trip destinations,",
+    "transfer requirements and fare eligibility vary."
+  ),
+  "",
+  paste(
+    "Annualized transportation costs represent",
+    "12 months of the modeled monthly expenditure,",
+    "rather than observed annual spending."
+  ),
+  "",
+  "## 5. Financial model",
+  "",
+  paste(
+    "The model represents a single adult without",
+    "children using tract-level median personal",
+    "earnings and estimated after-tax income."
+  ),
+  "",
+  paste(
+    "Solo housing assumes the full tract median",
+    "gross rent. Shared housing assumes half",
+    "of that gross rent."
+  ),
+  "",
+  paste(
+    "Non-housing essential expenditure is based",
+    "on the 2024 New York State ALICE single-adult",
+    "budget benchmark."
+  ),
+  "",
+  paste(
+    "Transportation expenditure is replaced",
+    "under each scenario while other modeled",
+    "expenses remain constant."
+  ),
+  "",
+  paste(
+    "Miscellaneous expenditure excludes transportation",
+    "costs from its calculation base, consistent",
+    "with the original financial model."
+  ),
+  "",
+  "Monthly residual income = net earnings - essential expenditure.",
+  "",
+  "Potential monthly savings = max(monthly residual income, 0).",
+  "",
+  "Monthly budget shortfall = max(-monthly residual income, 0).",
+  "",
+  "## 6. Financial resilience",
+  "",
+  paste(
+    "Potential savings are modeled residual resources,",
+    "not observed household savings or actual",
+    "bank account balances."
+  ),
+  "",
+  paste(
+    "Savings thresholds of 5%, 10% and 20%",
+    "of net earnings are researcher-defined",
+    "sensitivity benchmarks."
+  ),
+  "",
+  paste(
+    "They are not official poverty thresholds",
+    "or universal financial adequacy standards."
+  ),
+  "",
+  "Financial resilience categories:",
+  "",
+  "- Financial deficit: negative residual income.",
+  "- Severe financial vulnerability: 0% to below 5%.",
+  "- Limited financial resilience: 5% to below 10%.",
+  "- Moderate financial resilience: 10% to below 20%.",
+  "- Greater financial resilience: at least 20%.",
+  "",
+  "## 7. Additional income requirements",
+  "",
+  paste(
+    "Additional income required to balance",
+    "the budget equals the modeled budget shortfall."
+  ),
+  "",
+  paste(
+    "For a target savings rate t, current net",
+    "earnings Y and current residual income R:"
+  ),
+  "",
+  "Additional net income = max((t * Y - R) / (1 - t), 0).",
+  "",
+  paste(
+    "This calculation treats the target as a",
+    "share of the new net income and assumes",
+    "essential expenditure remains fixed."
+  ),
+  "",
+  paste(
+    "The result represents additional after-tax",
+    "income, not additional gross salary."
+  ),
+  "",
+  "## 8. Fare-adjusted cumulative disadvantage",
+  "",
+  "The original model contains three binary indicators:",
+  "",
+  "- High heat vulnerability.",
+  "- Limited geographic rail proximity.",
+  "- Modeled financial deficit.",
+  "",
+  paste(
+    "The expanded model replaces the original",
+    "geographic indicator with expanded rail",
+    "network proximity."
+  ),
+  "",
+  paste(
+    "The fare-adjusted model additionally replaces",
+    "the financial deficit indicator for the 77",
+    "newly covered commuter-only tracts."
+  ),
+  "",
+  paste(
+    "Financial indicators outside those tracts",
+    "remain at the original subway budget baseline."
+  ),
+  "",
+  paste(
+    "The S0 fare-adjusted scenario is a geographic",
+    "counterfactual retaining subway transportation",
+    "costs. It is not an observed commuter rail journey."
+  ),
+  "",
+  paste(
+    "A geographic benefit is classified as offset",
+    "when removal of geographic disadvantage is",
+    "counterbalanced by a newly created financial",
+    "deficit."
+  ),
+  "",
+  paste(
+    "This describes the binary model outcome,",
+    "not a complete welfare or cost-benefit analysis."
+  ),
+  "",
+  "## 9. Missing data",
+  "",
+  "- Citywide census tracts: 2,325.",
+  "- Complete cumulative disadvantage scores: 2,154.",
+  "- Incomplete cumulative disadvantage scores: 171.",
+  "- Newly covered commuter-only tracts: 77.",
+  "- Commuter-only tracts with financial data: 76.",
+  "",
+  paste(
+    "Missing financial indicators are retained",
+    "as missing values rather than replaced by zero."
+  ),
+  "",
+  paste(
+    "Commuter-specific financial indicators are",
+    "not applicable outside the 77 newly covered",
+    "tracts."
+  ),
+  "",
+  "## 10. Environmental indicators",
+  "",
+  paste(
+    "The original heat vulnerability indicator",
+    "is retained."
+  ),
+  "",
+  paste(
+    "Supplementary surface and air temperature",
+    "indicators are derived directly from raster",
+    "data for September 2, 2023."
+  ),
+  "",
+  paste(
+    "Temperature units are interpreted as Fahrenheit",
+    "based on available metadata and numerical",
+    "cross-validation."
+  ),
+  "",
+  paste(
+    "Published NTA environmental attributes were",
+    "withheld following evidence of geographic",
+    "attribution inconsistencies."
+  ),
+  "",
+  paste(
+    "Temperature measurements represent one",
+    "observation date, not long-term exposure",
+    "or actual pedestrian route conditions."
+  ),
+  "",
+  "## 11. Principal financial findings",
+  "",
+  paste(
+    "Among the 76 newly covered tracts with",
+    "complete financial data, 36 have modeled",
+    "solo-housing deficits under the subway baseline."
+  ),
+  "",
+  paste(
+    "This increases to 43 under a monthly",
+    "commuter rail pass and 48 under a monthly",
+    "pass combined with subway travel."
+  ),
+  "",
+  paste(
+    "Under the combined monthly pass and subway",
+    "scenario, 61 of the 76 tracts cannot retain",
+    "10% of modeled net earnings."
+  ),
+  "",
+  paste(
+    "Twelve newly covered tracts experience",
+    "a financial deficit that offsets their",
+    "geographic improvement in the binary model."
+  ),
+  "",
+  "## 12. Interpretation and limitations",
+  "",
+  paste(
+    "The analysis is descriptive and scenario-based.",
+    "It does not establish causal relationships."
+  ),
+  "",
+  paste(
+    "Tract median earnings and median rents do",
+    "not necessarily describe the same individuals."
+  ),
+  "",
+  paste(
+    "The model does not estimate the number of",
+    "individuals who cannot afford transportation."
+  ),
+  "",
+  paste(
+    "Population figures describe residents living",
+    "in classified census tracts, rather than",
+    "individual exposure or financial hardship."
+  ),
+  "",
+  paste(
+    "Fare discounts, employer transportation benefits,",
+    "tax credits, actual commuting patterns and",
+    "individual expenditure variation are not",
+    "fully represented."
+  ),
+  "",
+  paste(
+    "The analysis does not measure service reliability,",
+    "actual waiting times or complete journey",
+    "accessibility."
+  ),
+  "",
+  "## 13. Reproducibility",
+  "",
+  "Main script: scripts/09_commuter_rail_affordability.R",
+  "",
+  "Primary spatial input:",
+  "",
+  "data_processed/nyc_subway_equity_supplementary.gpkg",
+  "",
+  "Final spatial output:",
+  "",
+  "data_processed/nyc_subway_equity_affordability.gpkg",
+  "",
+  "Final tract-level analytical output:",
+  "",
+  "data_processed/nyc_tract_affordability_final.csv",
+  "",
+  "Final Datawrapper output:",
+  "",
+  "data_processed/nyc_commuter_affordability_map.csv",
+  "",
+  paste(
+    "CSV and GeoPackage exports are reimported",
+    "and validated for record counts, geographic",
+    "identifiers, attribute consistency and",
+    "spatial geometry validity."
+  ),
+  "",
+  paste(
+    "All original supplementary tract indicators",
+    "are checked for preservation."
+  ),
+  "",
+  "## 14. AI assistance",
+  "",
+  paste(
+    "ChatGPT assisted with R code development,",
+    "debugging, validation design and methodological",
+    "documentation."
+  ),
+  "",
+  paste(
+    "The author is responsible for reviewing",
+    "the code, verifying sources, interpreting",
+    "results and ensuring academic compliance."
+  )
+)
+
+writeLines(
+  commuter_methodology,
+  "documentation/commuter_affordability_methodology.md"
+)
+
+
+# 10.22. Export R session information ------------------------
+
+capture.output(
+  sessionInfo(),
+  file =
+    "documentation/commuter_affordability_session_info.txt"
+)
+
+
+# 10.23. Final completion summary ---------------------------
+
+cat(
+  "\n",
+  "==============================================\n",
+  "COMMUTER RAIL AFFORDABILITY ANALYSIS COMPLETED\n",
+  "==============================================\n",
+  "\n",
+  "Citywide census tracts: ",
+  nrow(tracts_affordability_final),
+  "\n",
+  "Total population: ",
+  format(
+    sum(tracts_affordability_final$population),
+    big.mark = ",",
+    scientific = FALSE
+  ),
+  "\n",
+  "Final analytical columns: ",
+  ncol(tracts_affordability_final),
+  "\n",
+  "Newly covered commuter-only tracts: ",
+  nrow(commuter_only_spatial),
+  "\n",
+  "Commuter scenario records: ",
+  nrow(commuter_affordability_final_long),
+  "\n",
+  "Final CSV datasets: ",
+  length(final_csv_datasets),
+  "\n",
+  "Final GeoPackage layers: ",
+  length(final_spatial_layers),
+  "\n",
+  "Datawrapper file size (MB): ",
+  round(
+    datawrapper_export_validation$file_size_mb,
+    3
+  ),
+  "\n",
+  "Validation checks passed: ",
+  sum(commuter_affordability_final_validation$passed),
+  " / ",
+  nrow(commuter_affordability_final_validation),
+  "\n",
+  "Original indicators preserved: ",
+  sum(original_indicator_check$unchanged),
+  "\n",
+  "\n",
+  "Historical fare source verification remains pending.\n",
+  "==============================================\n",
+  sep = ""
+)
+
+message(
+  "All final commuter rail affordability validation checks passed."
+)
+
+message(
+  "Final analytical, spatial and documentation exports completed."
+)

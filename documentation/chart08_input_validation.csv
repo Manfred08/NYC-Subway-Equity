@@ -1,0 +1,5 @@
+dataset,census_tracts,unique_geoids,missing_geoids,matching_geoids
+Analytical,2325,2325,0,TRUE
+Compact,2325,2325,0,TRUE
+Environmental,2325,2325,0,TRUE
+Supplementary,2325,2325,0,TRUE

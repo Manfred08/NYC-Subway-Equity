@@ -1,0 +1,36 @@
+hvi_score,hvi_group,census_tracts,population,indicator,value,indicator_label,dimension,measurement,panel
+1,Lowest,260,1160234,mean_surface_temp_f,92.15600054014958,Mean surface temperature,Environmental exposure,Degrees Fahrenheit,A
+2,Low,348,1427098,mean_surface_temp_f,93.31592063750632,Mean surface temperature,Environmental exposure,Degrees Fahrenheit,A
+3,Moderate,432,1552521,mean_surface_temp_f,94.39631955905759,Mean surface temperature,Environmental exposure,Degrees Fahrenheit,A
+4,High,575,2166085,mean_surface_temp_f,94.71116857760123,Mean surface temperature,Environmental exposure,Degrees Fahrenheit,A
+5,Highest,539,1998127,mean_surface_temp_f,94.81035389415088,Mean surface temperature,Environmental exposure,Degrees Fahrenheit,A
+1,Lowest,260,1160234,mean_air_temp_f,79.89503148837218,Mean air temperature,Environmental exposure,Degrees Fahrenheit,B
+2,Low,348,1427098,mean_air_temp_f,80.44753919023748,Mean air temperature,Environmental exposure,Degrees Fahrenheit,B
+3,Moderate,432,1552521,mean_air_temp_f,81.1807286646011,Mean air temperature,Environmental exposure,Degrees Fahrenheit,B
+4,High,575,2166085,mean_air_temp_f,81.43172809749669,Mean air temperature,Environmental exposure,Degrees Fahrenheit,B
+5,Highest,539,1998127,mean_air_temp_f,81.39681869088525,Mean air temperature,Environmental exposure,Degrees Fahrenheit,B
+1,Lowest,260,1160234,median_annual_earnings,72267.5,Median annual personal earnings,Economic conditions,US dollars per year,C
+2,Low,348,1427098,median_annual_earnings,69303.5,Median annual personal earnings,Economic conditions,US dollars per year,C
+3,Moderate,432,1552521,median_annual_earnings,49209.5,Median annual personal earnings,Economic conditions,US dollars per year,C
+4,High,575,2166085,median_annual_earnings,42200,Median annual personal earnings,Economic conditions,US dollars per year,C
+5,Highest,539,1998127,median_annual_earnings,42885,Median annual personal earnings,Economic conditions,US dollars per year,C
+1,Lowest,260,1160234,geographic_disadvantage_pct,39.23076923076923,Outside subway / SIR coverage,Geographic accessibility,Percentage of census tracts,D
+2,Low,348,1427098,geographic_disadvantage_pct,37.06896551724138,Outside subway / SIR coverage,Geographic accessibility,Percentage of census tracts,D
+3,Moderate,432,1552521,geographic_disadvantage_pct,30.09259259259259,Outside subway / SIR coverage,Geographic accessibility,Percentage of census tracts,D
+4,High,575,2166085,geographic_disadvantage_pct,24.869565217391305,Outside subway / SIR coverage,Geographic accessibility,Percentage of census tracts,D
+5,Highest,539,1998127,geographic_disadvantage_pct,30.426716141001855,Outside subway / SIR coverage,Geographic accessibility,Percentage of census tracts,D
+1,Lowest,260,1160234,median_after_tax_fare_burden_pct,2.8747781351123476,After-tax subway fare burden,Transportation affordability,Percentage of net earnings,E
+2,Low,348,1427098,median_after_tax_fare_burden_pct,2.975772465673799,After-tax subway fare burden,Transportation affordability,Percentage of net earnings,E
+3,Moderate,432,1552521,median_after_tax_fare_burden_pct,4.035350085274279,After-tax subway fare burden,Transportation affordability,Percentage of net earnings,E
+4,High,575,2166085,median_after_tax_fare_burden_pct,4.644795117577746,After-tax subway fare burden,Transportation affordability,Percentage of net earnings,E
+5,Highest,539,1998127,median_after_tax_fare_burden_pct,4.577237153019651,After-tax subway fare burden,Transportation affordability,Percentage of net earnings,E
+1,Lowest,260,1160234,shared_deficit_pct,0.38461538461538464,Modeled budget deficits - shared housing,Financial resilience,Percentage of census tracts,F
+2,Low,348,1427098,shared_deficit_pct,2.2988505747126435,Modeled budget deficits - shared housing,Financial resilience,Percentage of census tracts,F
+3,Moderate,432,1552521,shared_deficit_pct,6.944444444444445,Modeled budget deficits - shared housing,Financial resilience,Percentage of census tracts,F
+4,High,575,2166085,shared_deficit_pct,9.391304347826086,Modeled budget deficits - shared housing,Financial resilience,Percentage of census tracts,F
+5,Highest,539,1998127,shared_deficit_pct,5.75139146567718,Modeled budget deficits - shared housing,Financial resilience,Percentage of census tracts,F
+1,Lowest,260,1160234,solo_deficit_pct,18.846153846153847,Modeled budget deficits - solo housing,Financial resilience,Percentage of census tracts,F
+2,Low,348,1427098,solo_deficit_pct,24.71264367816092,Modeled budget deficits - solo housing,Financial resilience,Percentage of census tracts,F
+3,Moderate,432,1552521,solo_deficit_pct,46.2962962962963,Modeled budget deficits - solo housing,Financial resilience,Percentage of census tracts,F
+4,High,575,2166085,solo_deficit_pct,64.52173913043478,Modeled budget deficits - solo housing,Financial resilience,Percentage of census tracts,F
+5,Highest,539,1998127,solo_deficit_pct,52.13358070500927,Modeled budget deficits - solo housing,Financial resilience,Percentage of census tracts,F

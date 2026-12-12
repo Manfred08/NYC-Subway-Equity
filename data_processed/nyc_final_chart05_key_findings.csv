@@ -1,0 +1,11 @@
+housing,scenario_id,scenario,census_tracts,existing_deficit_tracts,newly_deficit_tracts,scenario_deficit_tracts,total_deficit_rate,deficit_increase_pp,relative_deficit_increase_pct,resilience_decline_tracts,resilience_decline_pct
+Shared housing,S0,Subway baseline,76,8,0,8,10.526315789473685,0,0,0,0
+Shared housing,S2,Peak tickets,76,8,5,13,17.105263157894736,6.578947368421051,62.5,19,25
+Shared housing,S3,Monthly pass,76,8,0,8,10.526315789473685,0,0,8,10.526315789473683
+Shared housing,S5,Peak tickets and subway,76,8,7,15,19.736842105263158,9.210526315789473,87.5,22,28.947368421052634
+Shared housing,S6,Monthly pass and subway,76,8,5,13,17.105263157894736,6.578947368421051,62.5,19,25
+Solo housing,S0,Subway baseline,76,36,0,36,47.36842105263158,0,0,0,0
+Solo housing,S2,Peak tickets,76,36,11,47,61.8421052631579,14.473684210526315,30.555555555555557,29,38.15789473684211
+Solo housing,S3,Monthly pass,76,36,7,43,56.578947368421055,9.210526315789473,19.444444444444443,17,22.36842105263158
+Solo housing,S5,Peak tickets and subway,76,36,18,54,71.05263157894737,23.684210526315788,50,30,39.473684210526315
+Solo housing,S6,Monthly pass and subway,76,36,12,48,63.1578947368421,15.78947368421052,33.333333333333336,30,39.473684210526315

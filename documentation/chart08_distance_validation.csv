@@ -1,0 +1,2 @@
+total_tracts,unique_geoids,missing_original_distances,missing_commuter_distances,missing_expanded_distances,maximum_distance_difference,distance_consistency,no_distance_increase,nonnegative_distances
+2325,2325,0,0,0,0,TRUE,TRUE,TRUE

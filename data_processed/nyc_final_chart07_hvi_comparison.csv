@@ -1,0 +1,8 @@
+indicator,indicator_label,dimension,measurement,hvi_1,hvi_5,absolute_difference,difference_unit,comparison_direction
+mean_surface_temp_f,Mean surface temperature,Environmental exposure,Degrees Fahrenheit,92.15600054014958,94.81035389415088,2.6543533540013016,Degrees Fahrenheit,Higher in HVI 5
+mean_air_temp_f,Mean air temperature,Environmental exposure,Degrees Fahrenheit,79.89503148837218,81.39681869088525,1.5017872025130714,Degrees Fahrenheit,Higher in HVI 5
+median_annual_earnings,Median annual personal earnings,Economic conditions,US dollars per year,72267.5,42885,-29382.5,US dollars per year,Lower in HVI 5
+geographic_disadvantage_pct,Outside subway / SIR coverage,Geographic accessibility,Percentage of census tracts,39.23076923076923,30.426716141001855,-8.804053089767379,Percentage points,Lower in HVI 5
+median_after_tax_fare_burden_pct,After-tax subway fare burden,Transportation affordability,Percentage of net earnings,2.8747781351123476,4.577237153019651,1.7024590179073038,Percentage points,Higher in HVI 5
+shared_deficit_pct,Modeled budget deficits - shared housing,Financial resilience,Percentage of census tracts,0.38461538461538464,5.75139146567718,5.366776081061795,Percentage points,Higher in HVI 5
+solo_deficit_pct,Modeled budget deficits - solo housing,Financial resilience,Percentage of census tracts,18.846153846153847,52.13358070500927,33.287426858855426,Percentage points,Higher in HVI 5

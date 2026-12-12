@@ -1,0 +1,11 @@
+housing_scenario,score,map_category,census_tracts,population,tract_pct,population_pct
+Shared housing,0,0 - No identified disadvantages,649,2784391,27.913978494623656,32.81992219564622
+Shared housing,1,1 - One disadvantage,1118,4222922,48.086021505376344,49.77604491548878
+Shared housing,2,2 - Two disadvantages,373,1249429,16.043010752688172,14.727156699250953
+Shared housing,3,3 - Three disadvantages,14,47323,0.6021505376344086,0.5578013928591803
+Shared housing,,Insufficient data,171,179779,7.354838709677419,2.1190747967548673
+Solo housing,0,0 - No identified disadvantages,467,2038655,20.086021505376344,24.02985014811682
+Solo housing,1,1 - One disadvantage,761,2913385,32.73118279569893,34.34038862572202
+Solo housing,2,2 - Two disadvantages,770,2842298,33.11827956989247,33.502478357687856
+Solo housing,3,3 - Three disadvantages,156,509727,6.709677419354839,6.008208071718434
+Solo housing,,Insufficient data,171,179779,7.354838709677419,2.1190747967548673

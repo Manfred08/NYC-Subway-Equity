@@ -1,0 +1,4 @@
+rail_zone,census_tracts,population,subway_baseline,off_peak_tickets,peak_tickets,monthly_pass,off_peak_with_subway,peak_with_subway,monthly_pass_with_subway
+LIRR Zone 3,62,180663,127.6,220,308,198,347.6,435.6,325.6
+LIRR Zone 4,1,4843,127.6,429,572,253,556.6,699.6,380.6
+Metro-North Zone 2,14,46861,127.6,220,308,180,347.6,435.6,307.6

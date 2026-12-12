@@ -1,0 +1,4 @@
+rail_zone,fare_scenarios,minimum_additional_cost,maximum_additional_cost,valid_additional_cost,positive_additional_cost
+LIRR Zone 3,6,70.4,308,TRUE,TRUE
+LIRR Zone 4,6,125.4,572,TRUE,TRUE
+Metro-North Zone 2,6,52.4,308,TRUE,TRUE

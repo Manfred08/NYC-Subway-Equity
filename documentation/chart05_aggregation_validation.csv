@@ -1,0 +1,15 @@
+housing,scenario_id,scenario,census_tracts,classified_tracts,classified_rate,tract_validation,rate_validation,deficit_validation
+Shared housing,S0,Subway baseline,76,76,100,TRUE,TRUE,TRUE
+Shared housing,S1,Off-peak tickets,76,76,100,TRUE,TRUE,TRUE
+Shared housing,S2,Peak tickets,76,76,100,TRUE,TRUE,TRUE
+Shared housing,S3,Monthly pass,76,76,100,TRUE,TRUE,TRUE
+Shared housing,S4,Off-peak tickets and subway,76,76,100,TRUE,TRUE,TRUE
+Shared housing,S5,Peak tickets and subway,76,76,100,TRUE,TRUE,TRUE
+Shared housing,S6,Monthly pass and subway,76,76,100,TRUE,TRUE,TRUE
+Solo housing,S0,Subway baseline,76,76,100,TRUE,TRUE,TRUE
+Solo housing,S1,Off-peak tickets,76,76,100,TRUE,TRUE,TRUE
+Solo housing,S2,Peak tickets,76,76,100,TRUE,TRUE,TRUE
+Solo housing,S3,Monthly pass,76,76,100,TRUE,TRUE,TRUE
+Solo housing,S4,Off-peak tickets and subway,76,76,100,TRUE,TRUE,TRUE
+Solo housing,S5,Peak tickets and subway,76,76,100,TRUE,TRUE,TRUE
+Solo housing,S6,Monthly pass and subway,76,76,100,TRUE,TRUE,TRUE

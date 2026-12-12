@@ -1,0 +1,4 @@
+rail_zone,fare_scenarios,consistent_tract_count,consistent_population,census_tracts,population
+LIRR Zone 3,7,TRUE,TRUE,62,180663
+LIRR Zone 4,7,TRUE,TRUE,1,4843
+Metro-North Zone 2,7,TRUE,TRUE,14,46861

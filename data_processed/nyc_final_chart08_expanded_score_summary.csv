@@ -1,0 +1,21 @@
+scenario,score,census_tracts,population,tract_pct
+Expanded rail - Shared housing,0,672,2852784,28.903225806451612
+Expanded rail - Shared housing,1,1143,4301433,49.16129032258065
+Expanded rail - Shared housing,2,330,1119150,14.193548387096774
+Expanded rail - Shared housing,3,9,30698,0.3870967741935484
+Expanded rail - Shared housing,,171,179779,7.354838709677419
+Expanded rail - Solo housing,0,481,2079492,20.688172043010752
+Expanded rail - Solo housing,1,785,2986888,33.763440860215056
+Expanded rail - Solo housing,2,756,2804703,32.516129032258064
+Expanded rail - Solo housing,3,132,432982,5.67741935483871
+Expanded rail - Solo housing,,171,179779,7.354838709677419
+Subway/SIR - Shared housing,0,649,2784391,27.913978494623656
+Subway/SIR - Shared housing,1,1118,4222922,48.086021505376344
+Subway/SIR - Shared housing,2,373,1249429,16.043010752688172
+Subway/SIR - Shared housing,3,14,47323,0.6021505376344086
+Subway/SIR - Shared housing,,171,179779,7.354838709677419
+Subway/SIR - Solo housing,0,467,2038655,20.086021505376344
+Subway/SIR - Solo housing,1,761,2913385,32.73118279569893
+Subway/SIR - Solo housing,2,770,2842298,33.11827956989247
+Subway/SIR - Solo housing,3,156,509727,6.709677419354839
+Subway/SIR - Solo housing,,171,179779,7.354838709677419

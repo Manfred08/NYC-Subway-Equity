@@ -1,0 +1,15 @@
+housing,scenario_id,census_tracts,existing_deficit_tracts,newly_deficit_tracts,no_deficit_tracts,total_classified_tracts,total_classified_rate,valid_deficit_count,valid_tract_count,valid_percentage,valid_deficit_increase
+Shared housing,S0,76,8,0,68,76,100,TRUE,TRUE,TRUE,TRUE
+Shared housing,S1,76,8,0,68,76,100,TRUE,TRUE,TRUE,TRUE
+Shared housing,S2,76,8,5,63,76,100,TRUE,TRUE,TRUE,TRUE
+Shared housing,S3,76,8,0,68,76,100,TRUE,TRUE,TRUE,TRUE
+Shared housing,S4,76,8,5,63,76,100,TRUE,TRUE,TRUE,TRUE
+Shared housing,S5,76,8,7,61,76,100,TRUE,TRUE,TRUE,TRUE
+Shared housing,S6,76,8,5,63,76,100,TRUE,TRUE,TRUE,TRUE
+Solo housing,S0,76,36,0,40,76,100,TRUE,TRUE,TRUE,TRUE
+Solo housing,S1,76,36,9,31,76,100,TRUE,TRUE,TRUE,TRUE
+Solo housing,S2,76,36,11,29,76,100,TRUE,TRUE,TRUE,TRUE
+Solo housing,S3,76,36,7,33,76,100,TRUE,TRUE,TRUE,TRUE
+Solo housing,S4,76,36,14,26,76,100,TRUE,TRUE,TRUE,TRUE
+Solo housing,S5,76,36,18,22,76,100,TRUE,TRUE,TRUE,TRUE
+Solo housing,S6,76,36,12,28,76,100,TRUE,TRUE,TRUE,TRUE

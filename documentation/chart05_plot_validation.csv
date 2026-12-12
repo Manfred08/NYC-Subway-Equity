@@ -1,0 +1,13 @@
+scenario_id,scenario_label,fare_zones,observations,unique_plot_positions,minimum_horizontal_spacing,minimum_additional_cost,maximum_additional_cost
+S1,"Off-peak
+tickets",3,3,3,1,92.4,301.4
+S2,"Peak
+tickets",3,3,3,1,180.4,444.4
+S3,"Monthly
+pass",3,3,3,1,52.4,125.4
+S4,"Off-peak tickets
++ subway",3,3,3,1,220,429
+S5,"Peak tickets
++ subway",3,3,3,1,308,572
+S6,"Monthly pass
++ subway",3,3,3,1,180,253

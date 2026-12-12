@@ -1,0 +1,4 @@
+dataset,file_size_bytes,file_size_mb,reduction_pct,upload_ready
+Original,3692404,3.692,0,FALSE
+Lightweight,2334184,2.334,36.8,FALSE
+Compressed,1662433,1.662,55,TRUE

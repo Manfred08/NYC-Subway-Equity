@@ -1,0 +1,6 @@
+score,map_category,map_color,expected_tracts
+0,0 - No identified disadvantages,#F7F7F7,467
+1,1 - One disadvantage,#FDD49E,761
+2,2 - Two disadvantages,#FC8D59,770
+3,3 - Three disadvantages,#B30000,156
+,Insufficient data,#BDBDBD,171
