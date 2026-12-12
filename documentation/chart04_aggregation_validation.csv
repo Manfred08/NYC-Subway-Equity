@@ -1,0 +1,4 @@
+network_field,demographic_groups,weighted_limited_rate,expected_limited_rate,aggregated_group_population,expected_population,aggregated_limited_population,expected_limited_population,aggregated_accessible_population,expected_accessible_population,citywide_share_sum,limited_share_sum,representation_gap_sum
+limited_expanded,8,24.577043142235997,24.577043142235997,8483844,8483844,2085078,2085078,6398766,6398766,100,100,-7.7021722333370235e-16
+limited_rail,8,27.315978464479073,27.315978464479073,8483844,8483844,2317445,2317445,6166399,6166399,100,100,-3.2057689836051395e-15
+limited_subway,8,28.656172838633054,28.656172838633054,8483844,8483844,2431145,2431145,6052699,6052699,100,100,2.1371793224034263e-15

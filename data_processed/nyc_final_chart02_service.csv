@@ -1,0 +1,13 @@
+borough,station_complexes,service_period,departures_per_hour,period_position,frequency_label
+Bronx,68,Morning,21.57843137254902,1,21.6
+Bronx,68,Midday,19.730392156862745,2,19.7
+Bronx,68,Evening,23.220588235294116,3,23.2
+Brooklyn,156,Morning,26.331196581196583,1,26.3
+Brooklyn,156,Midday,22.775641025641026,2,22.8
+Brooklyn,156,Evening,26.55128205128205,3,26.6
+Manhattan,121,Morning,44.6831955922865,1,44.7
+Manhattan,121,Midday,36.98347107438017,2,37.0
+Manhattan,121,Evening,45.366391184573004,3,45.4
+Queens,79,Morning,27.430379746835442,1,27.4
+Queens,79,Midday,20.970464135021096,2,21.0
+Queens,79,Evening,27.18143459915612,3,27.2

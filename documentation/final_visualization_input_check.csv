@@ -1,0 +1,11 @@
+dataset,rows,columns,parsing_problems
+tracts_final,2325,544,0
+commuter_final,1078,69,0
+fare_adjusted_final,32550,69,0
+commuter_wide,77,239,0
+service_frequency,1335,13,0
+station_complexes,445,26,0
+publication_commuter,14,39,0
+publication_resilience,56,8,0
+publication_income,56,7,0
+publication_disadvantage,64,10,0

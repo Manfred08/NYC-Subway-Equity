@@ -1,0 +1,4 @@
+indicator,lowest_earnings_pct,highest_earnings_pct,difference_pp,highest_share_quartile,lowest_share_quartile
+Car-free households,64.37924992939415,59.822991047105845,4.556258882288304,Q1,Q3
+Public transit,52.28149994974288,38.745514908247834,13.535985041495046,Q1,Q4
+Subway,36.6972869242527,32.66558367308314,4.03170325116956,Q1,Q3

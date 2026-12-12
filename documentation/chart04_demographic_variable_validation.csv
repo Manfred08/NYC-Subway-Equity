@@ -1,0 +1,11 @@
+acs_variable,field,demographic_group,assignment_verified
+B03002_003,white_nh,White,TRUE
+B03002_004,black_nh,Black,TRUE
+B03002_005,native_american_nh,"American Indian or
+Alaska Native",TRUE
+B03002_006,asian_nh,Asian,TRUE
+B03002_007,pacific_islander_nh,"Native Hawaiian or
+Pacific Islander",TRUE
+B03002_008,other_race_nh,Other race,TRUE
+B03002_009,multiracial_nh,Two or more races,TRUE
+B03002_012,hispanic,Hispanic or Latino,TRUE

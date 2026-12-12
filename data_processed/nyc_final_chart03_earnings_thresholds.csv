@@ -1,0 +1,5 @@
+earnings_quartile,quartile_label,lower_threshold,upper_threshold,earnings_range
+Q1,Q1 — Lowest earnings,NA,38203,"$38,203 or below"
+Q2,Q2 — Lower-middle earnings,38203,48061.5,"Above $38,203 to $48,061.50"
+Q3,Q3 — Upper-middle earnings,48061.5,64258,"Above $48,061.50 to $64,258"
+Q4,Q4 — Highest earnings,64258,NA,"Above $64,258"

@@ -1,0 +1,4 @@
+network_field,populated_tracts,limited_tracts,citywide_population,limited_population,accessible_population,citywide_limited_rate,rail_network
+limited_expanded,2243,647,8483844,2085078,6398766,24.577043142235997,Expanded MTA rail network
+limited_rail,2243,724,8483844,2317445,6166399,27.315978464479073,Subway and Staten Island Railway
+limited_subway,2243,752,8483844,2431145,6052699,28.656172838633054,NYC Subway only

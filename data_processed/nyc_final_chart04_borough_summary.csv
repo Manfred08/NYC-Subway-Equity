@@ -1,0 +1,151 @@
+borough,network_field,field,demographic_group,total_group_population,limited_group_population,group_limited_rate,rail_network
+Bronx,limited_expanded,asian_nh,Asian,56667,11279,19.904000564702564,Expanded MTA rail network
+Bronx,limited_expanded,black_nh,Black,402798,92543,22.975039598011907,Expanded MTA rail network
+Bronx,limited_expanded,hispanic,Hispanic or Latino,773828,126507,16.34820657820601,Expanded MTA rail network
+Bronx,limited_expanded,multiracial_nh,Two or more races,30687,7403,24.124221983250234,Expanded MTA rail network
+Bronx,limited_expanded,native_american_nh,"American Indian or
+Alaska Native",3758,818,21.766897285790314,Expanded MTA rail network
+Bronx,limited_expanded,other_race_nh,Other race,14029,2717,19.367025447287762,Expanded MTA rail network
+Bronx,limited_expanded,pacific_islander_nh,"Native Hawaiian or
+Pacific Islander",649,0,0,Expanded MTA rail network
+Bronx,limited_expanded,white_nh,White,122363,45247,36.97768116178911,Expanded MTA rail network
+Bronx,limited_rail,asian_nh,Asian,56667,12159,21.456932606278787,Subway and Staten Island Railway
+Bronx,limited_rail,black_nh,Black,402798,103988,25.816414182791377,Subway and Staten Island Railway
+Bronx,limited_rail,hispanic,Hispanic or Latino,773828,148249,19.157874876587563,Subway and Staten Island Railway
+Bronx,limited_rail,multiracial_nh,Two or more races,30687,8613,28.06725975168638,Subway and Staten Island Railway
+Bronx,limited_rail,native_american_nh,"American Indian or
+Alaska Native",3758,1035,27.541245343267697,Subway and Staten Island Railway
+Bronx,limited_rail,other_race_nh,Other race,14029,3090,22.02580369235156,Subway and Staten Island Railway
+Bronx,limited_rail,pacific_islander_nh,"Native Hawaiian or
+Pacific Islander",649,0,0,Subway and Staten Island Railway
+Bronx,limited_rail,white_nh,White,122363,56241,45.96242328154753,Subway and Staten Island Railway
+Bronx,limited_subway,asian_nh,Asian,56667,12159,21.456932606278787,NYC Subway only
+Bronx,limited_subway,black_nh,Black,402798,103988,25.816414182791377,NYC Subway only
+Bronx,limited_subway,hispanic,Hispanic or Latino,773828,148249,19.157874876587563,NYC Subway only
+Bronx,limited_subway,multiracial_nh,Two or more races,30687,8613,28.06725975168638,NYC Subway only
+Bronx,limited_subway,native_american_nh,"American Indian or
+Alaska Native",3758,1035,27.541245343267697,NYC Subway only
+Bronx,limited_subway,other_race_nh,Other race,14029,3090,22.02580369235156,NYC Subway only
+Bronx,limited_subway,pacific_islander_nh,"Native Hawaiian or
+Pacific Islander",649,0,0,NYC Subway only
+Bronx,limited_subway,white_nh,White,122363,56241,45.96242328154753,NYC Subway only
+Brooklyn,limited_expanded,asian_nh,Asian,317730,34162,10.751896264123626,Expanded MTA rail network
+Brooklyn,limited_expanded,black_nh,Black,700850,177972,25.39373617749875,Expanded MTA rail network
+Brooklyn,limited_expanded,hispanic,Hispanic or Latino,498746,43863,8.794656999755386,Expanded MTA rail network
+Brooklyn,limited_expanded,multiracial_nh,Two or more races,130984,22148,16.908935442496794,Expanded MTA rail network
+Brooklyn,limited_expanded,native_american_nh,"American Indian or
+Alaska Native",3407,488,14.323451717053127,Expanded MTA rail network
+Brooklyn,limited_expanded,other_race_nh,Other race,29750,2898,9.741176470588234,Expanded MTA rail network
+Brooklyn,limited_expanded,pacific_islander_nh,"Native Hawaiian or
+Pacific Islander",903,90,9.966777408637874,Expanded MTA rail network
+Brooklyn,limited_expanded,white_nh,White,949210,112701,11.87313660833746,Expanded MTA rail network
+Brooklyn,limited_rail,asian_nh,Asian,317730,34162,10.751896264123626,Subway and Staten Island Railway
+Brooklyn,limited_rail,black_nh,Black,700850,177972,25.39373617749875,Subway and Staten Island Railway
+Brooklyn,limited_rail,hispanic,Hispanic or Latino,498746,43863,8.794656999755386,Subway and Staten Island Railway
+Brooklyn,limited_rail,multiracial_nh,Two or more races,130984,22148,16.908935442496794,Subway and Staten Island Railway
+Brooklyn,limited_rail,native_american_nh,"American Indian or
+Alaska Native",3407,488,14.323451717053127,Subway and Staten Island Railway
+Brooklyn,limited_rail,other_race_nh,Other race,29750,2898,9.741176470588234,Subway and Staten Island Railway
+Brooklyn,limited_rail,pacific_islander_nh,"Native Hawaiian or
+Pacific Islander",903,90,9.966777408637874,Subway and Staten Island Railway
+Brooklyn,limited_rail,white_nh,White,949210,112701,11.87313660833746,Subway and Staten Island Railway
+Brooklyn,limited_subway,asian_nh,Asian,317730,34162,10.751896264123626,NYC Subway only
+Brooklyn,limited_subway,black_nh,Black,700850,177972,25.39373617749875,NYC Subway only
+Brooklyn,limited_subway,hispanic,Hispanic or Latino,498746,43863,8.794656999755386,NYC Subway only
+Brooklyn,limited_subway,multiracial_nh,Two or more races,130984,22148,16.908935442496794,NYC Subway only
+Brooklyn,limited_subway,native_american_nh,"American Indian or
+Alaska Native",3407,488,14.323451717053127,NYC Subway only
+Brooklyn,limited_subway,other_race_nh,Other race,29750,2898,9.741176470588234,NYC Subway only
+Brooklyn,limited_subway,pacific_islander_nh,"Native Hawaiian or
+Pacific Islander",903,90,9.966777408637874,NYC Subway only
+Brooklyn,limited_subway,white_nh,White,949210,112701,11.87313660833746,NYC Subway only
+Manhattan,limited_expanded,asian_nh,Asian,201699,9174,4.548361667633454,Expanded MTA rail network
+Manhattan,limited_expanded,black_nh,Black,203638,8353,4.1018866812677395,Expanded MTA rail network
+Manhattan,limited_expanded,hispanic,Hispanic or Latino,398102,19689,4.9457174292015615,Expanded MTA rail network
+Manhattan,limited_expanded,multiracial_nh,Two or more races,65581,1717,2.618136350467361,Expanded MTA rail network
+Manhattan,limited_expanded,native_american_nh,"American Indian or
+Alaska Native",1702,67,3.936545240893067,Expanded MTA rail network
+Manhattan,limited_expanded,other_race_nh,Other race,15991,767,4.796448002001125,Expanded MTA rail network
+Manhattan,limited_expanded,pacific_islander_nh,"Native Hawaiian or
+Pacific Islander",688,48,6.976744186046512,Expanded MTA rail network
+Manhattan,limited_expanded,white_nh,White,742076,12887,1.7366145785606864,Expanded MTA rail network
+Manhattan,limited_rail,asian_nh,Asian,201699,9174,4.548361667633454,Subway and Staten Island Railway
+Manhattan,limited_rail,black_nh,Black,203638,8353,4.1018866812677395,Subway and Staten Island Railway
+Manhattan,limited_rail,hispanic,Hispanic or Latino,398102,19689,4.9457174292015615,Subway and Staten Island Railway
+Manhattan,limited_rail,multiracial_nh,Two or more races,65581,1717,2.618136350467361,Subway and Staten Island Railway
+Manhattan,limited_rail,native_american_nh,"American Indian or
+Alaska Native",1702,67,3.936545240893067,Subway and Staten Island Railway
+Manhattan,limited_rail,other_race_nh,Other race,15991,767,4.796448002001125,Subway and Staten Island Railway
+Manhattan,limited_rail,pacific_islander_nh,"Native Hawaiian or
+Pacific Islander",688,48,6.976744186046512,Subway and Staten Island Railway
+Manhattan,limited_rail,white_nh,White,742076,12887,1.7366145785606864,Subway and Staten Island Railway
+Manhattan,limited_subway,asian_nh,Asian,201699,9174,4.548361667633454,NYC Subway only
+Manhattan,limited_subway,black_nh,Black,203638,8353,4.1018866812677395,NYC Subway only
+Manhattan,limited_subway,hispanic,Hispanic or Latino,398102,19689,4.9457174292015615,NYC Subway only
+Manhattan,limited_subway,multiracial_nh,Two or more races,65581,1717,2.618136350467361,NYC Subway only
+Manhattan,limited_subway,native_american_nh,"American Indian or
+Alaska Native",1702,67,3.936545240893067,NYC Subway only
+Manhattan,limited_subway,other_race_nh,Other race,15991,767,4.796448002001125,NYC Subway only
+Manhattan,limited_subway,pacific_islander_nh,"Native Hawaiian or
+Pacific Islander",688,48,6.976744186046512,NYC Subway only
+Manhattan,limited_subway,white_nh,White,742076,12887,1.7366145785606864,NYC Subway only
+Queens,limited_expanded,asian_nh,Asian,601394,243919,40.55893474161697,Expanded MTA rail network
+Queens,limited_expanded,black_nh,Black,379738,206536,54.38907878589975,Expanded MTA rail network
+Queens,limited_expanded,hispanic,Hispanic or Latino,652505,217271,33.29798239093954,Expanded MTA rail network
+Queens,limited_expanded,multiracial_nh,Two or more races,87906,34116,38.809637567401545,Expanded MTA rail network
+Queens,limited_expanded,native_american_nh,"American Indian or
+Alaska Native",6757,3539,52.375314488678406,Expanded MTA rail network
+Queens,limited_expanded,other_race_nh,Other race,54698,21844,39.93564664155911,Expanded MTA rail network
+Queens,limited_expanded,pacific_islander_nh,"Native Hawaiian or
+Pacific Islander",1585,852,53.753943217665615,Expanded MTA rail network
+Queens,limited_expanded,white_nh,White,538469,242207,44.980676696337206,Expanded MTA rail network
+Queens,limited_rail,asian_nh,Asian,601394,295977,49.21515678573448,Subway and Staten Island Railway
+Queens,limited_rail,black_nh,Black,379738,277114,72.97505121952504,Subway and Staten Island Railway
+Queens,limited_rail,hispanic,Hispanic or Latino,652505,243484,37.31526961479222,Subway and Staten Island Railway
+Queens,limited_rail,multiracial_nh,Two or more races,87906,41479,47.185630104884766,Subway and Staten Island Railway
+Queens,limited_rail,native_american_nh,"American Indian or
+Alaska Native",6757,3773,55.83838981796655,Subway and Staten Island Railway
+Queens,limited_rail,other_race_nh,Other race,54698,26953,49.27602471753995,Subway and Staten Island Railway
+Queens,limited_rail,pacific_islander_nh,"Native Hawaiian or
+Pacific Islander",1585,1102,69.52681388012618,Subway and Staten Island Railway
+Queens,limited_rail,white_nh,White,538469,265908,49.382229989098725,Subway and Staten Island Railway
+Queens,limited_subway,asian_nh,Asian,601394,295977,49.21515678573448,NYC Subway only
+Queens,limited_subway,black_nh,Black,379738,277114,72.97505121952504,NYC Subway only
+Queens,limited_subway,hispanic,Hispanic or Latino,652505,243484,37.31526961479222,NYC Subway only
+Queens,limited_subway,multiracial_nh,Two or more races,87906,41479,47.185630104884766,NYC Subway only
+Queens,limited_subway,native_american_nh,"American Indian or
+Alaska Native",6757,3773,55.83838981796655,NYC Subway only
+Queens,limited_subway,other_race_nh,Other race,54698,26953,49.27602471753995,NYC Subway only
+Queens,limited_subway,pacific_islander_nh,"Native Hawaiian or
+Pacific Islander",1585,1102,69.52681388012618,NYC Subway only
+Queens,limited_subway,white_nh,White,538469,265908,49.382229989098725,NYC Subway only
+Staten Island,limited_expanded,asian_nh,Asian,62780,49211,78.38642879898057,Expanded MTA rail network
+Staten Island,limited_expanded,black_nh,Black,43634,33359,76.4518494751799,Expanded MTA rail network
+Staten Island,limited_expanded,hispanic,Hispanic or Latino,96941,73797,76.12568469481437,Expanded MTA rail network
+Staten Island,limited_expanded,multiracial_nh,Two or more races,13183,10156,77.03861033148752,Expanded MTA rail network
+Staten Island,limited_expanded,native_american_nh,"American Indian or
+Alaska Native",723,413,57.12309820193637,Expanded MTA rail network
+Staten Island,limited_expanded,other_race_nh,Other race,2739,1898,69.29536327126688,Expanded MTA rail network
+Staten Island,limited_expanded,pacific_islander_nh,"Native Hawaiian or
+Pacific Islander",11,0,0,Expanded MTA rail network
+Staten Island,limited_expanded,white_nh,White,274945,212422,77.25981559948353,Expanded MTA rail network
+Staten Island,limited_rail,asian_nh,Asian,62780,49211,78.38642879898057,Subway and Staten Island Railway
+Staten Island,limited_rail,black_nh,Black,43634,33359,76.4518494751799,Subway and Staten Island Railway
+Staten Island,limited_rail,hispanic,Hispanic or Latino,96941,73797,76.12568469481437,Subway and Staten Island Railway
+Staten Island,limited_rail,multiracial_nh,Two or more races,13183,10156,77.03861033148752,Subway and Staten Island Railway
+Staten Island,limited_rail,native_american_nh,"American Indian or
+Alaska Native",723,413,57.12309820193637,Subway and Staten Island Railway
+Staten Island,limited_rail,other_race_nh,Other race,2739,1898,69.29536327126688,Subway and Staten Island Railway
+Staten Island,limited_rail,pacific_islander_nh,"Native Hawaiian or
+Pacific Islander",11,0,0,Subway and Staten Island Railway
+Staten Island,limited_rail,white_nh,White,274945,212422,77.25981559948353,Subway and Staten Island Railway
+Staten Island,limited_subway,asian_nh,Asian,62780,62780,100,NYC Subway only
+Staten Island,limited_subway,black_nh,Black,43634,43634,100,NYC Subway only
+Staten Island,limited_subway,hispanic,Hispanic or Latino,96941,96941,100,NYC Subway only
+Staten Island,limited_subway,multiracial_nh,Two or more races,13183,13183,100,NYC Subway only
+Staten Island,limited_subway,native_american_nh,"American Indian or
+Alaska Native",723,723,100,NYC Subway only
+Staten Island,limited_subway,other_race_nh,Other race,2739,2739,100,NYC Subway only
+Staten Island,limited_subway,pacific_islander_nh,"Native Hawaiian or
+Pacific Islander",11,11,100,NYC Subway only
+Staten Island,limited_subway,white_nh,White,274945,274945,100,NYC Subway only
